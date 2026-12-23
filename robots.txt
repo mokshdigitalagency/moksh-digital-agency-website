@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mokshdigitalagency.github.io/moksh-digital-agency-website/sitemap.xml
