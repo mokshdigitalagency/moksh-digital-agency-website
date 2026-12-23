@@ -467,6 +467,9 @@ footer ul a:hover{color:var(--gold2)}
   .burger{display:grid;place-items:center}
 }
 @media(max-width:600px){
+  .hero-ctas{gap:10px;flex-wrap:wrap}
+  .hero-ctas .btn-primary,.hero-ctas .btn-wa{flex:1 1 calc(50% - 5px);min-width:0;padding:14px 10px;font-size:.92rem;gap:7px;white-space:nowrap}
+  .hero-ctas .btn-ghost{flex:0 1 auto;margin:0 auto;padding:14px 24px;white-space:nowrap}
   .header-social{display:none}
   .logo-img{height:50px}
   .sec{padding:58px 0}
@@ -482,6 +485,10 @@ footer ul a:hover{color:var(--gold2)}
   th,td{padding:12px 10px;font-size:.84rem}
   .fab span{display:none}.fab{padding:15px 17px}
   .wa-fab span{display:none}.wa-fab{padding:15px 17px}
+}
+@media(max-width:380px){
+  .hero-ctas .btn-primary,.hero-ctas .btn-wa{font-size:.85rem;padding:14px 6px;gap:6px}
+  .hero-ctas .btn-wa svg{width:18px;height:18px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
