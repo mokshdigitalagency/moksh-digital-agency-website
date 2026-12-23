@@ -195,6 +195,7 @@ footer ul a svg{width:18px;height:18px;flex:none;margin-right:9px}
 .cta-band h2{font-size:clamp(1.8rem,4vw,2.7rem);margin-bottom:12px;position:relative;z-index:1}
 .cta-band p{color:#c3d6f7;max-width:600px;margin:0 auto 28px;position:relative;z-index:1}
 .cta-band .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.btn-pair{display:flex;gap:14px;flex-wrap:wrap}
 .page-hero{padding:66px 0 10px;text-align:center;background:radial-gradient(800px 400px at 50% -10%,#dbe9ff,transparent 65%)}
 .page-hero h1{font-size:clamp(2.2rem,5vw,3.5rem);margin:18px 0 14px}
 .page-hero p{color:var(--ink2);font-size:1.1rem;max-width:680px;margin:0 auto}
@@ -282,6 +283,7 @@ footer ul a:hover{color:var(--gold2)}
 .plan ul li.no{opacity:.45}
 .plan ul li.no::before{content:"—";background:#eef2fa;color:var(--muted)}
 .plan .btn{width:100%}
+.plan-actions{display:flex;flex-direction:column;gap:10px}
 .price-note{text-align:center;color:var(--muted);font-size:.93rem;max-width:760px;margin:34px auto 0}
 .filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
 .chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:11px 22px;font-weight:800;font-size:.93rem;color:var(--ink2);min-height:46px;transition:.25s}
@@ -470,6 +472,26 @@ footer ul a:hover{color:var(--gold2)}
   .hero-ctas{gap:10px;flex-wrap:wrap}
   .hero-ctas .btn-primary,.hero-ctas .btn-wa{flex:1 1 calc(50% - 5px);min-width:0;padding:14px 10px;font-size:.92rem;gap:7px;white-space:nowrap}
   .hero-ctas .btn-ghost{flex:0 1 auto;margin:0 auto;padding:14px 24px;white-space:nowrap}
+  /* buttons side-by-side (2 per row) on mobile */
+  .cta-band .row,.btn-pair,.form-actions{gap:10px}
+  .cta-band .row .btn,.btn-pair .btn,.form-actions .btn{flex:1 1 calc(50% - 5px);min-width:0;width:auto;padding:13px 8px;font-size:.86rem;gap:6px;line-height:1.3;text-align:center;border-radius:28px;overflow-wrap:anywhere}
+  .cta-band .row .btn svg,.btn-pair .btn svg,.form-actions .btn svg{width:18px;height:18px;flex:none}
+  .btn-trio .btn:nth-child(3),.form-actions .btn:nth-child(3){flex:0 1 auto;margin:0 auto;padding:13px 24px;white-space:nowrap}
+  .feed-follow{width:100%;gap:10px}
+  .feed-follow .social-pill,.social-pills .social-pill{flex:1 1 calc(50% - 5px);min-width:0;padding:12px 6px;font-size:.84rem;gap:6px;line-height:1.3;text-align:center;border-radius:28px}
+  .feed-follow .social-pill svg,.social-pills .social-pill svg{width:16px;height:16px}
+  .svc-jump{gap:10px}
+  .svc-jump button{flex:1 1 calc(50% - 5px);min-width:0;padding:12px 8px;font-size:.9rem;line-height:1.3}
+  .svc-actions{flex-direction:row;gap:10px}
+  .svc-actions .btn,.svc-actions .svc-toggle{flex:1 1 calc(50% - 5px);min-width:0;width:auto;justify-content:center;padding:13px 8px;font-size:.86rem;gap:6px;line-height:1.3;text-align:center;border-radius:28px}
+  .svc-actions .btn svg{width:18px;height:18px;flex:none}
+  .svc-plus .btn{align-self:stretch;justify-content:center;text-align:center}
+  .plan{padding:32px 22px}
+  .plan-actions{flex-direction:row;gap:10px;align-items:stretch}
+  .plan-actions .btn{flex:1 1 calc(50% - 5px);min-width:0;width:auto;padding:13px 8px;font-size:.84rem;gap:6px;line-height:1.3;text-align:center;border-radius:28px}
+  .plan-actions .btn svg{width:18px;height:18px;flex:none}
+  .filters{gap:8px}
+  .filters .chip{flex:1 1 0;min-width:0;padding:11px 6px;font-size:.88rem;white-space:nowrap}
   .header-social{display:none}
   .logo-img{height:50px}
   .sec{padding:58px 0}
@@ -489,6 +511,8 @@ footer ul a:hover{color:var(--gold2)}
 @media(max-width:380px){
   .hero-ctas .btn-primary,.hero-ctas .btn-wa{font-size:.85rem;padding:14px 6px;gap:6px}
   .hero-ctas .btn-wa svg{width:18px;height:18px}
+  .cta-band .row .btn,.btn-pair .btn,.form-actions .btn,.svc-actions .btn,.svc-actions .svc-toggle,.plan-actions .btn{font-size:.8rem;padding:12px 6px}
+  .feed-follow .social-pill,.social-pills .social-pill{font-size:.78rem}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -884,7 +908,7 @@ footer ul a:hover{color:var(--gold2)}
             <li><span class="tick">✓</span> Competitor comparison — what nearby businesses are doing better</li>
             <li><span class="tick">✓</span> Ads readiness — how customer conversations can start coming to your phone</li>
           </ul>
-          <div style="display:flex;gap:14px;flex-wrap:wrap;position:relative;z-index:1">
+          <div class="btn-pair" style="position:relative;z-index:1">
             <a class="btn btn-wa wa-only" data-wa-audit href="#" target="_blank" rel="noopener" aria-label="Claim your free Instagram audit on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Claim My Free Audit</a>
             <a href="#pricing" class="btn btn-gold" data-nav="pricing">See Pricing Plans →</a>
           </div>
@@ -1235,8 +1259,7 @@ footer ul a:hover{color:var(--gold2)}
           <div class="starting">Starting at</div>
           <div class="price">₹9,999<span class="per">/month</span></div>
           <ul><li>12 premium posters / month</li><li>4 reels / month</li><li>Facebook + Instagram posting</li><li>Captions &amp; hashtags written for you</li><li>Google Business Profile — 2 updates / month</li><li>Monthly performance report</li><li>WhatsApp support</li><li class="no">Meta ads management</li></ul>
-          <a class="btn btn-primary wa-only wa-block" data-wa-plan="Starter plan (starting ₹9,999/month)" href="#" target="_blank" rel="noopener" aria-label="Get Starter plan pricing on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Get This Plan on WhatsApp</a>
-          <a href="#contact" class="btn btn-ghost" data-nav="contact" style="margin-top:10px">Ask a Question</a>
+          <div class="plan-actions"><a class="btn btn-primary wa-only wa-block" data-wa-plan="Starter plan (starting ₹9,999/month)" href="#" target="_blank" rel="noopener" aria-label="Get Starter plan pricing on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Get This Plan on WhatsApp</a><a href="#contact" class="btn btn-ghost" data-nav="contact">Ask a Question</a></div>
         </article>
         <article class="plan featured rv rv-d1"><span class="pop">★ Most Popular</span>
           <h2 class="pname">Growth</h2>
@@ -1244,8 +1267,7 @@ footer ul a:hover{color:var(--gold2)}
           <div class="starting">Starting at</div>
           <div class="price">₹19,999<span class="per">/month</span></div>
           <ul><li>20 premium posters / month</li><li>8 reels / month</li><li>Facebook + Instagram posting</li><li>Meta ads management — 1 messaging campaign</li><li>Google Business Profile — weekly updates</li><li>Comment &amp; DM reply guidance</li><li>Monthly report + strategy call</li><li>Priority WhatsApp support</li></ul>
-          <a class="btn btn-gold wa-only wa-block" data-wa-plan="Growth plan (starting ₹19,999/month)" href="#" target="_blank" rel="noopener" aria-label="Get Growth plan pricing on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Get This Plan on WhatsApp</a>
-          <a href="#contact" class="btn btn-ghost" data-nav="contact" style="margin-top:10px">Ask a Question</a>
+          <div class="plan-actions"><a class="btn btn-gold wa-only wa-block" data-wa-plan="Growth plan (starting ₹19,999/month)" href="#" target="_blank" rel="noopener" aria-label="Get Growth plan pricing on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Get This Plan on WhatsApp</a><a href="#contact" class="btn btn-ghost" data-nav="contact">Ask a Question</a></div>
         </article>
         <article class="plan rv">
           <h2 class="pname">Premium</h2>
@@ -1253,8 +1275,7 @@ footer ul a:hover{color:var(--gold2)}
           <div class="starting">Starting at</div>
           <div class="price">₹34,999<span class="per">/month</span></div>
           <ul><li>30 premium posters — daily presence</li><li>12–15 reels / month, incl. speaking-reel edits</li><li>Meta ads management — multiple campaigns</li><li>Lead follow-up system for enquiries</li><li>Google Business Profile — full management</li><li>Competitor watch &amp; content calendar</li><li>Weekly performance reports</li><li>Priority same-day support</li></ul>
-          <a class="btn btn-primary wa-only wa-block" data-wa-plan="Premium plan (starting ₹34,999/month)" href="#" target="_blank" rel="noopener" aria-label="Get Premium plan pricing on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Get This Plan on WhatsApp</a>
-          <a href="#contact" class="btn btn-ghost" data-nav="contact" style="margin-top:10px">Ask a Question</a>
+          <div class="plan-actions"><a class="btn btn-primary wa-only wa-block" data-wa-plan="Premium plan (starting ₹34,999/month)" href="#" target="_blank" rel="noopener" aria-label="Get Premium plan pricing on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Get This Plan on WhatsApp</a><a href="#contact" class="btn btn-ghost" data-nav="contact">Ask a Question</a></div>
         </article>
       </div>
       <p class="price-note rv">Prices shown are <b>starting prices</b> — your final quote depends on your business, content volume and goals, and is confirmed clearly before we start. Ad spend is paid directly to Meta from your own account and is separate from the plan fee, so you always see exactly where every rupee goes.</p>
@@ -1353,7 +1374,7 @@ footer ul a:hover{color:var(--gold2)}
         <h3>The simple rule</h3>
         <ul><li>Use Boost only for announcements you want your existing followers to see.</li><li>Use Ads Manager when you want enquiries, appointments and customers.</li><li>Always check cost per conversation, not just likes — likes don't pay bills.</li></ul>
         <div class="takeaway"><b>The takeaway:</b> If your boosted posts get likes but no customers, the problem is not your business — it is the tool. Switch the goal to conversations and target only the area you serve.</div>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px">
+        <div class="btn-pair btn-trio" style="margin-bottom:10px">
           <a class="btn btn-wa wa-only" data-wa-audit href="#" target="_blank" rel="noopener" aria-label="Claim your free Instagram audit on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Get My Free Audit</a>
           <a href="#pricing" class="btn btn-primary" data-nav="pricing">See Pricing Plans →</a>
           <a href="#services" class="btn btn-ghost" data-nav="services">Explore Our Services</a>
@@ -1371,7 +1392,7 @@ footer ul a:hover{color:var(--gold2)}
         <h3>What to say first</h3>
         <p>Greet by name if you have it, answer their exact question, then ask one simple next question — preferred day, or their location. One question keeps the conversation moving; five questions kill it.</p>
         <div class="takeaway"><b>The takeaway:</b> Ads bring the customer to your phone. Your reply speed decides whether they become a customer. Treat every message like a walk-in customer standing at your counter.</div>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px">
+        <div class="btn-pair btn-trio" style="margin-bottom:10px">
           <a class="btn btn-wa wa-only" data-wa-audit href="#" target="_blank" rel="noopener" aria-label="Claim your free Instagram audit on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Get My Free Audit</a>
           <a href="#pricing" class="btn btn-primary" data-nav="pricing">See Pricing Plans →</a>
           <a href="#services" class="btn btn-ghost" data-nav="services">Explore Our Services</a>
@@ -1389,7 +1410,7 @@ footer ul a:hover{color:var(--gold2)}
         <h3>Consistency beats perfection</h3>
         <p>You don't need a film crew. A premium poster or a simple reel every day, in one recognisable style, builds more trust than one perfect post a month.</p>
         <div class="takeaway"><b>The takeaway:</b> Your profile is your digital shop board. Keep it clear, local and active, and the same ads will suddenly start converting better.</div>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px">
+        <div class="btn-pair btn-trio" style="margin-bottom:10px">
           <a class="btn btn-wa wa-only" data-wa-audit href="#" target="_blank" rel="noopener" aria-label="Claim your free Instagram audit on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Get My Free Audit</a>
           <a href="#pricing" class="btn btn-primary" data-nav="pricing">See Pricing Plans →</a>
           <a href="#services" class="btn btn-ghost" data-nav="services">Explore Our Services</a>
@@ -1407,7 +1428,7 @@ footer ul a:hover{color:var(--gold2)}
         <h3>End with a question</h3>
         <p>Finish by asking something easy to answer — "Have you faced this too?" Comments tell Instagram the reel is worth showing to more people in your city.</p>
         <div class="takeaway"><b>The takeaway:</b> A good hook is not clickbait — it is respect for the viewer's time. Promise something useful in two seconds, then actually deliver it.</div>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px">
+        <div class="btn-pair btn-trio" style="margin-bottom:10px">
           <a class="btn btn-wa wa-only" data-wa-audit href="#" target="_blank" rel="noopener" aria-label="Claim your free Instagram audit on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Get My Free Audit</a>
           <a href="#pricing" class="btn btn-primary" data-nav="pricing">See Pricing Plans →</a>
           <a href="#services" class="btn btn-ghost" data-nav="services">Explore Our Services</a>
