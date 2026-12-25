@@ -1306,3 +1306,6 @@ footer .foot-contact a:hover .foot-ic{background:linear-gradient(140deg,var(--go
   .sp-rel .ri{width:38px;height:38px;border-radius:11px;font-size:1.1rem}
   .sp-rel .arr{margin-left:auto}
 }
+/* FAQ accordion slide-open fix 2026-12-25: JS toggles .open, answer must expand */
+.faq-q{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.faq-item.open .faq-a{max-height:800px}
