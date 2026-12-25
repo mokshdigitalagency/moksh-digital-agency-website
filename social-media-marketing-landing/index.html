@@ -407,7 +407,96 @@ body{font-family:Manrope,'Segoe UI',system-ui,sans-serif}
 .hero .btn-gold,.cta-row .btn-gold{padding:15px 24px;border-radius:14px}
 footer{margin-top:0}
 @media(max-width:760px){.hero{padding:40px 0 32px!important}}
-</style></head><body>
+</style>
+<style id="alignment-fix">
+/* ===== alignment fix: one grid, equal cards, no overlap ===== */
+html,body{overflow-x:clip;max-width:100%}
+img,video{max-width:100%}
+.wrap{max-width:1140px!important;margin-left:auto!important;margin-right:auto!important;padding-left:20px!important;padding-right:20px!important;width:100%}
+header .wrap,footer .wrap,.hero .wrap,section .wrap{max-width:1140px!important}
+.nav{align-items:center}
+.logo{align-items:center}
+.hero-grid{align-items:center}
+.hero .lead{margin-left:0}
+.cta-row{align-items:stretch}
+.cta-row a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:54px;line-height:1.25}
+.trust{text-align:left}
+.phones{margin-left:auto;margin-right:auto}
+.chip.a{left:4px}.chip.b{right:4px}
+section{padding:40px 0 14px}
+.kicker,h2,.sub{text-align:center}
+.sub{margin-left:auto;margin-right:auto}
+.cats,.journey,.stats,.work,.svc,.vids{align-items:stretch;justify-items:stretch}
+.cat,.jstep,.stat,.scard{height:100%}
+.cat .ic{line-height:1.1}
+.jstep{display:flex;flex-direction:column;align-items:center}
+.jstep .jtag{margin-top:auto;padding-top:5px;transform:translateY(0)}
+.jstep p{margin-bottom:14px}
+.proof,.price,.formbox{width:100%;margin-left:auto;margin-right:auto}
+.proof{margin-top:10px}
+.stats .stat{display:flex;flex-direction:column;justify-content:center}
+.work figure{height:100%;margin:0}
+.vcard{display:flex;flex-direction:column;align-items:center}
+.vphone{width:100%}
+.vcard figcaption{text-align:center}
+.scard{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.price{display:flex;flex-direction:column;align-items:center;text-align:center}
+.price a{display:inline-flex;align-items:center;justify-content:center;min-height:54px}
+.faq{margin-left:auto;margin-right:auto;width:100%}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left}
+.faq summary:after{float:none;flex:none;line-height:1}
+.formbox{display:flex;flex-direction:column;align-items:center}
+.formbox input,.formbox select{margin-left:auto;margin-right:auto;text-align:left}
+.formbox button{display:inline-flex;align-items:center;justify-content:center;min-height:54px}
+footer{text-align:left}
+footer h2,.foot-cta-txt h2{text-align:left!important}
+.foot-cta{align-items:center}
+.foot-cta-btns{align-items:center;justify-content:flex-end}
+.foot-cta-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;text-align:center}
+.foot-grid{align-items:start;text-align:left}
+.foot-brand p{text-align:left}
+footer .social-row{justify-content:flex-start}
+.foot-bottom{align-items:center}
+.stickybar a{display:flex;align-items:center;justify-content:center;min-height:54px;line-height:1.2}
+@media(max-width:1080px){.nav{gap:10px}.head-audit{margin-left:auto}}
+@media(max-width:860px){
+  .wrap{padding-left:16px!important;padding-right:16px!important}
+  section{padding:32px 0 10px}
+  .hero{padding:42px 0 36px}
+  .hero-grid{gap:28px;text-align:center}
+  .hero .lead{margin-left:auto;margin-right:auto}
+  .cta-row{justify-content:center}
+  .cta-row a{flex:1 1 calc(50% - 7px);min-width:0;padding:14px 8px}
+  .trust{text-align:center}
+  .phones{height:320px;max-width:400px}
+  .journey{gap:14px}
+  .proof{padding:30px 18px;border-radius:26px}
+  .price,.formbox{padding:28px 20px;border-radius:24px}
+  .formbox{margin-bottom:28px}
+  .foot-cta{margin:38px 0 36px;padding:26px 20px;gap:18px}
+  .foot-cta-btns{justify-content:stretch;width:100%}
+  .foot-cta-btns a{flex:1 1 calc(50% - 6px);min-width:0;padding:13px 8px}
+  .foot-grid{gap:28px;padding-bottom:34px}
+  body{padding-bottom:82px}
+  footer{padding-bottom:0}
+}
+@media(max-width:600px){
+  .foot-grid{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column;align-items:flex-start;gap:6px}
+  .cta-row a{font-size:14.5px}
+  .stats{gap:11px}.work{gap:11px}
+  .stat{padding:18px 12px}.stat b{font-size:36px}
+  .vids{gap:9px}
+}
+@media(max-width:430px){
+  .cats{gap:11px}
+  .cat{min-height:164px}
+  .phones{height:300px}
+  .chip{font-size:12px;padding:8px 11px}
+  .head-audit{padding:10px 12px}
+}
+</style>
+</head><body>
 <header>
   <div class="wrap">
     <div class="nav">
