@@ -2791,6 +2791,25 @@ footer .foot-brand p{font-size:.88rem}footer .foot-bottom{font-size:.82rem;paddi
 .plan-actions .btn{flex:1 1 calc(50% - 4px);width:auto;min-width:0;padding:11px 6px;font-size:.84rem;white-space:normal;text-align:center;justify-content:center}
 .plan-actions .btn svg{width:17px;height:17px}
 }
+/* pricing premium feel + plan buttons redesign 2026-12-25 */
+.plan-actions{flex-direction:row;gap:8px;margin-top:auto}
+.plan-actions .btn{flex:1 1 0;width:auto;min-width:0;min-height:48px;height:48px;padding:0 10px;font-size:.87rem;font-weight:800;line-height:1;white-space:nowrap;gap:7px;border-radius:999px}
+.plan-actions .btn span{white-space:nowrap}
+.plan-actions .btn svg{width:18px;height:18px;flex:none;align-self:center}
+.plan-premium{background:linear-gradient(165deg,#fffaf0,#fff 42%,#fdf3d8);border:2px solid #e3b94e;box-shadow:0 24px 50px -20px rgba(201,151,28,.55),inset 0 1px 0 #fff;overflow:visible}
+.plan-premium::before{content:"";position:absolute;inset:0 0 auto;height:6px;border-radius:20px 20px 0 0;background:linear-gradient(92deg,#b8860b,var(--gold2),#b8860b)}
+.plan-premium .pop-premium{background:linear-gradient(92deg,#8a6508,#d4a017 55%,#f0cd6b);color:#fff;box-shadow:0 10px 22px -8px rgba(160,115,10,.75)}
+.plan-premium .pname{background:linear-gradient(92deg,#9a7209,#d4a017);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1rem;letter-spacing:.14em}
+.plan-premium .price{color:#7a5a06}
+.plan-premium ul li::before{background:linear-gradient(145deg,#f6dd8f,#e9bc4a);color:#5c4303;box-shadow:0 3px 8px -3px rgba(160,115,10,.7)}
+.plan-premium .btn-primary{background:linear-gradient(92deg,#8a6508,#d4a017 60%,#e9bc4a);color:#fff;box-shadow:0 12px 24px -10px rgba(160,115,10,.8)}
+.plan-premium .btn-ghost{border:1.5px solid #e3b94e;color:#7a5a06;background:#fffdf6}
+@media(max-width:760px){
+.plan-actions{flex-direction:row;flex-wrap:nowrap;gap:8px}
+.plan-actions .btn{flex:1 1 0;min-height:46px;height:46px;padding:0 6px;font-size:.83rem;gap:6px}
+.plan-actions .btn svg{width:17px;height:17px}
+.plan-premium{margin-top:6px}
+}
 section.faq{max-width:none;display:block}section.faq .faq-item{margin:0 auto 12px;max-width:860px}section.faq h2{text-align:center;margin-bottom:20px}
 </style></head>
 <body>
@@ -2993,7 +3012,7 @@ section.faq{max-width:none;display:block}section.faq .faq-item{margin:0 auto 12p
           <span class="lbl">Estimated conversations / month</span>
           <div class="calc-num"><span id="calcConv">2,967</span> <small>customer chats</small></div>
           <p class="calc-range-txt">At our real campaign rates of <b>₹2.94–₹4.00</b> per conversation, that is roughly <b id="calcRangeTxt">2,500–3,401</b> conversations — about <b id="calcPerDay">83</b> a day.</p>
-          <a class="btn btn-wa" id="calcCta" href="https://wa.me/917027690991?text=Hi%20Moksh%20Digital%20Agency%2C%20my%20monthly%20ad%20budget%20is%20%E2%82%B910%2C000.%20Please%20make%20my%20plan." target="_blank" rel="noopener" aria-label="Get this ad budget plan on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Get This Plan on WhatsApp</a>
+          <a class="btn btn-wa" id="calcCta" href="https://wa.me/917027690991?text=Hi%20Moksh%20Digital%20Agency%2C%20my%20monthly%20ad%20budget%20is%20%E2%82%B910%2C000.%20Please%20make%20my%20plan." target="_blank" rel="noopener" aria-label="Get this ad budget plan on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span>Get This Plan</span></a>
           <p class="calc-note">Estimate based on our real campaign results, not a guarantee. Your actual cost per conversation depends on your business, area and offer — we report every number with screenshots.</p>
         </div>
       </div>
@@ -4155,7 +4174,7 @@ section.faq{max-width:none;display:block}section.faq .faq-item{margin:0 auto 12p
           <div class="starting">Starting at</div>
           <div class="price">₹9,999<span class="per">/month</span></div>
           <ul><li>12 premium posters / month</li><li>4 reels / month</li><li>Facebook + Instagram posting</li><li>Captions &amp; hashtags written for you</li><li>Google Business Profile — 2 updates / month</li><li>Monthly performance report</li><li>WhatsApp support</li><li class="no">Meta ads management</li></ul>
-          <div class="plan-actions"><a class="btn btn-primary wa-only wa-block" data-wa-plan="Starter plan (starting ₹9,999/month)" href="https://wa.me/917027690991" target="_blank" rel="noopener" aria-label="Get Starter plan pricing on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Get This Plan on WhatsApp</a><a href="#contact" class="btn btn-ghost" data-nav="contact">Ask a Question</a></div>
+          <div class="plan-actions"><a class="btn btn-primary wa-only wa-block" data-wa-plan="Starter plan (starting ₹9,999/month)" href="https://wa.me/917027690991" target="_blank" rel="noopener" aria-label="Get Starter plan pricing on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span>Get This Plan</span></a><a href="#contact" class="btn btn-ghost" data-nav="contact"><span>Ask a Question</span></a></div>
         </article>
         <article class="plan featured rv rv-d1"><span class="pop">★ Most Popular</span>
           <h2 class="pname">Growth</h2>
@@ -4163,15 +4182,15 @@ section.faq{max-width:none;display:block}section.faq .faq-item{margin:0 auto 12p
           <div class="starting">Starting at</div>
           <div class="price">₹19,999<span class="per">/month</span></div>
           <ul><li>20 premium posters / month</li><li>8 reels / month</li><li>Facebook + Instagram posting</li><li>Meta ads management — 1 messaging campaign</li><li>Google Business Profile — weekly updates</li><li>Comment &amp; DM reply guidance</li><li>Monthly report + strategy call</li><li>Priority WhatsApp support</li></ul>
-          <div class="plan-actions"><a class="btn btn-gold wa-only wa-block" data-wa-plan="Growth plan (starting ₹19,999/month)" href="https://wa.me/917027690991" target="_blank" rel="noopener" aria-label="Get Growth plan pricing on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Get This Plan on WhatsApp</a><a href="#contact" class="btn btn-ghost" data-nav="contact">Ask a Question</a></div>
+          <div class="plan-actions"><a class="btn btn-gold wa-only wa-block" data-wa-plan="Growth plan (starting ₹19,999/month)" href="https://wa.me/917027690991" target="_blank" rel="noopener" aria-label="Get Growth plan pricing on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span>Get This Plan</span></a><a href="#contact" class="btn btn-ghost" data-nav="contact"><span>Ask a Question</span></a></div>
         </article>
-        <article class="plan rv">
+        <article class="plan plan-premium rv"><span class="pop pop-premium">👑 Top Plan</span>
           <h2 class="pname">Premium</h2>
           <p class="pfor">For hospitals, labs &amp; brands that want to lead their city</p>
           <div class="starting">Starting at</div>
           <div class="price">₹34,999<span class="per">/month</span></div>
           <ul><li>30 premium posters — daily presence</li><li>12–15 reels / month, incl. speaking-reel edits</li><li>Meta ads management — multiple campaigns</li><li>Lead follow-up system for enquiries</li><li>Google Business Profile — full management</li><li>Competitor watch &amp; content calendar</li><li>Weekly performance reports</li><li>Priority same-day support</li></ul>
-          <div class="plan-actions"><a class="btn btn-primary wa-only wa-block" data-wa-plan="Premium plan (starting ₹34,999/month)" href="https://wa.me/917027690991" target="_blank" rel="noopener" aria-label="Get Premium plan pricing on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Get This Plan on WhatsApp</a><a href="#contact" class="btn btn-ghost" data-nav="contact">Ask a Question</a></div>
+          <div class="plan-actions"><a class="btn btn-primary wa-only wa-block" data-wa-plan="Premium plan (starting ₹34,999/month)" href="https://wa.me/917027690991" target="_blank" rel="noopener" aria-label="Get Premium plan pricing on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span>Get This Plan</span></a><a href="#contact" class="btn btn-ghost" data-nav="contact"><span>Ask a Question</span></a></div>
         </article>
       </div>
       <p class="price-note rv">Prices shown are <b>starting prices</b> — your final quote depends on your business, content volume and goals, and is confirmed clearly before we start. Ad spend is paid directly to Meta from your own account and is separate from the plan fee, so you always see exactly where every rupee goes.</p>
