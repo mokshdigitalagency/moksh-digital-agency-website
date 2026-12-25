@@ -345,7 +345,7 @@ footer .foot-water{font-size:clamp(3rem,10vw,6rem)!important}
 
 <script>
 document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
-var hb=document.querySelector('.hamburger,.menu-btn,#menuBtn');if(hb){hb.addEventListener('click',function(){document.body.classList.toggle('menu-open');var n=document.querySelector('.mobile-menu,.nav-links');if(n)n.classList.toggle('open')})}
+var hb=document.getElementById('burger'),mm=document.getElementById('mobileMenu');if(hb&&mm&&!hb.__mokshMenu){hb.__mokshMenu=1;hb.addEventListener('click',function(){var o=mm.classList.toggle('open');hb.classList.toggle('open',o);hb.setAttribute('aria-expanded',o?'true':'false');hb.setAttribute('aria-label',o?'Close menu':'Open menu')});mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');hb.classList.remove('open');hb.setAttribute('aria-expanded','false');hb.setAttribute('aria-label','Open menu')})})}
 document.querySelectorAll('[data-count]').forEach(function(e){e.textContent=e.getAttribute('data-count')});
 </script>
 <script>
