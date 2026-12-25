@@ -2554,10 +2554,10 @@ footer{padding-top:44px!important}
 /* ===== New homepage hero (approved preview 2026-12-25) ===== */
 .nh-hero{position:relative;padding:52px 5vw 0;background:radial-gradient(900px 520px at 85% -10%,rgba(37,99,235,.5),transparent 60%),radial-gradient(700px 500px at -10% 90%,rgba(212,175,55,.22),transparent 60%),linear-gradient(160deg,#081636,#050d24 70%);overflow:hidden;color:#fff}
 .nh-hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:radial-gradient(80% 70% at 50% 30%,#000,transparent);mask-image:radial-gradient(80% 70% at 50% 30%,#000,transparent)}
-.nh-orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:nhDrift 9s ease-in-out infinite alternate;pointer-events:none}
+.nh-orb{position:absolute;border-radius:50%;filter:blur(48px);opacity:.5;animation:nhDrift 14s ease-in-out infinite alternate;pointer-events:none;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
 .nh-orb.a{width:340px;height:340px;background:#2563eb;top:-120px;right:12%}
 .nh-orb.b{width:260px;height:260px;background:#d4af37;bottom:0;left:-80px;animation-delay:-4s}
-@keyframes nhDrift{from{transform:translateY(0)}to{transform:translateY(46px)}}
+@keyframes nhDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,40px,0)}}
 .nh-wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;max-width:1280px;margin:0 auto;align-items:center}
 .nh-badge{display:inline-flex;gap:8px;align-items:center;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.5);color:#f0cd6a;font-weight:700;font-size:13px;padding:8px 16px;border-radius:99px;animation:nhUp .7s both}
 .nh-hero h1{font-size:clamp(38px,5.4vw,66px);line-height:1.06;font-weight:900;letter-spacing:-1.5px;margin:20px 0 16px;color:#fff;animation:nhUp .7s .1s both}
@@ -2576,15 +2576,15 @@ footer{padding-top:44px!important}
 .nh-stat b{font-size:27px;display:block;color:#fff}
 .nh-stat b i{color:#d4af37;font-style:normal}
 .nh-stat>span{font-size:12.5px;color:#9fb0d8;font-weight:600}.nh-stat b span{font-size:inherit;color:inherit;font-weight:inherit}
-@keyframes nhUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes nhUp{from{opacity:0;transform:translate3d(0,26px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 .nh-phones{position:relative;height:540px;animation:nhUp .9s .25s both}
-.nh-phone{position:absolute;width:238px;border-radius:34px;padding:9px;background:#0b1c48;border:1px solid rgba(255,255,255,.22);box-shadow:0 34px 70px rgba(0,0,0,.55);animation:nhFloat 6s ease-in-out infinite}
+.nh-phone{position:absolute;width:238px;border-radius:34px;padding:9px;background:#0b1c48;border:1px solid rgba(255,255,255,.22);box-shadow:0 20px 42px rgba(0,0,0,.42);animation:nhFloat 7.5s ease-in-out infinite alternate;will-change:transform;transform:translate3d(var(--tx,0),0,0) rotate(var(--rot,0deg));backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .nh-phone img{width:100%;border-radius:26px;display:block;aspect-ratio:4/5;object-fit:cover}
-.nh-phone.main{left:50%;top:6px;transform:translateX(-50%);width:272px;z-index:3}
-.nh-phone.left{left:0;top:92px;rotate:-8deg;animation-delay:-2s;z-index:2}
-.nh-phone.right{right:0;top:92px;rotate:8deg;animation-delay:-4s;z-index:2}
-@keyframes nhFloat{0%,100%{margin-top:0}50%{margin-top:-16px}}
-.nh-chip{position:absolute;z-index:5;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.96);color:#0a1a44;border-radius:16px;padding:11px 16px;box-shadow:0 18px 40px rgba(0,0,0,.4);animation:nhFloat 5s ease-in-out infinite}
+.nh-phone.main{left:50%;top:6px;--tx:-50%;width:272px;z-index:3}
+.nh-phone.left{left:0;top:92px;--rot:-8deg;animation-delay:-2.5s;z-index:2}
+.nh-phone.right{right:0;top:92px;--rot:8deg;animation-delay:-5s;z-index:2}
+@keyframes nhFloat{from{transform:translate3d(var(--tx,0),0,0) rotate(var(--rot,0deg))}to{transform:translate3d(var(--tx,0),-14px,0) rotate(var(--rot,0deg))}}
+.nh-chip{position:absolute;z-index:5;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.96);color:#0a1a44;border-radius:16px;padding:11px 16px;box-shadow:0 12px 28px rgba(0,0,0,.32);animation:nhFloat 6.5s ease-in-out infinite alternate;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .nh-chip b{font-size:16px;display:block;line-height:1.1}
 .nh-chip span{font-size:11.5px;color:#5b6b93;font-weight:600}
 .nh-chip .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;flex:none}
