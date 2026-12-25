@@ -1039,7 +1039,7 @@ footer .foot-contact a:hover .foot-ic{background:linear-gradient(140deg,var(--go
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}.rv{opacity:1;transform:none}
-}/* ===== lead tools: sticky bar,calculator,case studies,reviews{display:none}
+}/* ===== lead tools: calculator, case studies, reviews ===== */
 .calc{display:grid;grid-template-columns:1.05fr .95fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:var(--shadow)}
 .calc-in{padding:42px 44px}
 .calc-in h3{font-size:1.35rem;color:var(--navy);margin-bottom:8px}
@@ -5985,6 +5985,34 @@ footer .foot-bottom{display:flex!important;justify-content:space-between!importa
 footer .foot-water{font-size:clamp(2.6rem,9vw,5rem)!important;bottom:-16px!important;pointer-events:none!important}
 @media(max-width:900px){footer .foot-grid{grid-template-columns:1fr 1fr!important}footer .foot-brand,footer .foot-col-contact{grid-column:1/-1!important}}
 @media(max-width:760px){footer{padding:22px 0 0!important}footer .wrap{padding:0 16px!important}footer .foot-grid{grid-template-columns:1fr 1fr!important;gap:18px 16px!important;padding-bottom:14px!important}footer .foot-brand,footer .foot-col-contact{grid-column:1/-1!important}footer .social-btn{width:37px!important;height:37px!important;min-width:37px!important}footer .foot-grid ul a{font-size:.85rem!important;min-height:29px!important;padding:3px 0 3px 16px!important}footer .foot-bottom{flex-direction:column!important;text-align:center!important;justify-content:center!important}}
+</style>
+<style>/* lead calculator premium compact restore 2026-12-25 */
+#leadCalc{max-width:980px;margin:0 auto;border-radius:24px;border:1px solid #dbe6f7;box-shadow:0 24px 50px -24px rgba(7,26,61,.35)}
+#leadCalc .calc-in{padding:28px 30px;background:linear-gradient(160deg,#fff,#f4f8ff)}
+#leadCalc .calc-out{padding:28px 30px}
+#leadCalc .calc-in h3{font-size:1.2rem;margin-bottom:5px}
+#leadCalc .calc-in>p{font-size:.9rem;line-height:1.5}
+#leadCalc .calc-budget{margin:18px 0 2px;justify-content:space-between;flex-wrap:nowrap}
+#leadCalc .calc-amt{min-width:172px;justify-content:flex-start;background:#fff;border-color:#c9daf5;box-shadow:inset 0 1px 3px rgba(7,26,61,.06)}
+#leadCalc .calc-amt input{flex:1;width:auto;min-width:0;box-shadow:none}
+#leadCalc .calc-range{height:36px}
+#leadCalc .calc-scale{display:flex;justify-content:space-between;margin-top:-4px}
+#leadCalc .calc-presets{margin-top:14px;gap:8px}
+#leadCalc .calc-presets button{min-height:40px;padding:8px 14px;font-size:.86rem;background:#fff}
+#leadCalc .calc-presets button.on{background:linear-gradient(92deg,var(--gold),var(--gold2));border-color:var(--gold);color:#2a1e02}
+#leadCalc .calc-num{font-size:clamp(2.5rem,5vw,3.4rem)}
+#leadCalc .calc-range-txt{font-size:.92rem;line-height:1.55}
+#leadCalc .calc-out .btn{margin-top:18px}
+#leadCalc .calc-note{margin-top:12px;font-size:.8rem}
+@media(max-width:760px){
+#leadCalc{border-radius:20px}
+#leadCalc .calc-in,#leadCalc .calc-out{padding:20px 18px!important}
+#leadCalc .calc-budget{flex-direction:column;align-items:stretch;gap:8px}
+#leadCalc .calc-amt{width:100%;min-width:0}
+#leadCalc .calc-presets button{flex:1 1 calc(33.333% - 8px);padding:8px 6px;text-align:center}
+#leadCalc .calc-num{font-size:2.45rem}
+#leadCalc .calc-out .btn{align-self:stretch;justify-content:center}
+}
 </style>
 </body>
 </html>
