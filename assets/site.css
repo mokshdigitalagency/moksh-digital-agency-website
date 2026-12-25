@@ -991,7 +991,7 @@ footer .foot-contact a:hover .foot-ic{background:linear-gradient(140deg,var(--go
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}.rv{opacity:1;transform:none}
-}/* ===== lead tools: sticky bar,calculator,case studies,reviews{display:none}
+}/* ===== lead tools: calculator, case studies, reviews ===== */
 .calc{display:grid;grid-template-columns:1.05fr .95fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:var(--shadow)}
 .calc-in{padding:42px 44px}
 .calc-in h3{font-size:1.35rem;color:var(--navy);margin-bottom:8px}
