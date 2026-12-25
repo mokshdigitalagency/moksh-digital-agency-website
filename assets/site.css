@@ -1083,7 +1083,7 @@ footer .foot-contact a:hover .foot-ic{background:linear-gradient(140deg,var(--go
 .a2-note{font-size:.83rem;color:var(--muted);margin-top:13px;text-align:center}
 @media(max-width:900px){.calc,.rev-panel{grid-template-columns:1fr}.case-grid{grid-template-columns:1fr}.calc-in,.calc-out{padding:34px 26px}.rev-panel{padding:38px 26px;gap:28px}}
 @media(max-width:760px){
-  body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body{padding-bottom:0}
   body .fab,body.wa-on .wa-fab{display:none!important}
   .sticky-bar{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:95;padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(5,19,46,.94);backdrop-filter:blur(10px);border-top:1px solid rgba(233,188,74,.5);box-shadow:0 -14px 34px -14px rgba(5,19,46,.7)}
   .sticky-bar a{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:1rem;min-height:54px;border-radius:999px;padding:13px 10px;text-align:center}
