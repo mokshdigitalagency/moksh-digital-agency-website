@@ -126,7 +126,7 @@ footer{padding-top:44px!important}
       <div class="sp-proof rv sp-zoom">
         <h2>Conversations are our home ground</h2>
         <p>Our messaging campaigns have started 166 customer conversations at ₹3.37 each, 87 at ₹3.04, 65 at ₹2.94 and 44 at ₹3.18. Every one of those chats landed on a phone like yours. Your numbers will depend on your business and budget — we report them honestly, with screenshots.</p>
-        <div class="sp-stats"><div class="sp-stat"><b><span data-sp-count="166">0</span></b><span>conversations · ₹3.37 each</span></div><div class="sp-stat"><b><span data-sp-count="87">0</span></b><span>conversations · ₹3.04 each</span></div><div class="sp-stat"><b><span data-sp-count="65">0</span></b><span>conversations · ₹2.94 each</span></div><div class="sp-stat"><b><span data-sp-count="44">0</span></b><span>conversations · ₹3.18 each</span></div></div>
+        <div class="sp-stats"><div class="sp-stat"><b><span data-sp-count="166">166</span></b><span>conversations · ₹3.37 each</span></div><div class="sp-stat"><b><span data-sp-count="87">87</span></b><span>conversations · ₹3.04 each</span></div><div class="sp-stat"><b><span data-sp-count="65">65</span></b><span>conversations · ₹2.94 each</span></div><div class="sp-stat"><b><span data-sp-count="44">44</span></b><span>conversations · ₹3.18 each</span></div></div>
         <a href="/#results" class="btn btn-gold">See the Campaign Proof →</a>
       </div>
       <div class="sp-price rv sp-zoom" style="margin-top:26px">
@@ -272,7 +272,7 @@ footer{padding-top:44px!important}
 document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
 document.querySelectorAll('.faq-q,.sp-faq-q,details summary').forEach(function(q){q.addEventListener('click',function(){var p=q.parentElement;p.classList.toggle('open')})});
 var hb=document.querySelector('.hamburger,.menu-btn,#menuBtn');if(hb){hb.addEventListener('click',function(){document.body.classList.toggle('menu-open');var n=document.querySelector('.mobile-menu,.nav-links');if(n)n.classList.toggle('open')})}
-document.querySelectorAll('[data-count]').forEach(function(e){e.textContent=e.getAttribute('data-count')});
+document.querySelectorAll('[data-count],[data-sp-count]').forEach(function(e){e.textContent=e.getAttribute('data-count')||e.getAttribute('data-sp-count')});
 </script>
 </body>
 </html>

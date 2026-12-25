@@ -126,7 +126,7 @@ footer{padding-top:44px!important}
       <div class="sp-proof rv sp-zoom">
         <h2>Content made daily, for real brands</h2>
         <p>Posters and reels go out every day for a pathology lab, a hospital, a clinic and our own agency — each design different, brand identity always one. See the actual work before you decide; no stock portfolio, no borrowed samples.</p>
-        <div class="sp-stats"><div class="sp-stat"><b><span data-sp-count="7">0</span>/7</b><span>days fresh content goes live</span></div><div class="sp-stat"><b><span data-sp-count="2">0</span> sec</b><span>hook rule on every reel</span></div><div class="sp-stat"><b>12–15</b><span>reels/month on Premium plan</span></div><div class="sp-stat"><b><span data-sp-count="100">0</span>%</b><span>approval before posting</span></div></div>
+        <div class="sp-stats"><div class="sp-stat"><b><span data-sp-count="7">7</span>/7</b><span>days fresh content goes live</span></div><div class="sp-stat"><b><span data-sp-count="2">2</span> sec</b><span>hook rule on every reel</span></div><div class="sp-stat"><b>12–15</b><span>reels/month on Premium plan</span></div><div class="sp-stat"><b><span data-sp-count="100">100</span>%</b><span>approval before posting</span></div></div>
         <a href="/#work" class="btn btn-gold">Browse Our Posters &amp; Reels →</a>
       </div>
       <div class="sp-price rv sp-zoom" style="margin-top:26px">
@@ -273,7 +273,7 @@ footer{padding-top:44px!important}
 document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
 document.querySelectorAll('.faq-q,.sp-faq-q,details summary').forEach(function(q){q.addEventListener('click',function(){var p=q.parentElement;p.classList.toggle('open')})});
 var hb=document.querySelector('.hamburger,.menu-btn,#menuBtn');if(hb){hb.addEventListener('click',function(){document.body.classList.toggle('menu-open');var n=document.querySelector('.mobile-menu,.nav-links');if(n)n.classList.toggle('open')})}
-document.querySelectorAll('[data-count]').forEach(function(e){e.textContent=e.getAttribute('data-count')});
+document.querySelectorAll('[data-count],[data-sp-count]').forEach(function(e){e.textContent=e.getAttribute('data-count')||e.getAttribute('data-sp-count')});
 </script>
 </body>
 </html>

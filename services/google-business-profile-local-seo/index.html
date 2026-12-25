@@ -126,7 +126,7 @@ footer{padding-top:44px!important}
       <div class="sp-proof rv sp-zoom">
         <h2>We practise what we sell: 5.0 on Google</h2>
         <p>Our own Google Business Profile is rated 5.0 — set up and managed with the same method we use for clients. Local ranking also depends on reviews, distance and competition, so no honest agency guarantees the top spot. What we do is keep every signal Google checks complete, fresh and correct.</p>
-        <div class="sp-stats"><div class="sp-stat"><b><span data-sp-count="5.0" data-sp-dec="1">0</span>★</b><span>our Google rating</span></div><div class="sp-stat"><b><span data-sp-count="7">0</span>/7</b><span>days content stays in sync</span></div><div class="sp-stat"><b><span data-sp-count="6">0</span></b><span>Google reviews behind our 5.0 rating</span></div><div class="sp-stat"><b><span data-sp-count="166">0</span></b><span>conversations · ₹3.37 each · ₹558.85 spend</span></div></div>
+        <div class="sp-stats"><div class="sp-stat"><b><span data-sp-count="5.0" data-sp-dec="1">0</span>★</b><span>our Google rating</span></div><div class="sp-stat"><b><span data-sp-count="7">7</span>/7</b><span>days content stays in sync</span></div><div class="sp-stat"><b><span data-sp-count="6">6</span></b><span>Google reviews behind our 5.0 rating</span></div><div class="sp-stat"><b><span data-sp-count="166">166</span></b><span>conversations · ₹3.37 each · ₹558.85 spend</span></div></div>
         <a href="/#contact" class="btn btn-gold">Get a Free Profile Check →</a>
       </div>
       <div class="sp-price rv sp-zoom" style="margin-top:26px">
@@ -273,7 +273,7 @@ footer{padding-top:44px!important}
 document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
 document.querySelectorAll('.faq-q,.sp-faq-q,details summary').forEach(function(q){q.addEventListener('click',function(){var p=q.parentElement;p.classList.toggle('open')})});
 var hb=document.querySelector('.hamburger,.menu-btn,#menuBtn');if(hb){hb.addEventListener('click',function(){document.body.classList.toggle('menu-open');var n=document.querySelector('.mobile-menu,.nav-links');if(n)n.classList.toggle('open')})}
-document.querySelectorAll('[data-count]').forEach(function(e){e.textContent=e.getAttribute('data-count')});
+document.querySelectorAll('[data-count],[data-sp-count]').forEach(function(e){e.textContent=e.getAttribute('data-count')||e.getAttribute('data-sp-count')});
 </script>
 </body>
 </html>

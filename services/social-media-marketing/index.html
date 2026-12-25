@@ -126,7 +126,7 @@ footer{padding-top:44px!important}
       <div class="sp-proof rv sp-zoom">
         <h2>A page that looks alive wins the customer</h2>
         <p>Before messaging you, customers check your profile. A page with fresh, premium content every day builds trust before the first conversation — and when we add Meta ads, that same content converts: our best campaign brought 166 messaging conversations at ₹3.37 each. Results vary by business; consistency is what we control, daily.</p>
-        <div class="sp-stats"><div class="sp-stat"><b><span data-sp-count="7">0</span>/7</b><span>days a week we post for clients</span></div><div class="sp-stat"><b><span data-sp-count="166">0</span></b><span>conversations in our best ads campaign</span></div><div class="sp-stat"><b><span data-sp-count="5.0" data-sp-dec="1">0</span>★</b><span>our own Google rating</span></div><div class="sp-stat"><b><span data-sp-count="3">0</span></b><span>healthcare clients managed daily</span></div></div>
+        <div class="sp-stats"><div class="sp-stat"><b><span data-sp-count="7">7</span>/7</b><span>days a week we post for clients</span></div><div class="sp-stat"><b><span data-sp-count="166">166</span></b><span>conversations in our best ads campaign</span></div><div class="sp-stat"><b><span data-sp-count="5.0" data-sp-dec="1">0</span>★</b><span>our own Google rating</span></div><div class="sp-stat"><b><span data-sp-count="3">3</span></b><span>healthcare clients managed daily</span></div></div>
         <a href="/#work" class="btn btn-gold">See Our Work →</a>
       </div>
       <div class="sp-price rv sp-zoom" style="margin-top:26px">
@@ -273,7 +273,7 @@ footer{padding-top:44px!important}
 document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
 document.querySelectorAll('.faq-q,.sp-faq-q,details summary').forEach(function(q){q.addEventListener('click',function(){var p=q.parentElement;p.classList.toggle('open')})});
 var hb=document.querySelector('.hamburger,.menu-btn,#menuBtn');if(hb){hb.addEventListener('click',function(){document.body.classList.toggle('menu-open');var n=document.querySelector('.mobile-menu,.nav-links');if(n)n.classList.toggle('open')})}
-document.querySelectorAll('[data-count]').forEach(function(e){e.textContent=e.getAttribute('data-count')});
+document.querySelectorAll('[data-count],[data-sp-count]').forEach(function(e){e.textContent=e.getAttribute('data-count')||e.getAttribute('data-sp-count')});
 </script>
 </body>
 </html>
