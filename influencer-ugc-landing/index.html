@@ -616,7 +616,43 @@ footer .foot-water{font-size:clamp(3rem,10vw,6rem)!important}
  footer .foot-grid{gap:16px!important}
 }
 </style>
-</head>
+<style id="moksh-footer-g">
+/* moksh-footer-20261225g compact premium footer redesign */
+footer{padding:26px 0 0!important}
+footer .foot-grid{gap:18px 24px!important;padding-bottom:16px!important;font-size:.86rem!important}
+footer .foot-brand .logo{margin-bottom:10px!important}
+footer .foot-brand p{font-size:.86rem!important;line-height:1.5!important;max-width:330px!important;margin-top:0!important}
+footer .foot-rating{padding:6px 12px!important;margin-top:11px!important;font-size:.82rem!important;gap:8px!important}
+footer .social-row{margin-top:11px!important;gap:9px!important}
+footer .social-btn{width:38px!important;height:38px!important;min-width:38px!important}
+footer .social-btn svg{width:17px!important;height:17px!important}
+footer .foot-grid h2{font-size:.8rem!important;letter-spacing:.15em!important;margin-bottom:12px!important;padding-bottom:8px!important}
+footer .foot-grid ul{gap:1px!important}
+footer .foot-grid li{margin-bottom:0!important}
+footer .foot-grid ul a{position:relative!important;padding:4px 0 4px 17px!important;min-height:30px!important;font-size:.86rem!important;line-height:1.4!important;display:inline-flex!important;align-items:center!important}
+footer .foot-grid ul a::before{content:"›"!important;position:absolute!important;left:2px!important;top:50%!important;transform:translateY(-54%)!important;color:var(--gold2,#e9bc4a)!important;font-weight:800!important;font-size:1rem!important;line-height:1!important}
+footer .foot-grid ul a:hover{transform:translateX(3px)!important}
+footer .foot-grid ul a:hover::before{transform:translateY(-54%) translateX(2px)!important}
+footer .foot-contact a{padding-left:0!important;gap:10px!important;align-items:flex-start!important}
+footer .foot-contact a::before{display:none!important;content:none!important}
+footer .foot-ic{width:30px!important;height:30px!important;border-radius:9px!important;font-size:.85rem!important}
+footer .foot-ic svg{width:14px!important;height:14px!important}
+footer .foot-landing{padding:8px 0 2px!important}
+footer .foot-landing summary{font-size:.84rem!important;padding:6px 2px!important;cursor:pointer}
+footer .foot-landing-links{gap:7px!important;margin-top:8px!important}
+footer .foot-landing-links a{padding:6px 12px!important;font-size:.82rem!important;min-height:0!important}
+footer .foot-landing-links a::before{display:none!important;content:none!important}
+footer .foot-bottom{padding:12px 0 calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;font-size:.78rem!important;gap:7px!important}
+footer .foot-water{font-size:clamp(2.6rem,9vw,5rem)!important;bottom:-16px!important}
+@media(max-width:760px){
+ footer{padding:22px 0 0!important}
+ footer .foot-grid{grid-template-columns:1fr 1fr!important;gap:18px 16px!important;padding-bottom:14px!important}
+ footer .foot-brand,footer .foot-col-contact{grid-column:1/-1!important}
+ footer .social-btn{width:37px!important;height:37px!important;min-width:37px!important}
+ footer .foot-grid ul a{font-size:.85rem!important;min-height:29px!important;padding:3px 0 3px 16px!important}
+ footer .foot-bottom{flex-direction:column!important;text-align:center!important}
+}
+</style></head>
 <body>
 
 <header>
