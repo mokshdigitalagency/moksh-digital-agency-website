@@ -1,19 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mokshagency.in/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://mokshagency.in/services/meta-ads/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mokshagency.in/services/social-media-marketing/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mokshagency.in/services/clinic-hospital-marketing/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mokshagency.in/services/google-business-profile-local-seo/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mokshagency.in/services/instagram-reels-content-creation/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mokshagency.in/services/whatsapp-marketing/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mokshagency.in/tips/boost-vs-ads-manager/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mokshagency.in/tips/whatsapp-fast-reply/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mokshagency.in/tips/profile-mistakes/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mokshagency.in/tips/reel-hooks/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mokshagency.in/tips/google-business-profile-optimisation/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mokshagency.in/tips/meta-ads-cost-per-lead-india/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mokshagency.in/tips/instagram-marketing-clinics-hospitals-india/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mokshagency.in/tips/facebook-lead-ads-vs-whatsapp-ads-india/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://mokshagency.in/#about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://mokshagency.in/#services</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://mokshagency.in/#pricing</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mokshagency.in/#work</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mokshagency.in/#work</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://mokshagency.in/#results</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mokshagency.in/#tips</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mokshagency.in/#tips</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://mokshagency.in/#contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mokshagency.in/#tips-google-business-profile-optimisation</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mokshagency.in/#tips-meta-ads-cost-per-lead-india</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mokshagency.in/#tips-boost-vs-ads-manager</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mokshagency.in/#tips-whatsapp-fast-reply</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mokshagency.in/#tips-profile-mistakes</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mokshagency.in/#tips-reel-hooks</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mokshagency.in/#tips-instagram-marketing-clinics-hospitals-india</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mokshagency.in/#tips-facebook-lead-ads-vs-whatsapp-ads-india</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
