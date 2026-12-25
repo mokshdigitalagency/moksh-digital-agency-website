@@ -1292,3 +1292,17 @@ footer .foot-contact a:hover .foot-ic{background:linear-gradient(140deg,var(--go
   .sp-steps::after{transform:none;transition:none}
   .sp-page .rv.sp-zoom{transform:none}
 }
+
+/* 2026-12-25 fix: FAQ badge overlap + related links rows (page-level padding shorthand was overriding badge clearance) */
+.sp-page .faq-q{padding-left:72px!important}
+.sp-page .faq-a p{padding-left:72px!important}
+.sp-page .faq-item::before{flex:none}
+.sp-rel{min-width:0}
+@media(max-width:760px){
+  .sp-page .faq-q{padding-left:64px!important}
+  .sp-page .faq-a p{padding-left:64px!important}
+  .sp-related{grid-template-columns:1fr!important;gap:10px!important}
+  .sp-rel{padding:11px 14px!important;min-height:52px!important;font-size:.95rem!important;gap:11px!important;border-radius:14px!important;line-height:1.3}
+  .sp-rel .ri{width:38px;height:38px;border-radius:11px;font-size:1.1rem}
+  .sp-rel .arr{margin-left:auto}
+}
