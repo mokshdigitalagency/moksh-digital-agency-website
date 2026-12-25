@@ -292,8 +292,69 @@ footer{padding-top:44px!important}
 .art-sec{padding:28px 0!important}
 @media(max-width:760px){.sec,section.sec{padding:20px 0!important}.hero,section.hero{padding:40px 0 26px!important}.feed-sec{padding:24px 0 2px!important}.page-hero{padding:36px 0 4px!important}.svc-hero,.sp-hero{padding:40px 0 26px!important}.cta{padding:24px 0!important}.cta-band{padding:28px 20px!important}footer{padding-top:32px!important}.foot-cta{margin:24px 0 22px!important}.art-sec{padding:18px 0!important}}
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" href="/favicon.svg">
-</head><body>
+<style id="universal-compact">
+/* universal compact premium + footer + FAQ same as clinic page 2026-12-25 */
+:root{--ink:#0a1f44;--ink2:#43577a;--navy:#0a2a6b;--blue:#1d5fd1;--gold:#c9971c;--gold2:#e9bc4a;--line:#dbe6f7;--sky:#8db4f2}
+.sec{padding:28px 0!important}.sec-head{margin:0 auto 26px}.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.35rem);line-height:1.18;margin:12px 0 8px}.sec-head p{font-size:.98rem;line-height:1.6}
+h1{font-size:clamp(2.15rem,4vw,3rem);line-height:1.12}h2{line-height:1.18}
+.btn{padding:12px 22px;min-height:46px;font-size:.94rem}
+.card{padding:22px;border-radius:20px}.card h3{font-size:1.08rem}.card p{font-size:.93rem;line-height:1.55}
+.sp-hero{padding:42px 0 34px!important}.sp-hero-copy h1{font-size:clamp(2.15rem,4vw,3rem);margin:16px 0 12px}.sp-hero-copy>p{font-size:1.02rem;line-height:1.6}.sp-ctas{margin-top:22px;gap:11px}.sp-chips{margin-top:16px;gap:8px}.sp-visual{max-width:470px;width:100%;margin:0 auto}
+.grid3{gap:16px}.steps{gap:14px}.step{padding:20px;border-radius:20px}.step h3{font-size:1.02rem}.step p{font-size:.9rem;line-height:1.55}
+.sp-proof{padding:36px 32px;border-radius:24px}.sp-proof h2{font-size:clamp(1.55rem,3vw,2.1rem)}.sp-stats{gap:12px;margin:24px 0 22px}.sp-stat{padding:18px 14px;border-radius:16px}.sp-stat b{font-size:2.05rem}.sp-stat b span{font-size:inherit!important;color:inherit;font-weight:inherit}.sp-stat>span{font-size:.84rem;line-height:1.45;display:block}
+.sp-price{padding:24px 26px;gap:18px;border-radius:22px}.cta-band{padding:36px 30px!important;border-radius:24px}.cta-band h2{font-size:clamp(1.6rem,3.2vw,2.2rem)}
+/* FAQ same everywhere */
+.faq{counter-reset:spfaq;max-width:860px;margin:0 auto;display:grid;gap:12px}
+.faq-item{counter-increment:spfaq;position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .35s,box-shadow .35s,transform .35s,background .35s}
+.faq-item::before{content:counter(spfaq,decimal-leading-zero);position:absolute;left:20px;top:15px;z-index:1;width:35px;height:35px;border-radius:11px;background:linear-gradient(140deg,var(--navy),var(--blue));color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem;pointer-events:none}
+.faq-item:hover{transform:translateY(-2px)}.faq-item.open{border-color:rgba(201,151,28,.8);background:linear-gradient(120deg,#fff,#fdf8ea)}
+.faq-item.open::before{background:linear-gradient(140deg,var(--gold),var(--gold2));color:#2a1e02}
+.faq-q{width:100%;background:none;border:none;text-align:left;padding:16px 18px 16px 72px!important;min-height:52px;font-weight:800;font-size:.96rem;color:var(--ink);display:flex;justify-content:space-between;gap:14px;align-items:center;cursor:pointer;font-family:inherit}
+.faq-q .chev{flex:none;width:30px;height:30px;border-radius:50%;background:#e6efff;color:var(--blue);display:grid;place-items:center;transition:transform .35s}
+.faq-item.open .chev{transform:rotate(180deg);background:linear-gradient(140deg,var(--gold),var(--gold2));color:#2a1e02}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.2,.7,.2,1)}
+.faq-item.open .faq-a{max-height:800px}.faq-a p{padding:0 22px 18px 72px!important;font-size:.95rem;line-height:1.6;color:var(--ink2);margin:0}
+.sp-related{gap:12px}.sp-rel{padding:14px 16px;min-height:54px;border-radius:15px}
+/* footer compact same font */
+footer .foot-cta{margin:30px 0 30px;padding:26px 28px;gap:20px;border-radius:22px}
+footer .foot-cta-txt h2{font-size:clamp(1.45rem,3vw,2rem);margin-bottom:6px}
+footer .foot-cta-txt p{font-size:.93rem;line-height:1.55}
+footer .foot-cta-btns{gap:10px}footer .foot-cta-btns .btn{padding:11px 18px;min-height:44px;font-size:.9rem}
+footer .foot-grid{gap:26px;padding-bottom:30px;font-size:.9rem}
+footer .foot-grid h2{font-size:1rem;margin-bottom:12px}
+footer .foot-grid li{margin-bottom:8px}footer .foot-grid a{font-size:.9rem;line-height:1.45}
+footer .foot-brand p{font-size:.9rem;line-height:1.55;max-width:320px}
+footer .foot-rating{padding:7px 13px;margin-top:13px;font-size:.84rem}
+footer .foot-bottom{padding:15px 0 calc(15px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:.84rem;gap:10px}
+footer .foot-water{font-size:clamp(4.5rem,12vw,8rem);bottom:-24px}
+@media(max-width:760px){
+.wrap{padding:0 14px}.sec{padding:19px 0!important}.sec-head{margin:0 auto 20px}.sec-head h2{font-size:1.48rem;margin:10px 0 7px}.sec-head p{font-size:.93rem}
+h1{font-size:1.82rem!important}.eyebrow{font-size:.68rem;letter-spacing:.1em;padding:6px 11px}
+.btn{padding:11px 14px;min-height:44px;font-size:.9rem}
+.card{padding:18px;border-radius:18px}.card h3{font-size:1.02rem}.card p{font-size:.9rem}
+.sp-hero{padding:28px 0 22px!important}.sp-hero-copy h1{font-size:1.82rem;margin:13px 0 10px}.sp-hero-copy>p{font-size:.96rem}
+.sp-ctas,.cta-band .row{flex-direction:row!important;flex-wrap:wrap;gap:9px}
+.sp-ctas .btn,.cta-band .row .btn{flex:1 1 calc(50% - 5px);width:auto;min-width:0;padding:11px 7px;font-size:.86rem;gap:6px}
+.sp-chips span{font-size:.78rem;padding:7px 11px}.sp-visual{max-width:360px}
+.grid3,.steps{gap:12px}.step{padding:16px}
+.sp-proof{padding:24px 18px;border-radius:20px}.sp-proof h2{font-size:1.42rem}.sp-proof>p{font-size:.93rem}
+.sp-stats{grid-template-columns:repeat(2,1fr);gap:10px;margin:19px 0 18px}.sp-stat{padding:15px 12px}.sp-stat b{font-size:1.9rem}.sp-stat-latest{grid-column:span 2}
+.sp-price{padding:20px 18px;gap:13px}.sp-price .btn{width:100%}
+.cta-band{padding:26px 18px!important;border-radius:20px}.cta-band h2{font-size:1.45rem}.cta-band p{font-size:.93rem}
+.faq{gap:10px}.faq-item::before{left:15px;top:13px;width:33px;height:33px}
+.faq-q{padding:14px 14px 14px 60px!important;min-height:50px;font-size:.93rem}
+.faq-a p{padding:0 16px 16px 60px!important;font-size:.92rem}
+.sp-related{grid-template-columns:1fr!important;gap:9px}.sp-rel{padding:12px 14px;min-height:50px;font-size:.92rem}
+footer .foot-cta{margin:22px 0 24px;padding:22px 18px;gap:16px;border-radius:20px}
+footer .foot-cta-txt h2{font-size:1.42rem}footer .foot-cta-txt p{font-size:.9rem}
+footer .foot-cta-btns{flex-direction:row!important;flex-wrap:wrap;width:100%;gap:9px}
+footer .foot-cta-btns .btn{flex:1 1 calc(50% - 5px);width:auto;min-width:0;padding:11px 7px;font-size:.86rem;white-space:normal;text-align:center;justify-content:center}
+footer .foot-grid{gap:22px 18px;padding-bottom:24px;font-size:.88rem}
+footer .foot-grid h2{font-size:.95rem;margin-bottom:10px}footer .foot-grid a{font-size:.88rem}
+footer .foot-brand p{font-size:.88rem}footer .foot-bottom{font-size:.82rem;padding:13px 0 calc(13px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+section.faq{max-width:none;display:block}section.faq .faq-item{margin:0 auto 12px;max-width:860px}section.faq h2{text-align:center;margin-bottom:20px}
+</style></head><body>
 <header>
   <div class="wrap">
     <div class="nav">
@@ -334,7 +395,7 @@ footer{padding-top:44px!important}
 <a class="btn btn-wa" href="https://wa.me/917027690991?text=Hi%20Moksh%20Digital%20Agency%2C%20I%20want%20to%20grow%20my%20business.%20Please%20share%20details." target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn btn-gold" href="/free-audit/">Get My Free Audit →</a>
 <div class="chips"><span>★ 5.0 on Google (6 reviews)</span><span>India &amp; Worldwide</span><span>Real results, no fake claims</span></div></div></section>
 <section class="sec"><div class="wrap"><h2>What we do</h2><div class="grid"><div class="card"><h3>Result-led content</h3><p>Toppers, selections and student stories presented credibly.</p></div><div class="card"><h3>Batch campaigns</h3><p>New batch announcements with urgency and clear CTA.</p></div><div class="card"><h3>Parent trust content</h3><p>Fees, timings and faculty explained in simple posts.</p></div><div class="card"><h3>WhatsApp enquiries</h3><p>Counselling chats instead of missed calls.</p></div></div></div></section><section class="sec band"><div class="wrap"><h2>Real proof</h2><div class="grid"><div class="card"><div class="stat">166</div><p>messaging conversations in our best campaign</p></div><div class="card"><div class="stat">₹3.37</div><p>per conversation</p></div><div class="card"><div class="stat">87 / 65 / 44</div><p>conversations in other real campaigns</p></div><div class="card"><div class="stat">5.0★</div><p>on Google (6 reviews)</p></div></div></div></section>
-<section class="sec faq"><div class="wrap"><h2>Frequently Asked Questions</h2><details><summary><b>Do you work outside your city?</b></summary><p>Yes — businesses across India and worldwide, fully online.</p></details><details><summary><b>How do we start?</b></summary><p>WhatsApp us for a free Instagram audit; we show growth points before any package talk.</p></details></div></section>
+<section class="sec faq"><div class="wrap"><h2>Frequently Asked Questions</h2><div class="faq-item"><button class="faq-q" aria-expanded="false">Do you work outside your city?<span class="chev" aria-hidden="true">▾</span></button><div class="faq-a"><p>Yes — businesses across India and worldwide, fully online.</p></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false">How do we start?<span class="chev" aria-hidden="true">▾</span></button><div class="faq-a"><p>WhatsApp us for a free Instagram audit; we show growth points before any package talk.</p></div></div></div></section>
 <section class="sec band"><div class="wrap"><h2>Ready to grow?</h2><p>Talk to Moksh Digital Agency on WhatsApp at +91 70276 90991, or start with a free Instagram audit.</p><a class="btn btn-wa" href="https://wa.me/917027690991?text=Hi%20Moksh%20Digital%20Agency%2C%20I%20want%20to%20grow%20my%20business.%20Please%20share%20details." target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn btn-gold" href="/free-audit/">Free Audit →</a></div></section></main>
 <footer>
   <span class="foot-water" aria-hidden="true">MOKSH</span>
@@ -413,4 +474,6 @@ footer{padding-top:44px!important}
   <a class="sticky-call" href="tel:+917027690991" aria-label="Call Moksh Digital Agency"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call Now</a>
   <a class="sticky-wa" href="https://wa.me/917027690991?text=Hi%20Moksh%20Digital%20Agency%2C%20I%20want%20to%20grow%20my%20business.%20Please%20share%20details." target="_blank" rel="noopener" aria-label="Chat with Moksh Digital Agency on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#128C7E" transform="translate(5.4 5.4) scale(0.55)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>WhatsApp Us</a>
 </nav>
-<script>(function(){var b=document.getElementById('burger'),m=document.getElementById('mobileMenu');if(b&&m){b.addEventListener('click',function(){var o=m.classList.toggle('open');b.classList.toggle('open',o);b.setAttribute('aria-expanded',o);});m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');b.classList.remove('open');});});}var h=document.querySelector('header');addEventListener('scroll',function(){if(h)h.classList.toggle('scrolled',scrollY>10);},{passive:true});})();</script></body></html>
+<script>(function(){var b=document.getElementById('burger'),m=document.getElementById('mobileMenu');if(b&&m){b.addEventListener('click',function(){var o=m.classList.toggle('open');b.classList.toggle('open',o);b.setAttribute('aria-expanded',o);});m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');b.classList.remove('open');});});}var h=document.querySelector('header');addEventListener('scroll',function(){if(h)h.classList.toggle('scrolled',scrollY>10);},{passive:true});})();</script><script>/* universal FAQ slide-open same as clinic */
+document.querySelectorAll('.faq-item .faq-q').forEach(function(q){if(q.dataset.faqBound)return;q.dataset.faqBound=1;q.addEventListener('click',function(){var item=q.closest('.faq-item'),a=item.querySelector('.faq-a'),was=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(o){o.classList.remove('open');var oa=o.querySelector('.faq-a');if(oa)oa.style.maxHeight='0px';var oq=o.querySelector('.faq-q');if(oq)oq.setAttribute('aria-expanded','false')});if(!was){item.classList.add('open');q.setAttribute('aria-expanded','true');if(a)a.style.maxHeight=a.scrollHeight+'px'}})});
+</script></body></html>
