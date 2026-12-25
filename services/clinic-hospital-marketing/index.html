@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261225c">
+<link rel="stylesheet" href="/assets/site.css?v=20261225d">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CSG6WLGZ8R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CSG6WLGZ8R');</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Clinic &amp; Hospital Marketing", "description": "Clinic & hospital marketing for healthcare businesses across India and worldwide: daily health posters, doctor reels and Meta lead campaigns. Trusted by a lab, a hospital and a gynae clinic.", "url": "https://mokshagency.in/services/clinic-hospital-marketing/", "provider": {"@type": "LocalBusiness", "name": "Moksh Digital Agency", "url": "https://mokshagency.in/", "telephone": "+91-7027690991", "email": "mokshdigitalagency@gmail.com", "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "6", "bestRating": "5", "worstRating": "1"}}, "areaServed": [{"@type": "Country", "name": "India"}, {"@type": "Place", "name": "Worldwide"}]}</script>
@@ -422,7 +422,6 @@ section.faq{max-width:none;display:block}section.faq .faq-item{margin:0 auto 12p
 
 <script>
 document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
-document.querySelectorAll('.faq-q,.sp-faq-q').forEach(function(q){q.addEventListener('click',function(){var item=q.closest('.faq-item')||q.parentElement;var a=item.querySelector('.faq-a');var willOpen=!item.classList.contains('open');var box=item.closest('.faq,.art-faq');if(box){box.querySelectorAll('.faq-item.open').forEach(function(o){if(o!==item){o.classList.remove('open');var oa=o.querySelector('.faq-a');if(oa)oa.style.maxHeight='0px';var oq=o.querySelector('.faq-q,.sp-faq-q');if(oq)oq.setAttribute('aria-expanded','false');}});}item.classList.toggle('open',willOpen);q.setAttribute('aria-expanded',willOpen?'true':'false');if(a){a.style.maxHeight=willOpen?a.scrollHeight+'px':'0px';}});});
 var hb=document.querySelector('.hamburger,.menu-btn,#menuBtn');if(hb){hb.addEventListener('click',function(){document.body.classList.toggle('menu-open');var n=document.querySelector('.mobile-menu,.nav-links');if(n)n.classList.toggle('open')})}
 document.querySelectorAll('[data-count],[data-sp-count]').forEach(function(e){e.textContent=e.getAttribute('data-count')||e.getAttribute('data-sp-count')});
 </script>
