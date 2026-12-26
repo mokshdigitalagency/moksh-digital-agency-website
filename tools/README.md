@@ -25,3 +25,5 @@ Licensed under the [MIT License](../LICENSE) — free to use, copy and modify.
 - Reel Hook Generator: https://mokshagency.in/tools/reel-hook-generator/
 
 On the live website these tools are linked from the header **Free Tools** menu on every page (desktop dropdown + mobile menu), each opening its own page above.
+
+- **Free QR Code Generator by Moksh Agency** — https://mokshagency.in/tools/qr-code-generator/ (link/text daalo, QR PNG download)
