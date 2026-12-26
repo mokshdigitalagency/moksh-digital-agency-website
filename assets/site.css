@@ -1454,3 +1454,6 @@ footer .foot-water{font-size:clamp(2.6rem,9vw,5rem)!important;bottom:-16px!impor
 @media(max-width:900px){footer .foot-grid{grid-template-columns:1fr 1fr!important}footer .foot-brand,footer .foot-col-contact{grid-column:1/-1!important}}
 @media(max-width:760px){footer{padding:22px 0 0!important}footer .wrap{padding:0 16px!important}footer .foot-grid{grid-template-columns:1fr 1fr!important;gap:18px 16px!important;padding-bottom:14px!important}footer .foot-brand,footer .foot-col-contact{grid-column:1/-1!important}footer .social-btn{width:37px!important;height:37px!important;min-width:37px!important}footer .foot-grid ul a{font-size:.85rem!important;min-height:29px!important;padding:3px 0 3px 16px!important}footer .foot-bottom{flex-direction:column!important;text-align:center!important;justify-content:center!important}}
 
+
+/* foot-rating-fix */
+footer .foot-rating{box-sizing:border-box!important;max-width:100%!important;flex-wrap:wrap!important;row-gap:2px!important;column-gap:7px!important;line-height:1.25!important}footer .foot-rating .stars{color:#f5a623!important;-webkit-text-fill-color:#f5a623!important;letter-spacing:1.5px!important;white-space:nowrap!important}
