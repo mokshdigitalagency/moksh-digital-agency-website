@@ -15,3 +15,11 @@ Everything is plain HTML/CSS/JavaScript in [`index.html`](index.html) — no bac
 Made by [Moksh Digital Agency](https://mokshagency.in/) — social media marketing, Meta ads and Google growth for businesses across India & worldwide.
 
 Licensed under the [MIT License](../LICENSE) — free to use, copy and modify.
+
+## Tool pages (SEO)
+- Hub: https://mokshagency.in/tools/
+- Poster Maker: https://mokshagency.in/tools/poster-maker/ — on-the-spot design engine, har generate par naya layout/colours/typography user ki information ke basis par
+- WhatsApp Link Generator: https://mokshagency.in/tools/whatsapp-link-generator/
+- Instagram Bio Generator: https://mokshagency.in/tools/instagram-bio-generator/
+- Caption Generator: https://mokshagency.in/tools/caption-generator/
+- Reel Hook Generator: https://mokshagency.in/tools/reel-hook-generator/
