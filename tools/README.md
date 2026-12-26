@@ -23,3 +23,5 @@ Licensed under the [MIT License](../LICENSE) — free to use, copy and modify.
 - Instagram Bio Generator: https://mokshagency.in/tools/instagram-bio-generator/
 - Caption Generator: https://mokshagency.in/tools/caption-generator/
 - Reel Hook Generator: https://mokshagency.in/tools/reel-hook-generator/
+
+On the live website these tools are linked from the header **Free Tools** menu on every page (desktop dropdown + mobile menu), each opening its own page above.
