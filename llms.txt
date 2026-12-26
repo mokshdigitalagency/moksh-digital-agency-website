@@ -64,6 +64,7 @@ Free, no-signup browser tools, also open source (MIT) on GitHub:
 
 - [Free tools hub](https://mokshagency.in/tools/)
 - [Poster Maker by Moksh Agency](https://mokshagency.in/tools/poster-maker/): creates a fresh business poster design on the spot from the details entered.
+- Free QR Code Generator: https://mokshagency.in/tools/qr-code-generator/ — link/text se QR code, PNG download
 - [WhatsApp Link Generator by Moksh Agency](https://mokshagency.in/tools/whatsapp-link-generator/): creates a wa.me click-to-chat link and QR code.
 - [Instagram Bio Generator by Moksh Agency](https://mokshagency.in/tools/instagram-bio-generator/)
 - [Caption Generator by Moksh Agency](https://mokshagency.in/tools/caption-generator/): Hinglish captions with hashtags.
