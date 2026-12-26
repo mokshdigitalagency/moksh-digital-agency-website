@@ -254,6 +254,12 @@ footer ul a svg{width:18px;height:18px;flex:none;margin-right:9px}
 .check-list li{display:flex;gap:12px;font-weight:600;color:var(--ink2)}
 .check-list .tick{flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--sky));color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800;margin-top:1px}
 .proof-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+#page-results .proof-img{object-fit:contain;background:#fff}
+#page-results .cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+#page-results .cert-grid .proof-img{aspect-ratio:4/3;width:100%}
+#page-results .capital-table td,#page-results .capital-table th{white-space:nowrap}
+#page-results .capital-table tfoot td{font-weight:800;background:rgba(212,175,55,.14)}
+@media(max-width:760px){#page-results .cert-grid{grid-template-columns:1fr}}
 .proof-img{border-radius:var(--r);border:1px solid var(--line);box-shadow:var(--shadow-sm);cursor:zoom-in;width:100%;height:auto;transition:transform .35s;background:#fff}
 .proof-img:hover{transform:scale(1.015)}
 .proof-cap{font-size:.88rem;color:var(--muted);font-weight:600;margin-top:10px;text-align:center}
@@ -4282,22 +4288,51 @@ footer .foot-water{font-size:clamp(2.6rem,9vw,5rem)!important;bottom:-16px!impor
   <div class="sec" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head rv">
-        <span class="eyebrow"><span class="dot"></span> More Proof From Past Work</span>
-        <h2>Reach, Google growth <span class="grad">&amp; certified skills</span></h2>
-        <p>Real screenshots from earlier client work — shared exactly as reported, with no cost claims where spend was not shown.</p>
+        <span class="eyebrow"><span class="dot"></span> Past Client Work</span>
+        <h2>Capital Super Speciality Hospital <span class="grad">results</span></h2>
+        <p>Real Meta ads results from our work with Capital Super Speciality Hospital. The result Meta reported was <b>messaging conversations started</b> — patients messaging the hospital directly. Shared exactly as reported, with no cost claims where spend was not shown.</p>
       </div>
       <div class="grid3" style="margin-bottom:26px">
-        <div class="card rv"><div class="ic">📣</div><h3>111,994 people reached</h3><p>169,475 impressions in one Meta ads campaign summary.</p></div>
-        <div class="card rv rv-d1"><div class="ic">📍</div><h3>3,526 Google interactions</h3><p>Google Business Profile interactions, Jan–Jun 2026.</p></div>
-        <div class="card rv rv-d2"><div class="ic">🧭</div><h3>2,226 direction requests</h3><p>People asked Google for directions, Jan–Jun 2026.</p></div>
+        <div class="card rv"><div class="ic">📣</div><h3>111,994 people reached</h3><p>Total reach across the Capital Super Speciality Hospital ad sets.</p></div>
+        <div class="card rv rv-d1"><div class="ic">👀</div><h3>169,475 impressions</h3><p>How many times the hospital's ads were shown in total.</p></div>
+        <div class="card rv rv-d2"><div class="ic">💬</div><h3>82 messaging conversations</h3><p>Total conversations started across all ad sets in the screenshot below.</p></div>
       </div>
-      <div class="proof-grid" style="margin-bottom:34px">
-        <div class="rv"><img class="proof-img zoomable" data-a="reachProof" alt="Meta ads screenshot showing 111,994 reach and 169,475 impressions" width="912" height="527" loading="lazy"><p class="proof-cap">111,994 reach • 169,475 impressions</p></div>
-        <div class="rv rv-d1"><h3 style="margin-bottom:10px">Google-certified founder</h3><p>Sagar Sharma holds Google certifications in AI-Powered Performance Ads and Conversion Optimization — both valid until 28 April 2027. The same certified approach goes into every Moksh campaign: test, measure, and scale what the numbers prove.</p></div>
+      <div class="rv" style="overflow-x:auto;border-radius:var(--r);margin-bottom:26px">
+        <table class="capital-table" aria-label="Capital Super Speciality Hospital Meta ads results by ad set">
+          <thead><tr><th>Ad Set Period</th><th>Reach</th><th>Impressions</th><th>Messaging Conversations</th></tr></thead>
+          <tbody>
+            <tr><td>29 Jun – 20 Jul 2026</td><td>39,575</td><td>56,666</td><td><b>18</b></td></tr>
+            <tr><td>6 – 10 Jul 2026</td><td>20,185</td><td>30,571</td><td><b>12</b></td></tr>
+            <tr><td>2 – 4 Jul 2026</td><td>17,518</td><td>23,599</td><td><b>26</b></td></tr>
+            <tr><td>27 Jun – 20 Jul 2026</td><td>16,054</td><td>27,515</td><td><b>6</b></td></tr>
+            <tr><td>8 – 10 Jul 2026</td><td>14,020</td><td>16,746</td><td><b>6</b></td></tr>
+            <tr><td>11 – 17 Jul 2026</td><td>10,782</td><td>11,251</td><td><b>10</b></td></tr>
+            <tr><td>11 – 17 Jul 2026</td><td>2,978</td><td>3,127</td><td><b>4</b></td></tr>
+          </tbody>
+          <tfoot><tr><td>Total — Capital Super Speciality Hospital</td><td>111,994</td><td>169,475</td><td>82 conversations</td></tr></tfoot>
+        </table>
       </div>
-      <div class="proof-grid">
-        <div class="rv"><img class="proof-img zoomable" data-a="certAI" alt="Google AI-Powered Performance Ads certificate of Sagar Sharma, valid until 28 April 2027" width="792" height="616" loading="lazy"><p class="proof-cap">Google AI-Powered Performance Ads — Sagar Sharma</p></div>
-        <div class="rv rv-d1"><img class="proof-img zoomable" data-a="certConv" alt="Google Conversion Optimization certificate of Sagar Sharma, valid until 28 April 2027" width="788" height="610" loading="lazy"><p class="proof-cap">Google Conversion Optimization — Sagar Sharma</p></div>
+      <div class="rv" style="margin-bottom:40px"><img class="proof-img zoomable" data-a="reachProof" alt="Capital Super Speciality Hospital Meta ads screenshot showing 111,994 reach, 169,475 impressions and messaging conversations by ad set" width="912" height="527" loading="lazy"><p class="proof-cap">Capital Super Speciality Hospital — 111,994 reach • 169,475 impressions • 82 messaging conversations in total</p></div>
+
+      <div class="sec-head rv">
+        <span class="eyebrow"><span class="dot"></span> Google Growth</span>
+        <h2>Google Business Profile <span class="grad">growth</span></h2>
+        <p>Real Google Business Profile performance from past client work, Jan–Jun 2026.</p>
+      </div>
+      <div class="grid3" style="margin-bottom:40px">
+        <div class="card rv"><div class="ic">📍</div><h3>3,526 Google interactions</h3><p>Google Business Profile interactions, Jan–Jun 2026.</p></div>
+        <div class="card rv rv-d1"><div class="ic">🧭</div><h3>2,226 direction requests</h3><p>People asked Google for directions, Jan–Jun 2026.</p></div>
+        <div class="card rv rv-d2"><div class="ic">⭐</div><h3>5.0 rated on Google</h3><p>Moksh Digital Agency's own Google rating from client reviews.</p></div>
+      </div>
+
+      <div class="sec-head rv">
+        <span class="eyebrow"><span class="dot"></span> Certified Skills</span>
+        <h2>Google-certified <span class="grad">founder</span></h2>
+        <p>Sagar Sharma holds Google certifications in AI-Powered Performance Ads and Conversion Optimization — both valid until 28 April 2027. The same certified approach goes into every Moksh campaign: test, measure, and scale what the numbers prove.</p>
+      </div>
+      <div class="cert-grid">
+        <div class="rv"><img class="proof-img zoomable" data-a="certAI" alt="Google AI-Powered Performance Ads certificate of Sagar Sharma, valid until 28 April 2027" width="792" height="616" loading="lazy"><p class="proof-cap">Google AI-Powered Performance Ads — Sagar Sharma, valid until 28 April 2027</p></div>
+        <div class="rv rv-d1"><img class="proof-img zoomable" data-a="certConv" alt="Google Conversion Optimization certificate of Sagar Sharma, valid until 28 April 2027" width="788" height="610" loading="lazy"><p class="proof-cap">Google Conversion Optimization — Sagar Sharma, valid until 28 April 2027</p></div>
       </div>
     </div>
   </div>
