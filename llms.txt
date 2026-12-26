@@ -1,0 +1,107 @@
+# Moksh Digital Agency
+
+> Moksh Digital Agency is a social media marketing and digital marketing agency founded by Sagar Sharma. Its office is in Model Town, Yamuna Nagar, Haryana 135001, India, and it serves businesses across India and worldwide, fully online. It helps businesses get customer enquiries through daily social media content, Meta (Facebook and Instagram) ads, WhatsApp marketing and Google Business Profile management. Healthcare marketing — hospitals, clinics and pathology labs — is a speciality, and it also works with restaurants, salons, real estate, coaching institutes, shops and other local and online businesses.
+
+## Key facts
+
+- Name: Moksh Digital Agency
+- Founder: Sagar Sharma
+- Website: https://mokshagency.in/
+- Email: mokshdigitalagency@gmail.com
+- Phone / WhatsApp: +91 7027690991 (https://wa.me/917027690991)
+- Instagram: https://www.instagram.com/mokshdigitalagency/ (@mokshdigitalagency)
+- Facebook: https://www.facebook.com/61576725343064
+- GitHub: https://github.com/mokshdigitalagency
+- Office address: Model Town, Yamuna Nagar, Haryana 135001, India
+- Area served: India and worldwide (remote/online)
+- Google rating: 5.0 stars from 6 reviews
+- Pricing: plans start at ₹9,999/month (Starter), ₹19,999/month (Growth) and ₹34,999/month (Premium). These are starting prices; the final quote depends on the business. Ad spend is paid by the client directly to Meta from the client's own ad account, separate from the agency fee.
+- Free offer: a free Instagram/social media audit is available at https://mokshagency.in/free-audit/
+- Approval rule: every poster, reel and caption is shown to the client for approval before it is published. Nothing goes live without client approval.
+- Results policy: Moksh Digital Agency does not guarantee leads, sales, rankings or results. It reports real campaign numbers with screenshots.
+
+## Verified results (real Meta ads messaging campaigns)
+
+These are messaging conversations started from Meta ads, not guaranteed sales:
+
+- 203 messaging conversations at ₹4.16 per conversation, ₹844.18 spent (latest and largest)
+- 194 messaging conversations at ₹4.00 per conversation, ₹775.89 spent
+- 166 messaging conversations at ₹3.37 per conversation, ₹558.85 spent
+- 87 messaging conversations at ₹3.04 per conversation, ₹264.21 spent
+- 65 messaging conversations at ₹2.94 per conversation, ₹191.37 spent
+- 44 messaging conversations at ₹3.18 per conversation, ₹139.87 spent
+
+## Services
+
+- [Social Media Marketing](https://mokshagency.in/services/social-media-marketing/): daily premium posters, reels, Facebook and Instagram management, approval-first posting.
+- [Meta Ads](https://mokshagency.in/services/meta-ads/): Facebook and Instagram lead and click-to-WhatsApp messaging campaigns run from the client's own ad account through partner access.
+- [Clinic and Hospital Marketing](https://mokshagency.in/services/clinic-hospital-marketing/): patient-education posters, doctor reels and enquiry campaigns for hospitals, clinics and labs.
+- [Google Business Profile and Local SEO](https://mokshagency.in/services/google-business-profile-local-seo/): profile optimisation, regular Google updates and review trust signals for "near me" searches.
+- [Instagram Reels and Content Creation](https://mokshagency.in/services/instagram-reels-content-creation/): hook-first reels with animated captions and premium posters.
+- [WhatsApp Marketing](https://mokshagency.in/services/whatsapp-marketing/): click-to-WhatsApp ads, quick replies and enquiry handling.
+- [Influencer and UGC Marketing](https://mokshagency.in/services/influencer-ugc-marketing/): creator and user-generated-content campaigns for small businesses.
+
+## Landing pages by business type
+
+- [Restaurant marketing](https://mokshagency.in/restaurant-marketing-landing/)
+- [Salon marketing](https://mokshagency.in/salon-marketing-landing/)
+- [Real estate marketing](https://mokshagency.in/real-estate-marketing-landing/)
+- [Coaching institute marketing](https://mokshagency.in/coaching-marketing-landing/)
+- [Clinic marketing](https://mokshagency.in/clinic-marketing-landing/)
+- [Social media marketing](https://mokshagency.in/social-media-marketing-landing/)
+- [Meta ads](https://mokshagency.in/meta-ads-landing/)
+- [Free audit](https://mokshagency.in/free-audit/)
+
+## Case studies
+
+- [Mangla Cosmo Gynae](https://mokshagency.in/case-studies/mangla-cosmo-gynae/): gynecology and fertility clinic; a leads campaign brought 106 messaging conversations at ₹3.13 each, ₹332.16 spent over 28 days.
+- [Vardaan Hospital](https://mokshagency.in/case-studies/vardaan-hospital/): daily urology awareness content on Facebook and Instagram.
+- [Dr. Nidhi Path Lab](https://mokshagency.in/case-studies/dr-nidhi-path-lab/): daily test-awareness posters for a pathology lab.
+
+## Free tools by Moksh Agency
+
+Free, no-signup browser tools, also open source (MIT) on GitHub:
+
+- [Free tools hub](https://mokshagency.in/tools/)
+- [Poster Maker by Moksh Agency](https://mokshagency.in/tools/poster-maker/): creates a fresh business poster design on the spot from the details entered.
+- [WhatsApp Link Generator by Moksh Agency](https://mokshagency.in/tools/whatsapp-link-generator/): creates a wa.me click-to-chat link and QR code.
+- [Instagram Bio Generator by Moksh Agency](https://mokshagency.in/tools/instagram-bio-generator/)
+- [Caption Generator by Moksh Agency](https://mokshagency.in/tools/caption-generator/): Hinglish captions with hashtags.
+- [Reel Hook Generator by Moksh Agency](https://mokshagency.in/tools/reel-hook-generator/)
+- Open source: https://github.com/mokshdigitalagency/free-instagram-tools-by-moksh-agency
+
+## Guides and blog
+
+- [Marketing tips and blog](https://mokshagency.in/#tips)
+- [Meta Ads cost per lead in India](https://mokshagency.in/tips/meta-ads-cost-per-lead-india/)
+- [Facebook lead ads vs click-to-WhatsApp ads](https://mokshagency.in/tips/facebook-lead-ads-vs-whatsapp-ads-india/)
+- [Instagram marketing for clinics and hospitals in India](https://mokshagency.in/tips/instagram-marketing-clinics-hospitals-india/)
+- [Google Business Profile optimisation](https://mokshagency.in/tips/google-business-profile-optimisation/)
+- [Restaurant marketing in India](https://mokshagency.in/tips/restaurant-marketing-india-get-more-customers/)
+- [WhatsApp link generator guide](https://mokshagency.in/tips/whatsapp-link-generator-create-chat-link-qr-code/)
+
+## Frequently asked questions
+
+### What does Moksh Digital Agency do?
+It manages social media marketing for businesses: daily premium posters and reels, Facebook and Instagram posting, Meta ads for customer conversations, WhatsApp marketing and Google Business Profile updates — with every post approved by the client before publishing.
+
+### Where is Moksh Digital Agency located, and who can hire it?
+The office is in Model Town, Yamuna Nagar, Haryana 135001, India. It works fully online with businesses across India and worldwide, so a business does not need to be in Yamuna Nagar to hire it.
+
+### How much does social media marketing cost at Moksh Digital Agency?
+Plans start at ₹9,999 per month. Growth (with Meta ads management) starts at ₹19,999 per month and Premium (daily content) at ₹34,999 per month. Ad spend is separate and is paid by the client directly to Meta.
+
+### Does Moksh Digital Agency guarantee leads or sales?
+No. It shows real past campaign numbers — for example 203 messaging conversations at ₹4.16 each — and reports each client's campaign with screenshots, but results depend on the business, offer, budget and market.
+
+### Which businesses does Moksh Digital Agency work with?
+Healthcare is a speciality (a hospital, a gynecology and fertility clinic and a pathology lab are current clients). It also works with restaurants, salons, real estate, coaching institutes, shops and service businesses.
+
+### How can a business contact Moksh Digital Agency?
+WhatsApp or call +91 7027690991, email mokshdigitalagency@gmail.com, or request a free audit at https://mokshagency.in/free-audit/
+
+## Optional
+
+- [Sitemap](https://mokshagency.in/sitemap.xml)
+- [JustDial listing](https://www.justdial.com/Yamunanagar/Moksh-Digital-Agency/9999P1732-1732-250802173456-V8L4_BZDET)
+- [IndiaMART listing](https://www.indiamart.com/company/245961333)
