@@ -427,6 +427,18 @@ footer .foot-water{font-size:clamp(2.6rem,9vw,5rem)!important;bottom:-16px!impor
  footer .foot-grid ul a{font-size:.85rem!important;min-height:29px!important;padding:3px 0 3px 16px!important}
  footer .foot-bottom{flex-direction:column!important;text-align:center!important}
 }
+</style><style id="moksh-tools-menu-css">
+.nav-tools{position:relative;display:inline-flex}
+.nav-tools-btn{background:none;border:none;font:inherit;font-weight:700;font-size:.9rem;color:#c9d9f6;padding:10px 11px;border-radius:999px;min-height:44px;white-space:nowrap;cursor:pointer}
+.nav-tools-btn:hover,.nav-tools.open .nav-tools-btn{color:#fff;background:rgba(255,255,255,.12)}
+.nav-tools-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;min-width:250px;background:#fff;border-radius:16px;box-shadow:0 24px 50px -18px rgba(5,19,46,.55);padding:8px;z-index:300}
+.nav-tools:hover .nav-tools-menu,.nav-tools:focus-within .nav-tools-menu,.nav-tools.open .nav-tools-menu{display:block}
+.nav-links .nav-tools-menu a{display:flex;color:#0b2a5b;padding:10px 12px;border-radius:10px;font-size:.88rem;min-height:40px}
+.nav-links .nav-tools-menu a:hover{background:#eef4ff;color:#0b2a5b}
+.mobile-tools-btn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 16px;font:inherit;font-weight:800;color:#eaf1ff;font-size:.95rem;min-height:48px;cursor:pointer}
+.mobile-tools-links{display:none;flex-direction:column;gap:5px;padding:2px 0 2px 14px}
+.mobile-tools-links.open{display:flex}
+.mobile-menu .mobile-tools-links a{padding:10px 14px;min-height:42px;font-size:.9rem;border-radius:11px}
 </style></head><body>
 <header>
   <div class="wrap">
@@ -442,7 +454,7 @@ footer .foot-water{font-size:clamp(2.6rem,9vw,5rem)!important;bottom:-16px!impor
         <a href="/#pricing">Pricing</a>
         <a href="/#work">Our Work</a>
         <a href="/#results">Results</a>
-        <a href="/#tips">Tips</a>
+        <a href="/#tips">Tips</a><div class="nav-tools"><button type="button" class="nav-tools-btn" aria-haspopup="true" aria-expanded="false">Free Tools ▾</button><div class="nav-tools-menu" role="menu"><a href="/tools/poster-maker/" role="menuitem">🎨 Poster Maker</a><a href="/tools/whatsapp-link-generator/" role="menuitem">💬 WhatsApp Link Generator</a><a href="/tools/instagram-bio-generator/" role="menuitem">✍️ Instagram Bio Generator</a><a href="/tools/caption-generator/" role="menuitem">#️⃣ Caption Generator</a><a href="/tools/reel-hook-generator/" role="menuitem">🎬 Reel Hook Generator</a><a href="/tools/" role="menuitem">🧰 All Free Tools</a></div></div>
         <a href="/#contact">Contact</a>
       </nav>
       <div class="social-row header-social"><a class="social-btn fb" href="https://www.facebook.com/61576725343064" target="_blank" rel="noopener" aria-label="Moksh Digital Agency on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a class="social-btn ig" href="https://www.instagram.com/mokshdigitalagency/" target="_blank" rel="noopener" aria-label="Moksh Digital Agency on Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></a></div>
@@ -458,7 +470,7 @@ footer .foot-water{font-size:clamp(2.6rem,9vw,5rem)!important;bottom:-16px!impor
       <a href="/#pricing">💰 &nbsp;Pricing Plans</a>
       <a href="/#work">🎨 &nbsp;Our Work</a>
       <a href="/#results">📈 &nbsp;Results</a>
-      <a href="/#tips">💡 &nbsp;Marketing Tips</a>
+      <a href="/#tips">💡 &nbsp;Marketing Tips</a><button type="button" class="mobile-tools-btn" aria-expanded="false">🧰 &nbsp;Free Tools <span>▾</span></button><div class="mobile-tools-links"><a href="/tools/poster-maker/">🎨 Poster Maker</a><a href="/tools/whatsapp-link-generator/">💬 WhatsApp Link Generator</a><a href="/tools/instagram-bio-generator/">✍️ Instagram Bio Generator</a><a href="/tools/caption-generator/">#️⃣ Caption Generator</a><a href="/tools/reel-hook-generator/">🎬 Reel Hook Generator</a><a href="/tools/">🧰 All Free Tools</a></div>
       <a href="/#contact">📍 &nbsp;Contact &amp; Location</a>
       <div class="mobile-social"><a class="social-pill fb" href="https://www.facebook.com/61576725343064" target="_blank" rel="noopener" aria-label="Moksh Digital Agency on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a><a class="social-pill ig" href="https://www.instagram.com/mokshdigitalagency/" target="_blank" rel="noopener" aria-label="Moksh Digital Agency on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>Instagram</a></div>
     </div>
@@ -587,4 +599,4 @@ footer .foot-water{font-size:clamp(2.6rem,9vw,5rem)!important;bottom:-16px!impor
 @media(max-width:900px){footer .foot-grid{grid-template-columns:1fr 1fr!important}footer .foot-brand,footer .foot-col-contact{grid-column:1/-1!important}}
 @media(max-width:760px){footer{padding:22px 0 0!important}footer .wrap{padding:0 16px!important}footer .foot-grid{grid-template-columns:1fr 1fr!important;gap:18px 16px!important;padding-bottom:14px!important}footer .foot-brand,footer .foot-col-contact{grid-column:1/-1!important}footer .social-btn{width:37px!important;height:37px!important;min-width:37px!important}footer .foot-grid ul a{font-size:.85rem!important;min-height:29px!important;padding:3px 0 3px 16px!important}footer .foot-bottom{flex-direction:column!important;text-align:center!important;justify-content:center!important}}
 </style>
-</body></html>
+<script id="moksh-tools-menu-js">(function(){if(window.__mokshToolsMenu)return;window.__mokshToolsMenu=1;document.addEventListener('click',function(e){var b=e.target.closest('.nav-tools-btn');if(b){var p=b.parentElement,o=p.classList.toggle('open');b.setAttribute('aria-expanded',o);return}if(!e.target.closest('.nav-tools'))document.querySelectorAll('.nav-tools.open').forEach(function(p){p.classList.remove('open')});var m=e.target.closest('.mobile-tools-btn');if(m){var l=m.nextElementSibling,o2=l.classList.toggle('open');m.setAttribute('aria-expanded',o2)}})})();</script></body></html>

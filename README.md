@@ -10,3 +10,5 @@ Free browser tools, no signup: Instagram Bio Generator, Caption + Hashtag Genera
 
 - Use live: https://mokshagency.in/tools/
 - Source: [`tools/`](tools/) — plain HTML/CSS/JavaScript, MIT licensed. Free to use, copy and modify.
+
+Each tool has its own SEO page under `tools/` (poster-maker, whatsapp-link-generator, instagram-bio-generator, caption-generator, reel-hook-generator), linked from the website header **Free Tools** menu (desktop dropdown + mobile menu) and the footer.
