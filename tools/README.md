@@ -5,6 +5,8 @@ Free, open-source Instagram tools — no signup, runs fully in the browser:
 - **Instagram Bio Generator** — 6 ready-to-use bio options (within 150 characters) from your business name, category, city and main offer.
 - **Caption + Hashtag Generator** — Hinglish caption options with exactly 5 focused hashtags.
 - **Reel Hook Generator** — 10 first-2-seconds hook lines for your reel topic.
+- **Free Poster Maker by Moksh Agency** — business name, headline, offer, phone, colour theme and optional photo into a downloadable 1080×1350 PNG poster.
+- **WhatsApp Link Generator by Moksh Agency** — click-to-chat `wa.me` link with optional pre-filled message, plus a downloadable QR code.
 
 **Use it live:** https://mokshagency.in/tools/
 

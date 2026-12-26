@@ -6,7 +6,7 @@ Live: https://mokshagency.in/
 
 ## Free Instagram Tools by Moksh Agency (open source)
 
-Free browser tools, no signup: Instagram Bio Generator, Caption + Hashtag Generator and Reel Hook Generator.
+Free browser tools, no signup: Instagram Bio Generator, Caption + Hashtag Generator, Reel Hook Generator, Free Poster Maker by Moksh Agency and WhatsApp Link Generator by Moksh Agency (link + QR).
 
 - Use live: https://mokshagency.in/tools/
 - Source: [`tools/`](tools/) — plain HTML/CSS/JavaScript, MIT licensed. Free to use, copy and modify.
