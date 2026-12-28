@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081a38"/><stop offset="1" stop-color="#123a7d"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3cf6b"/><stop offset="1" stop-color="#d9a92e"/></linearGradient></defs>
+<rect width="1200" height="800" fill="url(#bg)"/><circle cx="1050" cy="90" r="230" fill="#1d5fd1" opacity=".35"/><circle cx="90" cy="730" r="200" fill="#c9971c" opacity=".22"/>
+<text x="70" y="120" font-family="Arial,sans-serif" font-size="30" font-weight="bold" fill="#f3cf6b" letter-spacing="4">INSTAGRAM BIO GENERATOR</text>
+<text x="70" y="195" font-family="Arial,sans-serif" font-size="60" font-weight="bold" fill="#ffffff">A Bio That</text>
+<text x="70" y="268" font-family="Arial,sans-serif" font-size="60" font-weight="bold" fill="#ffffff">Sells in 3 Lines.</text>
+<text x="70" y="330" font-family="Arial,sans-serif" font-size="27" fill="#dbe7ff">Who • Proof • Next Step</text>
+<rect x="70" y="380" width="380" height="64" rx="32" fill="url(#gold)"/><text x="260" y="422" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#081a38">Create My Bio →</text>
+<g><rect x="650" y="110" width="380" height="580" rx="44" fill="#ffffff"/>
+<rect x="675" y="150" width="330" height="210" rx="26" fill="#fdf3d8"/>
+<text x="840" y="285" text-anchor="middle" font-size="110">👤</text>
+<text x="840" y="415" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="bold" fill="#081a38">Profile That Converts</text>
+<text x="840" y="430" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" fill="#43577a">Service + city clear</text><text x="840" y="482" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" fill="#43577a">Trust in one line</text><text x="840" y="534" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" fill="#43577a">One-tap WhatsApp link</text>
+<rect x="720" y="600" width="240" height="52" rx="26" fill="#123a7d"/><text x="840" y="634" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">Moksh Digital Agency</text></g></svg>
