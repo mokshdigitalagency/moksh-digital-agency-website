@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081a38"/><stop offset="1" stop-color="#123a7d"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3cf6b"/><stop offset="1" stop-color="#d9a92e"/></linearGradient></defs>
+<rect width="1200" height="800" fill="url(#bg)"/><circle cx="1050" cy="90" r="230" fill="#1d5fd1" opacity=".35"/><circle cx="90" cy="730" r="200" fill="#c9971c" opacity=".22"/>
+<text x="70" y="120" font-family="Arial,sans-serif" font-size="30" font-weight="bold" fill="#f3cf6b" letter-spacing="4">FREE POSTER MAKER</text>
+<text x="70" y="205" font-family="Arial,sans-serif" font-size="62" font-weight="bold" fill="#ffffff">One Poster.</text>
+<text x="70" y="280" font-family="Arial,sans-serif" font-size="62" font-weight="bold" fill="#ffffff">One Message.</text>
+<text x="70" y="345" font-family="Arial,sans-serif" font-size="27" fill="#dbe7ff">Headline • Proof • One Action</text>
+<rect x="70" y="400" width="400" height="64" rx="32" fill="url(#gold)"/><text x="270" y="442" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#081a38">Create My Poster →</text>
+<rect x="680" y="130" width="400" height="540" rx="44" fill="#ffffff"/>
+<text x="880" y="380" text-anchor="middle" font-size="150">🎨</text>
+<rect x="730" y="470" width="300" height="26" rx="13" fill="#e8eefb"/><rect x="760" y="520" width="240" height="26" rx="13" fill="#fdf3d8"/><rect x="790" y="570" width="180" height="26" rx="13" fill="#e8eefb"/>
+<text x="70" y="730" font-family="Arial,sans-serif" font-size="24" fill="#dbe7ff">Moksh Digital Agency • mokshagency.in</text></svg>
