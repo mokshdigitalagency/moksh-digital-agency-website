@@ -3083,13 +3083,12 @@ header .wrap{position:relative;z-index:2}
 </style>
 
 <style id="home-3bug-fix-20261230">
-/* 1) Feed gallery: swipeable scroll row, no auto-scroll animation, no mask, posters always visible */
-#page-home .feed-viewport{opacity:1!important;transform:none!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-mask-image:none!important;mask-image:none!important;background:linear-gradient(180deg,#f7f9ff,#eef3ff)!important;padding:14px 20px 26px!important;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#c9971c #e6efff}
-#page-home .feed-viewport::-webkit-scrollbar{height:8px}
-#page-home .feed-viewport::-webkit-scrollbar-track{background:#e6efff;border-radius:99px}
-#page-home .feed-viewport::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#0b2a5b,#c9971c);border-radius:99px}
-#page-home .feed-track{animation:none!important;transform:none!important;display:flex;width:max-content;will-change:auto}
-#page-home .feed-tile{opacity:1!important;transform:none;scroll-snap-align:start;background:#fff}
+/* 1) Feed gallery: auto-scrolling marquee (Sagar asked to restart the scroll, 30 Dec 2026); posters always visible, pause on hover/touch */
+#page-home .feed-viewport{opacity:1!important;transform:none!important;overflow:hidden!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)!important;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)!important;background:linear-gradient(180deg,#f7f9ff,#eef3ff)!important;padding:14px 0 26px!important}
+#page-home .feed-viewport:hover .feed-track,#page-home .feed-viewport:focus-within .feed-track,#page-home .feed-track.paused{animation-play-state:paused!important}
+#page-home .feed-track{display:flex;width:max-content;will-change:transform;animation:feedScroll 60s linear infinite!important}
+@media(prefers-reduced-motion:reduce){#page-home .feed-track{animation:none!important;flex-wrap:wrap;width:auto;justify-content:center;padding:0 16px}#page-home .feed-dup{display:none!important}#page-home .feed-viewport{-webkit-mask-image:none!important;mask-image:none!important}}
+#page-home .feed-tile{opacity:1!important;background:#fff}
 #page-home .feed-imgwrap{background:radial-gradient(circle at 22% 18%,rgba(233,188,74,.4),transparent 46%),radial-gradient(rgba(20,80,200,.18) 1.4px,transparent 1.5px),linear-gradient(150deg,#eaf1ff,#fdf3d8 58%,#dbe9ff)!important;background-size:auto,22px 22px,auto}
 #page-home .feed-imgwrap img,#page-home .feed-tile img{opacity:1!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;background:#eef3ff}
 /* 2) Dark home sections: whole heading white, only highlight word gold */
@@ -3254,7 +3253,7 @@ header .wrap{position:relative;z-index:2}
     <div class="feed-viewport" id="feedViewport">
       <div class="feed-track" id="feedTrack"></div>
     </div>
-    <p class="feed-hint">Swipe or scroll sideways to see more &nbsp;·&nbsp; tap a poster to view it big, tap a reel to play it</p>
+    <p class="feed-hint">The feed scrolls on its own &nbsp;·&nbsp; hover or touch to pause &nbsp;·&nbsp; tap a poster to view it big, tap a reel to play it</p>
   </div>
 
   <div class="hdiv hd-orn rv" aria-hidden="true"><span class="ln"></span><span class="hd-dot"></span><span class="hd-dia"></span><span class="hd-dot"></span><span class="ln r"></span></div>
@@ -5765,7 +5764,7 @@ function feedTile(p,dup){
     +'<a class="feed-open" href="https://www.instagram.com/mokshdigitalagency/" target="_blank" rel="noopener" '+(dup?'tabindex="-1" ':'')+'aria-label="See more on Instagram — @mokshdigitalagency" title="Instagram">'+IG_SVG+'</a></figcaption></figure>';
 }
 var feedTrack=document.getElementById("feedTrack");
-feedTrack.innerHTML=FEED.map(function(p){return feedTile(p,false)}).join("");
+feedTrack.innerHTML=FEED.map(function(p){return feedTile(p,false)}).join("")+FEED.map(function(p){return feedTile(p,true)}).join("");
 /* pause the scroll on touch so a tap can land; resume shortly after */
 var feedResume;
 document.getElementById("feedViewport").addEventListener("touchstart",function(){
