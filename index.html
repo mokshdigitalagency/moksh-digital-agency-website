@@ -3107,6 +3107,37 @@ header .wrap{position:relative;z-index:2}
 #page-home .hs-media img,#page-home .j-imgwrap img{opacity:1!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
 #page-home .hs-media::after,#page-home .j-imgwrap::after{background:linear-gradient(180deg,transparent 62%,rgba(11,42,91,.18))!important}
 </style>
+<style id="home-4bug-fix-20261230">
+/* 1) Hero phones: container fits the phones exactly — no empty black rectangle below the badges */
+#page-home .nh-phones{height:402px}
+#page-home .nh-phones::before{content:"";position:absolute;inset:6% 4% 0;background:radial-gradient(420px 240px at 50% 42%,rgba(37,99,235,.34),transparent 68%),radial-gradient(300px 200px at 82% 78%,rgba(212,175,55,.2),transparent 70%);pointer-events:none}
+#page-home .nh-marquee{margin-top:14px;padding:14px 0 16px}
+@media(max-width:900px){#page-home .nh-phones{height:318px!important}}
+@media(max-width:480px){
+#page-home .nh-phones{height:284px!important}
+#page-home .nh-phone{width:158px}
+#page-home .nh-phone.main{width:196px}
+#page-home .nh-phone.left,#page-home .nh-phone.right{top:64px}
+#page-home .nh-chip.c2{bottom:92px}
+#page-home .nh-chip.c3{bottom:10px}
+#page-home .nh-marquee{margin-top:10px}
+}
+/* 2) Service/process cards: dark text on white cards (dark section colour must not inherit in) */
+#page-home .hs-card,#page-home .j-step{background:#ffffff;color:#0a1f44}
+#page-home .hs-body h3,#page-home .j-body h3{color:#0b2a5b!important}
+#page-home .hs-body p,#page-home .j-body p,#page-home .hs-body li{color:#42557a}
+#page-home .hs-link{color:#1450c8}
+#page-home .hs-media,#page-home .j-imgwrap{height:168px;aspect-ratio:auto;background:radial-gradient(circle at 82% 12%,rgba(233,188,74,.45),transparent 42%),radial-gradient(rgba(20,80,200,.16) 1.4px,transparent 1.5px),linear-gradient(150deg,#eaf1ff,#ffffff 52%,#fdf3d8)!important;background-size:auto,22px 22px,auto}
+#page-home .hs-media img,#page-home .j-imgwrap img{opacity:1!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 35%!important}
+@media(max-width:760px){#page-home .hs-media,#page-home .j-imgwrap{height:150px!important;max-height:150px!important}}
+/* 3) Calculator: gold glow toned down and pushed to the corner, label on a dark pill above it */
+#page-home .calc-out{background:radial-gradient(340px 200px at 112% -34%,rgba(233,188,74,.16),transparent 62%),linear-gradient(140deg,#05132e,#0b2a5b 58%,#14479f)}
+#page-home .calc-out>*{position:relative;z-index:2}
+#page-home .calc-out .lbl{align-self:flex-start;background:rgba(4,18,44,.62);border:1px solid rgba(233,188,74,.55);color:#f6dd8f;padding:6px 12px;border-radius:999px;text-shadow:none}
+/* 4) Heading gradient words: deep navy-to-dark-gold on light sections, light gold on dark sections */
+#page-home .grad{background:linear-gradient(92deg,#0b2a5b,#1450c8 48%,#9a720e);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%}
+#page-home .hs-sec .grad,#page-home .j-sec .grad,#page-home .gs-sec .grad,#page-home .band .grad,#page-home .cta-band .grad{background:linear-gradient(92deg,#f3cf6b,#e9bc4a 55%,#c9971c);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
 </head>
 <body>
 <div id="readProgress" aria-hidden="true"></div>
