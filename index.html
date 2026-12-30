@@ -3172,9 +3172,11 @@ section::before,section::after,.band::before,.band::after,.hero::before,.hero::a
 .sp-hero::before,.sp-hero::after,.tools-hero::before,.tools-hero::after,.cta-band::before,.cta-band::after{z-index:0!important;pointer-events:none}
 section>.wrap,section>.container,.hero>.wrap,.band>.wrap,.sp-hero>.wrap,.tools-hero>.wrap{position:relative;z-index:2}
 /* Light sections: subtle tint so white cards stand out with visible shadow */
-section.sec:not(.band),div.sec:not(.band){background:linear-gradient(180deg,#f7f9fd,#eef3fb)}
-section.sec:not(.band) h1,section.sec:not(.band) h2,section.sec:not(.band) h3,div.sec:not(.band) h2,div.sec:not(.band) h3{color:#0b2a5b}
-section.sec:not(.band) .grad,div.sec:not(.band) .grad{background:linear-gradient(92deg,#0b2a5b,#1450c8 48%,#9a720e);-webkit-background-clip:text;background-clip:text;color:transparent}
+section.sec:not(.band),div.sec:not(.band):not(.gs-sec){background:linear-gradient(180deg,#f7f9fd,#eef3fb)}
+section.sec:not(.band) h1,section.sec:not(.band) h2,section.sec:not(.band) h3,div.sec:not(.band):not(.gs-sec) h2:not(.audit h2):not(.cta-band h2),div.sec:not(.band):not(.gs-sec) h3{color:#0b2a5b}
+/* Dark panels ke andar heading safed: audit, CTA, Growth System */
+.audit h2,.cta-band h2,.gs-sec .sec-head h2{color:#ffffff!important}
+section.sec:not(.band) .grad,div.sec:not(.band):not(.gs-sec) .grad{background:linear-gradient(92deg,#0b2a5b,#1450c8 48%,#9a720e);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* Band sections: dark navy behind light cards (floating effect + shadow visible) */
 section.sec.band,.band{background:radial-gradient(720px 340px at 88% -10%,rgba(212,167,44,.20),transparent 60%),radial-gradient(560px 300px at 4% 110%,rgba(20,80,200,.28),transparent 60%),linear-gradient(160deg,#081a3d,#0b2a5b 58%,#071633)!important;color:#eaf0ff}
 section.sec.band h1,section.sec.band h2,section.sec.band h3,.band .sec-head h2,.band h2,.band h3{color:#fff!important}
@@ -6528,20 +6530,20 @@ footer .foot-bottom>span{color:#dbe7ff!important}
 #page-home .res-card:hover{background:#ffffff!important;color:#16233f!important}
 #page-home .res-card:hover .big,#page-home .res-card:hover h3{color:#0b2a5b!important}
 #page-home .res-card:hover p{color:#24365e!important}
-/* 3) Growth System intro: halke background par gehra navy text */
-#page-home .gs-sec .sec-head h2{color:#0b2a5b!important}
-#page-home .gs-sec .sec-head p{color:#24365e!important}
-#page-home .gs-sec .eyebrow{color:#0b3fa0!important}
-#page-home .gs-sec .grad{background:linear-gradient(92deg,#081a38,#0b3fa0 48%,#7a5a06)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
-/* 4) 12-month upgrade plan table: gehra text, headers saaf */
-#page-home .gs-table-wrap h3{color:#0b2a5b!important}
-#page-home .gs-table-wrap>p{color:#24365e!important}
-#page-home .gs-table th{color:#6e4e04!important}
-#page-home .gs-table td{color:#1e3054!important;border-bottom-color:rgba(11,42,91,.16)!important}
-#page-home .gs-table td.gs-q{color:#0b2a5b!important}
-#page-home .gs-table td.gs-q span{color:#33476e!important}
-#page-home .gs-table td::before{color:#6e4e04!important}
-#page-home .gs-note{color:#33476e!important}
+/* 3) Growth System: section dark navy hai, heading safed, intro bright */
+#page-home .gs-sec .sec-head h2{color:#ffffff!important}
+#page-home .gs-sec .sec-head p{color:#e6efff!important}
+#page-home .gs-sec .eyebrow{color:#ffe9a8!important}
+#page-home .gs-sec .grad{background:linear-gradient(92deg,#ffe9a8,#f0cd6a 55%,#d4a017)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+/* 4) 12-month upgrade plan table: dark panel par bright text, headers saaf */
+#page-home .gs-table-wrap h3{color:#ffffff!important}
+#page-home .gs-table-wrap>p{color:#e6efff!important}
+#page-home .gs-table th{color:#ffe9a8!important}
+#page-home .gs-table td{color:#f2f7ff!important;border-bottom-color:rgba(255,255,255,.14)!important}
+#page-home .gs-table td.gs-q{color:#ffffff!important}
+#page-home .gs-table td.gs-q span{color:#dbe7ff!important}
+#page-home .gs-table td::before{color:#ffe9a8!important}
+#page-home .gs-note{color:#dbe7ff!important}
 /* 5) Ready to grow CTA heading: dark band par safed */
 #page-home .cta-band h2{color:#ffffff!important}
 </style>
