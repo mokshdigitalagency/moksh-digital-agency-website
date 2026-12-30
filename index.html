@@ -2972,6 +2972,18 @@ footer .foot-water{font-size:clamp(2.6rem,9vw,5rem)!important;bottom:-16px!impor
 .mobile-menu .mobile-social .social-pill{flex:1;justify-content:center;padding:9px 10px!important;min-height:40px!important;font-size:.88rem!important;border-radius:11px!important}
 body.menu-open{overflow:hidden}
 }
+</style><style id="svc-contrast-fix">/* services cards contrast 2026-12-30: dark navy section, light cards, effect unchanged */
+.svc-dark-sec{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 88% -6%,rgba(233,188,74,.22),transparent 60%),radial-gradient(820px 460px at -6% 32%,rgba(59,130,246,.28),transparent 60%),radial-gradient(760px 440px at 50% 112%,rgba(20,80,200,.3),transparent 62%),linear-gradient(160deg,#04122c 0%,#071a3d 45%,#0b2a5b 100%)}
+.svc-dark-sec::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(233,188,74,.16) 1.3px,transparent 1.4px);background-size:26px 26px;-webkit-mask-image:radial-gradient(76% 64% at 50% 30%,#000 20%,transparent 100%);mask-image:radial-gradient(76% 64% at 50% 30%,#000 20%,transparent 100%);pointer-events:none}
+.svc-dark-sec .wrap{position:relative;z-index:1}
+.svc-dark-sec .svc-row{border:1px solid rgba(233,188,74,.45);box-shadow:0 34px 64px -22px rgba(0,0,0,.65),0 12px 28px -12px rgba(0,0,0,.5)}
+.svc-dark-sec .svc-row:hover{border-color:rgba(233,188,74,.85);box-shadow:0 46px 84px -24px rgba(0,0,0,.72),0 0 0 1px rgba(233,188,74,.35),0 18px 36px -14px rgba(0,0,0,.55)}
+.svc-dark-sec .svc-plus{border:1px solid rgba(233,188,74,.45);box-shadow:0 34px 64px -22px rgba(0,0,0,.65)}
+.svc-dark-sec .svc-explore .sec-head h2{color:#fff}
+.svc-dark-sec .svc-explore .sec-head p{color:#b9cdf2}
+.svc-dark-sec .svc-explore .eyebrow{background:rgba(255,255,255,.1);border-color:rgba(233,188,74,.5);color:var(--gold2)}
+.svc-dark-sec .svc-explore .card{border:1px solid rgba(233,188,74,.4);box-shadow:0 28px 54px -20px rgba(0,0,0,.6)}
+.svc-dark-sec .svc-explore .card:hover{border-color:rgba(233,188,74,.8);box-shadow:0 40px 72px -22px rgba(0,0,0,.7),0 0 0 1px rgba(233,188,74,.3)}
 </style></head>
 <body>
 <div id="readProgress" aria-hidden="true"></div>
@@ -3643,7 +3655,7 @@ body.menu-open{overflow:hidden}
     </div>
   </div>
 
-  <div class="sec" style="padding-top:56px">
+  <div class="sec svc-dark-sec" style="padding-top:56px">
     <div class="wrap">
       <div class="svc-list" id="serviceDetails"></div>
       <div class="svc-plus rv">
