@@ -707,6 +707,15 @@ section.sec.band .grad,.band .grad,.hero .grad,.sp-hero .grad,.tools-hero .grad{
 }
 @media(prefers-reduced-motion:reduce){.mk-div *{animation:none!important}}
 </style>
+
+<style id="contrast-fix-2026-12-30">
+/* Floating emoji: behind hero text, faint decoration only */
+.hero .float-ic{z-index:0!important;opacity:.16!important;filter:none!important;font-size:24px!important}
+.hero .wrap{position:relative;z-index:2}
+/* Poster caption bar below the poster, never over poster text */
+.work figure{display:flex;flex-direction:column;background:#08122b}
+.work figcaption{position:static!important;background:#08122b!important;padding:10px 12px!important}
+</style>
 </head><body>
 <header>
   <div class="wrap">

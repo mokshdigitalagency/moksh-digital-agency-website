@@ -477,6 +477,29 @@ section.sec.band .grad,.band .grad,.hero .grad,.sp-hero .grad,.tools-hero .grad{
 }
 @media(prefers-reduced-motion:reduce){.mk-div *{animation:none!important}}
 </style>
+
+<style id="contrast-fix-2026-12-30">
+/* Hero is light cream/blue: heading navy, gradient word deep navy-blue-gold */
+.sp-hero h1{color:#0b2a5b!important}
+.sp-hero .grad{background:linear-gradient(92deg,#0b2a5b,#1450c8 48%,#9a720e)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+/* Dark proof + CTA panels: headings white */
+.sp-proof h2,.cta-band h2{color:#fff!important}
+.sp-proof>p{color:#d7e3fa!important}
+.cta-band p{color:#d7e3fa!important}
+/* Dark-section process cards: light cards so float/shadow shows */
+.sp-page .sp-steps .step{background:#fff!important;color:#16233f!important;border:1px solid rgba(212,167,44,.5)!important;box-shadow:0 22px 44px rgba(2,10,30,.45),0 6px 16px rgba(2,10,30,.3)!important}
+.sp-page .sp-steps .step:hover{transform:translateY(-8px);background:#fff!important;border-color:rgba(233,188,74,.9)!important;box-shadow:0 34px 60px rgba(2,10,30,.55),0 10px 22px rgba(2,10,30,.35)!important}
+.sp-page .sp-steps .step h3{color:#0b2a5b!important}
+.sp-page .sp-steps .step p{color:#46587a!important}
+/* Stat chips hang outside the hero image instead of covering it */
+.sp-visual{margin:24px 0}
+.sp-float-chip.fc1{top:-22px!important;left:14px!important}
+.sp-float-chip.fc2{bottom:-22px!important;right:14px!important}
+@media(max-width:760px){
+  .sp-visual{margin:10px 0 6px}
+  .sp-float-chip{position:static!important;display:inline-flex;margin:12px 8px 0 0;animation:none}
+}
+</style>
 </head><body>
 <header>
   <div class="wrap">
