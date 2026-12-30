@@ -3040,6 +3040,47 @@ body.menu-open{overflow:hidden}
 #page-home .hd-band .bar{transform:none;opacity:1}
 }
 </style>
+<style id="home-mobile-bugfix-20261230">
+/* Decorations always behind content */
+.band::after,.audit::after,.hs-sec::after,.j-sec::after,.cta-band::before,.sp-proof::before,.sp-proof::after,.svc-plus::after,.author-box::after,.pn-next::after,.ab-namecard::after,.ct-founder::after{z-index:0!important}
+.nh-orb,.orb{z-index:0!important}
+.band .wrap,.hs-sec .wrap,.j-sec .wrap,.cta-band>*{position:relative;z-index:2}
+.audit>*{position:relative;z-index:2}
+.sec-head,.feed-head{position:relative;z-index:2}
+/* Header: solid readable background, brand text never cut */
+header{background:linear-gradient(118deg,#05132e 0%,#0b2a5b 55%,#0e3a7d 100%)!important}
+header .wrap{position:relative;z-index:2}
+.logo{position:relative;z-index:2;min-width:0}
+.brand-text{position:relative;z-index:2;flex:none}
+.brand-sub{color:#dbe7ff!important;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+/* Feed gallery: always visible, never a black box */
+#page-home .feed-viewport.rv{opacity:1!important;transform:none!important}
+.feed-viewport{background:linear-gradient(180deg,#f7f9ff,#eef3ff)}
+.feed-track{will-change:transform}
+.feed-tile{background:#fff}
+.feed-imgwrap{background:linear-gradient(150deg,#0b2a5b,#1450c8 60%,#c9971c)}
+.feed-imgwrap img{background:#eef3ff}
+/* Card media: branded gradient instead of blank black/navy */
+.hs-media,.j-imgwrap,.work-media,.gs-media{background:linear-gradient(150deg,#0b2a5b,#1450c8 58%,#c9971c)!important}
+.hs-media img:not([src]),.j-imgwrap img:not([src]),.work-media img:not([src]){opacity:0}
+/* No sticky WhatsApp/call buttons (Sagar rule); small back-to-top only */
+.wa-fab,.fab,#spSticky{display:none!important}
+.back-top{padding:8px 14px!important;min-height:38px!important;font-size:.8rem!important}
+/* Mobile: decorations smaller/lighter at edges, hero phones no empty black area */
+@media(max-width:760px){
+.band::after,.audit::after,.hs-sec::after,.j-sec::after,.cta-band::before{width:240px!important;height:240px!important;opacity:.55}
+.band::after{top:-150px;right:-150px}
+.audit::after{top:-150px;right:-150px}
+.hs-sec::after{top:-140px;left:-160px}
+.j-sec::after{bottom:-150px;right:-160px}
+.nh-orb.a{width:200px;height:200px;top:-90px;right:-70px;opacity:.35}
+.nh-orb.b{width:170px;height:170px;left:-100px;opacity:.3}
+.nh-phones{height:335px!important}
+.nh-marquee{margin-top:18px!important}
+.brand-sub{letter-spacing:.2em}
+}
+@media(max-width:430px){.nh-phones{height:315px!important}}
+</style>
 </head>
 <body>
 <div id="readProgress" aria-hidden="true"></div>
@@ -4525,11 +4566,11 @@ body.menu-open{overflow:hidden}
         <figure class="work-item rv rv-d0" data-cat="poster"><img class="zoomable" data-a="workChristmas" alt="Christmas poster by Moksh Digital Agency — 'This Christmas, gift your business growth': a festive smartphone wrapped in a Christmas tree with a rising gold growth chart, gifts, WhatsApp and Instagram icons and a 5.0 rating badge" width="608" height="760" loading="lazy" decoding="async"><figcaption class="work-cap"><span><b>Christmas: Gift Your Business Growth</b><span>Moksh Digital Agency · 25 Dec 2026</span></span><span class="work-cat">Poster</span></figcaption></figure>
         <figure class="work-item rv rv-d1" data-cat="poster"><img class="zoomable" data-a="workRetargeting" alt="Retargeting poster by Moksh Digital Agency — Meta ads retargeting to bring back warm profile visitors and video viewers" width="608" height="760" loading="lazy" decoding="async"><figcaption class="work-cap"><span><b>Retargeting: Bring Back Warm Visitors</b><span>Moksh Digital Agency · 24 Dec 2026</span></span><span class="work-cat">Poster</span></figcaption></figure>
         <figure class="work-item rv rv-d2" data-cat="poster"><img class="zoomable" data-a="workWhatsapp" alt="WhatsApp Fast-Reply Tips poster by Moksh Digital Agency" width="608" height="760" loading="lazy" decoding="async"><figcaption class="work-cap"><span><b>WhatsApp Fast-Reply Tips</b><span>Moksh Digital Agency · 23 Dec 2026</span></span><span class="work-cat">Poster</span></figcaption></figure>
-        <figure class="work-item rv rv-d0" data-cat="reel"><div class="work-media" data-video="customer" data-title="Customer Phone Par Milta Hai!" role="button" tabindex="0" aria-label="Play reel: Customer Phone Par Milta Hai! (0:39)"><img data-a="coverCustomer" alt="Customer Phone Par Milta Hai! reel cover by Moksh Digital Agency" width="540" height="960" loading="lazy" decoding="async"><span class="play-overlay" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></i></span></div><figcaption class="work-cap"><span><b>Customer Phone Par Milta Hai!</b><span>Moksh Digital Agency · 22 Dec 2026</span></span><span class="work-cat">Reel · 0:39</span></figcaption></figure>
+        <figure class="work-item rv rv-d0" data-cat="reel"><div class="work-media" data-video="customer" data-title="Customer Phone Par Milta Hai!" role="button" tabindex="0" aria-label="Play reel: Customer Phone Par Milta Hai! (0:39)"><img data-a="coverCustomer" alt="Customer Phone Par Milta Hai! reel cover by Moksh Digital Agency" width="540" height="960" loading="eager" decoding="async"><span class="play-overlay" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></i></span></div><figcaption class="work-cap"><span><b>Customer Phone Par Milta Hai!</b><span>Moksh Digital Agency · 22 Dec 2026</span></span><span class="work-cat">Reel · 0:39</span></figcaption></figure>
         <figure class="work-item rv rv-d1" data-cat="poster"><img class="zoomable" data-a="workBoost" alt="Boost vs Ads Manager poster by Moksh Digital Agency" width="608" height="760" loading="lazy" decoding="async"><figcaption class="work-cap"><span><b>Boost vs Ads Manager</b><span>Moksh Digital Agency · 22 Dec 2026</span></span><span class="work-cat">Poster</span></figcaption></figure>
-        <figure class="work-item rv rv-d2" data-cat="reel"><div class="work-media" data-video="fees" data-title="Agency Fees Explained" role="button" tabindex="0" aria-label="Play reel: Agency Fees Explained (0:50)"><img data-a="coverFees" alt="Agency Fees Explained reel cover by Moksh Digital Agency" width="540" height="960" loading="lazy" decoding="async"><span class="play-overlay" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></i></span></div><figcaption class="work-cap"><span><b>Agency Fees Explained</b><span>Moksh Digital Agency · 22 Dec 2026</span></span><span class="work-cat">Reel · 0:50</span></figcaption></figure>
+        <figure class="work-item rv rv-d2" data-cat="reel"><div class="work-media" data-video="fees" data-title="Agency Fees Explained" role="button" tabindex="0" aria-label="Play reel: Agency Fees Explained (0:50)"><img data-a="coverFees" alt="Agency Fees Explained reel cover by Moksh Digital Agency" width="540" height="960" loading="eager" decoding="async"><span class="play-overlay" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></i></span></div><figcaption class="work-cap"><span><b>Agency Fees Explained</b><span>Moksh Digital Agency · 22 Dec 2026</span></span><span class="work-cat">Reel · 0:50</span></figcaption></figure>
         <figure class="work-item rv rv-d0" data-cat="poster"><img class="zoomable" data-a="workProfile" alt="Profile Mistakes to Avoid poster by Moksh Digital Agency" width="608" height="760" loading="lazy" decoding="async"><figcaption class="work-cap"><span><b>Profile Mistakes to Avoid</b><span>Moksh Digital Agency · 21 Dec 2026</span></span><span class="work-cat">Poster</span></figcaption></figure>
-        <figure class="work-item rv rv-d1" data-cat="reel"><div class="work-media" data-video="intro" data-title="Ye Hai Moksh" role="button" tabindex="0" aria-label="Play reel: Ye Hai Moksh (0:19)"><img data-a="coverIntro" alt="Ye Hai Moksh reel cover by Moksh Digital Agency" width="540" height="960" loading="lazy" decoding="async"><span class="play-overlay" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></i></span></div><figcaption class="work-cap"><span><b>Ye Hai Moksh</b><span>Moksh Digital Agency · 21 Dec 2026</span></span><span class="work-cat">Reel · 0:19</span></figcaption></figure>
+        <figure class="work-item rv rv-d1" data-cat="reel"><div class="work-media" data-video="intro" data-title="Ye Hai Moksh" role="button" tabindex="0" aria-label="Play reel: Ye Hai Moksh (0:19)"><img data-a="coverIntro" alt="Ye Hai Moksh reel cover by Moksh Digital Agency" width="540" height="960" loading="eager" decoding="async"><span class="play-overlay" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></i></span></div><figcaption class="work-cap"><span><b>Ye Hai Moksh</b><span>Moksh Digital Agency · 21 Dec 2026</span></span><span class="work-cat">Reel · 0:19</span></figcaption></figure>
         <figure class="work-item rv rv-d2" data-cat="poster"><img class="zoomable" data-a="feedReelhook" alt="Reel Hook Tips poster by Moksh Digital Agency" width="608" height="760" loading="lazy" decoding="async"><figcaption class="work-cap"><span><b>Reel Hook Tips</b><span>Moksh Digital Agency · 20 Dec 2026</span></span><span class="work-cat">Poster</span></figcaption></figure>
       </div>
       <p class="proof-cap rv" style="margin-top:26px">Every design is different, but the brand identity stays one — that is how a business starts looking like a brand.</p>
@@ -5629,10 +5670,10 @@ function feedTile(p,dup){
   var media;
   if(p.video){
     media='<div class="feed-imgwrap" data-video="'+p.video+'" data-title="'+esc(p.title)+'" role="button" tabindex="'+(dup?-1:0)+'" aria-label="Play reel: '+esc(p.title)+' ('+p.dur+')">'
-      +'<img src="'+p.img+'" alt="'+(dup?'':esc(p.title)+' reel cover by Moksh Digital Agency')+'" width="540" height="960" loading="lazy" decoding="async">'
+      +'<img src="'+p.img+'" alt="'+(dup?'':esc(p.title)+' reel cover by Moksh Digital Agency')+'" width="540" height="960" loading="eager" decoding="async">'
       +PLAY_SVG+'<span class="feed-badge">▶ Reel · '+p.dur+'</span></div>';
   }else{
-    media='<div class="feed-imgwrap"><img class="zoomable" src="'+p.img+'" alt="'+(dup?'':esc(p.alt||(p.title+' poster by Moksh Digital Agency')))+'" width="608" height="760" loading="lazy" decoding="async">'
+    media='<div class="feed-imgwrap"><img class="zoomable" src="'+p.img+'" alt="'+(dup?'':esc(p.alt||(p.title+' poster by Moksh Digital Agency')))+'" width="608" height="760" loading="eager" decoding="async">'
       +'<span class="feed-badge">'+IG_SVG+esc(p.date)+'</span></div>';
   }
   return '<figure class="feed-tile'+(dup?' feed-dup':'')+'"'+(dup?' aria-hidden="true"':'')+'>'
