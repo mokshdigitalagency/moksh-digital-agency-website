@@ -232,6 +232,43 @@ section.sec.band .grad,.band .grad,.hero .grad,.sp-hero .grad,.tools-hero .grad{
   .sp-float-chip{position:static!important;display:inline-flex;margin:12px 8px 0 0;animation:none}
 }
 </style>
+
+<style>
+/* Service pages: decorative shapes behind text, small/faint, pushed to corners (30 Dec 2026) */
+.sp-hero,.band,.sp-proof,.cta-band,.hero{position:relative;overflow:hidden}
+.sp-hero::before,.sp-hero::after,.band::before,.band::after,.sp-proof::before,.sp-proof::after,.cta-band::before,.cta-band::after,.hero::before,.hero::after{z-index:0!important;pointer-events:none!important}
+.sp-hero>.wrap,.sp-hero-grid,.band>.wrap,.hero>.wrap,.sp-proof>*{position:relative;z-index:2}
+.cta-band h2,.cta-band p,.cta-band .row{position:relative;z-index:2}
+/* Hero: one calm light background behind the heading, blob shrunk to the far corner */
+.sp-hero{background:radial-gradient(420px 240px at 104% -18%,rgba(211,228,255,.55),transparent 62%),linear-gradient(180deg,#eef4ff,#f7f9fd)!important}
+.sp-hero::before{width:300px!important;height:300px!important;top:-215px!important;right:-215px!important;opacity:.45;filter:blur(42px)}
+.sp-hero::after{width:220px!important;height:140px!important;left:-80px!important;bottom:-70px!important;opacity:.28!important}
+.sp-ring{width:240px!important;height:240px!important;top:-120px!important;right:-120px!important;opacity:.5;z-index:0}
+.sp-frame{position:relative;z-index:1}
+/* Dark band (Simple process / Real proof): plain navy behind heading, no gold glow under gold words */
+section.sec.band,.band{background:linear-gradient(160deg,#081a3d,#0b2a5b 60%,#071633)!important}
+.band::after{width:280px!important;height:280px!important;top:-205px!important;right:-205px!important;background:radial-gradient(circle,rgba(233,188,74,.16),transparent 65%)!important;opacity:.7}
+.band h1,.band h2,.band h3{color:#fff!important}
+/* Proof panel (Real campaigns): circles small, faint, mostly outside the panel */
+.sp-proof{background:linear-gradient(150deg,#081a3d,#0b2a5b 62%,#0a2450)!important}
+.sp-proof::before{width:260px!important;height:260px!important;top:-195px!important;right:-195px!important;background:radial-gradient(circle,rgba(233,188,74,.15),transparent 65%)!important}
+.sp-proof::after{width:240px!important;height:240px!important;bottom:-185px!important;left:-185px!important;background:radial-gradient(circle,rgba(59,130,246,.16),transparent 65%)!important}
+.sp-proof h2{color:#fff!important}
+/* CTA: single navy background so the heading sits on one colour */
+.cta-band{background:linear-gradient(150deg,#081a3d,#0b2a5b 62%,#0a2450)!important}
+.cta-band::before{width:260px!important;height:260px!important;bottom:-200px!important;left:-200px!important;background:radial-gradient(circle,rgba(233,188,74,.15),transparent 65%)!important}
+.cta-band h2{color:#fff!important}
+.orb{opacity:.22!important;z-index:0}
+@media(max-width:760px){
+ .sp-hero::before{width:220px!important;height:220px!important;top:-165px!important;right:-165px!important}
+ .band::after,.sp-proof::before,.cta-band::before{width:200px!important;height:200px!important}
+ .band::after{top:-150px!important;right:-150px!important}
+ .sp-proof::before{top:-150px!important;right:-150px!important}
+ .sp-proof::after{width:180px!important;height:180px!important;bottom:-140px!important;left:-140px!important}
+ .cta-band::before{bottom:-155px!important;left:-155px!important}
+ .sp-ring{display:none}
+}
+</style>
 </head>
 <body>
 <header>
