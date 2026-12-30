@@ -163,7 +163,51 @@ footer .foot-water{font-size:clamp(3rem,10vw,6rem)!important}
 .mobile-menu .mobile-social .social-pill{flex:1;justify-content:center;padding:9px 10px!important;min-height:40px!important;font-size:.88rem!important;border-radius:11px!important}
 body.menu-open{overflow:hidden}
 }
-</style></head>
+</style>
+<style id="moksh-sitewide-polish-20261230">
+/* Sitewide polish (Sagar, 30 Dec 2026): colour contrast, overlap, cards, dividers */
+/* Decorations always behind text */
+section{position:relative}
+section::before,section::after,.band::before,.band::after,.hero::before,.hero::after,
+.sp-hero::before,.sp-hero::after,.tools-hero::before,.tools-hero::after,.cta-band::before,.cta-band::after{z-index:0!important;pointer-events:none}
+section>.wrap,section>.container,.hero>.wrap,.band>.wrap,.sp-hero>.wrap,.tools-hero>.wrap{position:relative;z-index:2}
+/* Light sections: subtle tint so white cards stand out with visible shadow */
+section.sec:not(.band),div.sec:not(.band){background:linear-gradient(180deg,#f7f9fd,#eef3fb)}
+section.sec:not(.band) h1,section.sec:not(.band) h2,section.sec:not(.band) h3,div.sec:not(.band) h2,div.sec:not(.band) h3{color:#0b2a5b}
+section.sec:not(.band) .grad,div.sec:not(.band) .grad{background:linear-gradient(92deg,#0b2a5b,#1450c8 48%,#9a720e);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Band sections: dark navy behind light cards (floating effect + shadow visible) */
+section.sec.band,.band{background:radial-gradient(720px 340px at 88% -10%,rgba(212,167,44,.20),transparent 60%),radial-gradient(560px 300px at 4% 110%,rgba(20,80,200,.28),transparent 60%),linear-gradient(160deg,#081a3d,#0b2a5b 58%,#071633)!important;color:#eaf0ff}
+section.sec.band h1,section.sec.band h2,section.sec.band h3,.band .sec-head h2,.band h2,.band h3{color:#fff!important}
+section.sec.band .sec-head p,section.sec.band>.wrap>p{color:#c7d5f2!important}
+section.sec.band .grad,.band .grad,.hero .grad,.sp-hero .grad,.tools-hero .grad{background:linear-gradient(92deg,#f3cf6b,#e9bc4a 55%,#c9971c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1,.hero h2,.sp-hero h1,.tools-hero h1{color:#fff}
+/* Cards: compact, strong shadow, dark readable text, no blank dark panel */
+.card,.scard,.blog-card,.tool-card,.vcard,.statcard,.case-card,.res-card,.gs-card{background:#fff;color:#16233f;border:1px solid rgba(212,167,44,.45);box-shadow:0 18px 42px rgba(4,16,42,.20),0 4px 14px rgba(4,16,42,.10)}
+.card h2,.card h3,.scard h3,.blog-card h3,.tool-card h2,.tool-card h3,.vcard h3,.statcard b,.case-card h3,.res-card h3{color:#0b2a5b!important}
+.card p,.scard p,.blog-card p,.tool-card p,.vcard p{color:#46587a}
+.card:hover,.scard:hover,.blog-card:hover,.tool-card:hover{box-shadow:0 28px 56px rgba(4,16,42,.28),0 8px 20px rgba(4,16,42,.14)}
+/* No sticky WhatsApp / call buttons anywhere */
+.wa-fab,.fab,#spSticky,.sticky-call,.call-fab{display:none!important}
+/* Designer section dividers */
+.mk-div{display:flex;align-items:center;justify-content:center;gap:14px;height:38px;margin:-6px auto;max-width:1180px;padding:0 20px;position:relative;z-index:3;pointer-events:none}
+.mk-div .ln{flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#d4a72c)}
+.mk-div .ln.r{background:linear-gradient(90deg,#d4a72c,transparent)}
+.mk-div .dia{width:13px;height:13px;flex:none;background:linear-gradient(135deg,#f3cf6b,#c9971c);transform:rotate(45deg);border-radius:3px;box-shadow:0 0 0 5px rgba(212,167,44,.16),0 6px 16px rgba(201,151,28,.45)}
+.mk-div .dot{width:7px;height:7px;flex:none;border-radius:50%;background:#0b2a5b;box-shadow:0 0 0 4px rgba(11,42,91,.12)}
+.mk-div .chev{flex:none;color:#c9971c;font-weight:900;font-size:20px;line-height:1;letter-spacing:-6px}
+.mk-div.wave{height:34px}
+.mk-div.wave svg{width:100%;height:34px;display:block}
+.mk-div.diag{height:30px}
+.mk-div.diag .bar{flex:1;height:10px;background:repeating-linear-gradient(115deg,#0b2a5b 0 26px,#d4a72c 26px 30px,transparent 30px 56px);opacity:.9;border-radius:6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.mk-div.dots .ln{height:8px;background-image:radial-gradient(circle,#c9971c 2.4px,transparent 2.8px);background-size:18px 8px;background-repeat:repeat-x;background-position:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
+@media(max-width:640px){
+ .mk-div{height:32px;gap:10px;padding:0 14px}
+ .card,.scard,.tool-card{padding:16px!important}
+ section.sec,div.sec{padding:22px 0!important}
+}
+@media(prefers-reduced-motion:reduce){.mk-div *{animation:none!important}}
+</style>
+</head>
 <body>
 <header>
   <div class="wrap">
@@ -253,6 +297,7 @@ body.menu-open{overflow:hidden}
 <a href="/free-audit/" class="btn btn-ghost">Get Free Audit</a>
 </div>
 
+<div class="mk-div wave" aria-hidden="true"><svg viewBox="0 0 1200 34" preserveAspectRatio="none"><path d="M0 22 C200 4 400 34 600 18 C800 2 1000 32 1200 14" fill="none" stroke="#d4a72c" stroke-width="3" stroke-linecap="round"/><path d="M0 28 C220 12 420 36 620 24 C820 12 1020 34 1200 22" fill="none" stroke="#0b2a5b" stroke-width="2" opacity=".45"/></svg></div>
 <section class="art-sec" aria-label="Frequently asked questions">
 <div class="art-sec-head"><span class="lbl">Questions &amp; Answers</span><h2>Frequently Asked Questions</h2><p>Common questions business owners ask us about writing an Instagram bio that brings enquiries.</p></div>
 <div class="art-faq"><div class="faq-item"><button class="faq-q" aria-expanded="false"><span class="qn">1</span><span class="qt">How many characters can an Instagram bio have?</span><span class="chev">▾</span></button><div class="faq-a"><p>Instagram allows 150 characters in the bio. That is enough for the three-line formula — who you help, one proof, one next step — if you write plainly and skip decorative words. Your name field is separate, so put your business name plus main keyword there for search.</p></div></div>
@@ -268,7 +313,8 @@ body.menu-open{overflow:hidden}
 <h2 style="margin-top:48px">Related Blogs</h2><div class="blog-grid"><a class="blog-card" href="/tips/profile-mistakes/"><h3>5 Instagram Profile Mistakes That Cost You Customers</h3><p>The bio is only one leak — check the other four profile mistakes too.</p><span class="blog-meta"><span class="read">Read article →</span></span></a><a class="blog-card" href="/tips/instagram-caption-generator-captions-that-get-comments/"><h3>Instagram Caption Generator: Captions That Get Comments</h3><p>Your bio earns the message; captions earn the profile visit. Use both systems.</p><span class="blog-meta"><span class="read">Read article →</span></span></a><a class="blog-card" href="/tips/whatsapp-link-generator-create-chat-link-qr-code/"><h3>WhatsApp Link Generator: Create a Chat Link & QR Code</h3><p>Make your bio link open a WhatsApp chat in one tap.</p><span class="blog-meta"><span class="read">Read article →</span></span></a></div>
 <nav style="display:flex;gap:16px;flex-wrap:wrap;margin-top:32px"><a class="btn btn-ghost" href="/tips/real-estate-marketing-india-get-more-site-visits/">← Previous: Real Estate Marketing in India: Get More Site Visits</a><a class="btn btn-ghost" href="/tips/coaching-institute-marketing-india-get-more-admissions/">Next: Coaching Institute Marketing in India →</a></nav>
 </div></div></section>
-<!-- free-audit-cta --><section style="padding:30px 16px"><div style="max-width:820px;margin:auto;background:linear-gradient(135deg,#06152f,#123a7d);color:#fff;border-radius:22px;padding:30px;text-align:center;box-shadow:0 16px 40px rgba(8,26,56,.25)"><div style="color:#f3cf6b;font-weight:900;letter-spacing:.12em">FREE INSTAGRAM AUDIT</div><h2 style="margin:10px 0">Aapka business bhi customers la sakta hai</h2><p style="color:#dbe7ff">Real proof: 203 customer conversations at ₹4.16 each. Apni profile ka free audit lo — clear action points WhatsApp par.</p><a href="https://mokshagency.in/free-audit/" style="display:inline-block;background:linear-gradient(135deg,#f3cf6b,#d9a92e);color:#081a38;font-weight:900;padding:16px 30px;border-radius:999px;font-size:18px;margin:8px">Get My Free Audit →</a><a href="https://wa.me/917027690991?text=Hi%20Moksh%20Digital%20Agency%2C%20I%20want%20my%20FREE%20Instagram%20audit." style="display:inline-block;background:#22c55e;color:#fff;font-weight:900;padding:16px 30px;border-radius:999px;font-size:18px;margin:8px">💬 WhatsApp Karo</a></div></section></main>
+<!-- free-audit-cta --><div class="mk-div" aria-hidden="true"><span class="ln"></span><span class="dot"></span><span class="dia"></span><span class="dot"></span><span class="ln r"></span></div>
+<section style="padding:30px 16px"><div style="max-width:820px;margin:auto;background:linear-gradient(135deg,#06152f,#123a7d);color:#fff;border-radius:22px;padding:30px;text-align:center;box-shadow:0 16px 40px rgba(8,26,56,.25)"><div style="color:#f3cf6b;font-weight:900;letter-spacing:.12em">FREE INSTAGRAM AUDIT</div><h2 style="margin:10px 0">Aapka business bhi customers la sakta hai</h2><p style="color:#dbe7ff">Real proof: 203 customer conversations at ₹4.16 each. Apni profile ka free audit lo — clear action points WhatsApp par.</p><a href="https://mokshagency.in/free-audit/" style="display:inline-block;background:linear-gradient(135deg,#f3cf6b,#d9a92e);color:#081a38;font-weight:900;padding:16px 30px;border-radius:999px;font-size:18px;margin:8px">Get My Free Audit →</a><a href="https://wa.me/917027690991?text=Hi%20Moksh%20Digital%20Agency%2C%20I%20want%20my%20FREE%20Instagram%20audit." style="display:inline-block;background:#22c55e;color:#fff;font-weight:900;padding:16px 30px;border-radius:999px;font-size:18px;margin:8px">💬 WhatsApp Karo</a></div></section></main>
 <footer>
   <span class="foot-water" aria-hidden="true">MOKSH</span>
   <div class="wrap">
