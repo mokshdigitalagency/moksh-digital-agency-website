@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081a38"/><stop offset="1" stop-color="#123a7d"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6d97c"/><stop offset="1" stop-color="#e3b93f"/></linearGradient></defs>
+<rect width="1200" height="800" fill="url(#bg)"/><circle cx="1050" cy="90" r="230" fill="#1d5fd1" opacity=".35"/><circle cx="90" cy="730" r="200" fill="#c9971c" opacity=".22"/>
+<text x="70" y="130" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="bold" letter-spacing="6" fill="url(#gold)">FREE HASHTAG GENERATOR</text>
+<text x="70" y="250" font-family="Arial,Helvetica,sans-serif" font-size="66" font-weight="bold" fill="#ffffff"><tspan x="70" dy="0">Right Hashtags.</tspan><tspan x="70" dy="78">Right Audience.</tspan></text>
+<text x="70" y="620" font-family="Arial,Helvetica,sans-serif" font-size="32" fill="#cfe0ff">Topic, category and local tags in one ready list</text>
+<rect x="70" y="680" width="1060" height="4" fill="url(#gold)"/>
+<text x="70" y="740" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="bold" fill="#ffffff">MOKSH DIGITAL AGENCY</text>
+<text x="1130" y="740" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="28" fill="#f6d97c">mokshagency.in</text>
+</svg>
