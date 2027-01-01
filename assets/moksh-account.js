@@ -201,14 +201,13 @@
     },
     login: function (identifier, password) {
       identifier = String(identifier || "").trim();
-      if (!identifier || !password) return Promise.reject(new Error("Enter your email or mobile number and password."));
+      if (!identifier || !password) return Promise.reject(new Error("Enter your email address and password."));
       if (MODE === "preview") {
         var db = Preview.load();
-        var digits = identifier.replace(/\D/g, "").slice(-10);
         var u = db.users.filter(function (x) {
-          return x.profile.email === identifier.toLowerCase() || x.profile.mobile === digits;
+          return x.profile.email === identifier.toLowerCase();
         })[0];
-        if (!u) return Promise.reject(new Error("No account found with this email or mobile number."));
+        if (!u) return Promise.reject(new Error("No account found with this email address."));
         return Preview.hash(u.salt, password).then(function (hash) {
           if (hash !== u.passwordHash) throw new Error("Wrong password. Please try again.");
           API.me = { uid: u.uid, profile: u.profile, public: publicOf(u.profile) };
@@ -217,30 +216,13 @@
         });
       }
       if (!/@/.test(identifier))
-        return Promise.reject(new Error("For password login, please use your email address. Mobile login works with OTP below."));
+        return Promise.reject(new Error("Please login with your email address and password."));
       return initFirebase().then(function () {
         return FB.auth.signInWithEmailAndPassword(identifier.toLowerCase(), password);
       }).then(function () { return API.ready(); }).then(function (me) {
         if (!me || !me.profile) throw new Error("Signed in, but your profile is incomplete. Please complete it.");
         return me;
       });
-    },
-    loginWithOtp: function (mobile) {
-      if (MODE === "preview")
-        return Promise.reject(new Error("OTP login starts after the Moksh Firebase project is connected. In preview, login with email/mobile + password."));
-      var digits = String(mobile || "").replace(/\D/g, "").slice(-10);
-      if (!/^[6-9]\d{9}$/.test(digits)) return Promise.reject(new Error("Enter a correct 10-digit mobile number."));
-      return initFirebase().then(function () {
-        if (!FB.recaptcha) {
-          FB.recaptcha = new firebase.auth.RecaptchaVerifier("otp-recaptcha", { size: "invisible" });
-        }
-        return FB.auth.signInWithPhoneNumber("+91" + digits, FB.recaptcha);
-      }).then(function (confirmation) { FB.confirmation = confirmation; return true; });
-    },
-    confirmOtp: function (code) {
-      if (!FB.confirmation) return Promise.reject(new Error("Please request an OTP first."));
-      return FB.confirmation.confirm(String(code || "").trim())
-        .then(function () { return API.ready(); });
     },
     forgotPassword: function (email) {
       if (MODE === "preview")
@@ -531,24 +513,6 @@
         })
         .catch(function (ex) { err(ex.message); })
         .then(function () { busy(btn, false); });
-    });
-    var otpBtn = $("#mk-otp-btn");
-    if (otpBtn) otpBtn.addEventListener("click", function () {
-      err(""); ok("");
-      var mobile = $("#mk-otp-mobile").value;
-      busy(otpBtn, true, "Sending OTP…");
-      API.loginWithOtp(mobile).then(function () {
-        $("#mk-otp-code-row").style.display = "";
-        ok("OTP sent to your mobile number. Enter it below.");
-      }).catch(function (ex) { err(ex.message); }).then(function () { busy(otpBtn, false); });
-    });
-    var otpVerify = $("#mk-otp-verify");
-    if (otpVerify) otpVerify.addEventListener("click", function () {
-      err(""); busy(otpVerify, true, "Checking…");
-      API.confirmOtp($("#mk-otp-code").value).then(function (me) {
-        if (me && me.profile) { ok("Welcome back."); render(); }
-        else render();
-      }).catch(function (ex) { err(ex.message); }).then(function () { busy(otpVerify, false); });
     });
     var forgot = $("#mk-forgot");
     if (forgot) forgot.addEventListener("click", function () {
