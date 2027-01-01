@@ -243,7 +243,7 @@ function resultCards(el,dark){
   el.innerHTML=RESULTS.map(function(r,i){
     var pct=Math.round(r.n/203*100);
     if(dark){
-      return '<div class="res-card rv rv-d'+i+'"><div class="big"><span data-count=\"'+r.n+'\">'+r.n+'</span></div><h3>messaging conversations</h3><p>'+r.cost+' per conversation<br>'+r.spend+' campaign spend</p><div class="bar"><i data-w="'+pct+'"></i></div></div>';
+      return '<div class="res-card rv rv-d'+i+'"><div class="big"><span data-count=\"'+r.n+'\">'+r.n+'</span></div><h3>messaging conversations</h3><p>'+r.cost+' per conversation<br>'+r.spend+' campaign spend</p><div class="bar"><i data-w="'+pct+'" style="width:'+pct+'%"></i></div></div>';
     }
     return '<article class="case-card rv rv-d'+(i%2)+'">'
       +'<div class="case-top"><div><span class="who">Business · Case Study '+(i+1)+'</span><h3>'+esc(r.label)+'</h3></div>'

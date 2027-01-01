@@ -340,3 +340,64 @@ header .nav .burger{order:3}
   header .nav{gap:7px}
   header .nav>.head-account{gap:7px}
 }
+
+/* ---- Browser design check fixes (1 Jan 2027) ----
+   Kaala feed box aur "6 reviews" claim bilkul nahi chheda.
+   Ye file har page par sabse baad mein load hoti hai, isliye
+   yahan ke rules purani copy-paste CSS ke drift ko ek karte hain. */
+:root{--gold:#f2c14e;--gold2:#f8d976;--bg:#f7f9ff;--navy:#0b2a5b}
+body{font-family:'Manrope',system-ui,sans-serif;background:#f7f9ff}
+body h1,body h2,body h3,body h4{font-family:'Plus Jakarta Sans','Manrope',sans-serif;letter-spacing:-.01em;word-spacing:.06em}
+body .sec-head h2,body #page-home .sec h2,body #page-home .feed-head h2{font-size:clamp(1.7rem,3.4vw,2.35rem)!important;line-height:1.18!important}
+body .hero h1,body .store-hero h1,body .dl-hero h1,body .mk-hero h1,body .page-hero h1,body .svc-hero h1,body .sp-hero h1,body .tools-hero h1{font-size:clamp(2.15rem,4vw,3rem);line-height:1.12}
+@media(max-width:640px){
+  body .sec-head h2,body #page-home .sec h2,body #page-home .feed-head h2{font-size:1.55rem!important}
+  body .hero h1,body .store-hero h1,body .dl-hero h1,body .mk-hero h1,body .page-hero h1,body .svc-hero h1,body .sp-hero h1,body .tools-hero h1{font-size:1.82rem}
+}
+/* Gold: dark jagah par bright premium, light jagah par navy-blue-bright gold.
+   Purana dull #b57a08 wala gradient ab kahin nahi chalega. */
+body .grad{background:linear-gradient(92deg,#0b2a5b,#1450c8 45%,#f2c14e)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:none!important;filter:none!important}
+body .band .grad,body .hero .grad,body .store-hero .grad,body .dl-hero .grad,body .mk-hero .grad,body .tools-hero .grad,body .cta-band .grad,body #page-home .j-sec .grad,body #page-home .gs-sec .grad,body #page-home .cta-band .grad{background:linear-gradient(92deg,#f8d976,#ffe9a8 45%,#f2c14e)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+body .nh-gold,body h1 .nh-gold{background:linear-gradient(92deg,#f8d976,#ffe9a8 45%,#f2c14e)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:none!important}
+body h1 em,body h2 em{color:#f2c14e}
+/* Process timeline: line icon circles ke peeche, number pill saaf */
+body .journey .j-line{z-index:0}
+body .journey .j-step{z-index:1}
+body .journey .j-node{z-index:3;background:linear-gradient(140deg,#0b2a5b,#1450c8)}
+body .journey .j-num{top:10px;right:10px;font-size:1.35rem;padding:5px 11px;border-radius:999px;background:rgba(7,26,61,.88);color:#f8d976;-webkit-text-stroke:0;text-shadow:none}
+/* Results bars: bright gold, jaldi sahi width par */
+body .res-card .bar i,body .gs-lev .bar i,body .bar i{background:linear-gradient(90deg,#f2c14e,#f8d976)!important;transition:width .6s ease}
+/* Lead calculator number aur shabd ke beech saaf jagah */
+body .calc-num{display:flex;align-items:baseline;flex-wrap:wrap;gap:.35em}
+body .calc-num small{margin-left:.1em}
+/* Instagram grid tiles barabar height */
+body #instagram-feed a{aspect-ratio:4/5!important;height:auto!important;align-self:start}
+body #instagram-feed img{width:100%!important;height:100%!important;aspect-ratio:4/5!important;object-fit:cover!important;display:block!important}
+/* Reviews pill double border khatm */
+body .rev-score{border:none;box-shadow:none}
+body .rev-panel{border:1px solid rgba(242,193,78,.55)}
+/* Store / Influencer Deals / Account hero: gold glow text ke peeche, heading saaf */
+body .store-hero,body .dl-hero,body .mk-hero{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(560px 260px at 102% -24%,rgba(242,193,78,.13),transparent 62%),linear-gradient(160deg,#081a3d,#0b2a5b 58%,#071633)!important;color:#fff}
+body .store-hero .wrap,body .dl-hero .wrap,body .mk-hero .wrap{position:relative;z-index:2}
+body .store-hero h1,body .dl-hero h1,body .mk-hero h1{color:#fff!important;text-shadow:0 2px 16px rgba(0,0,0,.35)}
+body .store-hero p,body .dl-hero p,body .mk-hero p{color:#eaf1ff;text-shadow:0 1px 10px rgba(0,0,0,.3)}
+/* Social Updates intro ke peeche kaali band khatm */
+body .page-hero{background:linear-gradient(180deg,#eaf1ff,#f7f9ff)!important}
+body #page-social-updates{background:#f7f9ff}
+/* Divider: patli bright gold line, aadhi kaali moti nahi */
+body .mk-div.diag .bar{height:2px;background:linear-gradient(90deg,transparent,#f2c14e,transparent);-webkit-mask-image:none;mask-image:none;opacity:1;border-radius:2px}
+body .mk-div.wave svg path{stroke:#f2c14e!important;stroke-width:2}
+body .mk-div .ln{background:linear-gradient(90deg,transparent,#f2c14e)}
+body .mk-div .ln.r{background:linear-gradient(90deg,#f2c14e,transparent)}
+/* Gold CTA: dark text, content curve ke upar, neeche line kati nahi */
+body .btn-gold{color:#241a02!important;background:linear-gradient(92deg,#f2c14e,#f8d976)!important}
+body .cta-band{color:#fff;overflow:hidden;padding-bottom:38px!important}
+body .cta-band h2,body .cta-band p,body .cta-band .row{position:relative;z-index:2}
+body .cta-band p{color:#eaf1ff}
+/* Footer har page par ek jaisa navy + bright gold */
+body footer{background:radial-gradient(900px 460px at 88% -12%,rgba(248,217,118,.22),transparent 60%),linear-gradient(150deg,#040f28,#071a3d 46%,#0d3476)!important;color:#dbe7ff!important;text-align:left}
+body footer h2{color:#fff!important}
+body footer a{color:#dbe7ff!important;text-decoration:none!important}
+body footer a:hover{color:#f8d976!important}
+body footer .foot-grid{align-items:start;gap:26px 22px;padding-bottom:28px}
+body footer .foot-bottom{color:#b9cdf2}
