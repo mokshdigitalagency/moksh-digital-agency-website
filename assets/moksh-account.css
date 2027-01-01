@@ -467,3 +467,80 @@ body #page-home .gs-table td.gs-q{color:#ffffff!important}
 body #page-home .gs-table td.gs-q span{color:#dbe7ff!important}
 body #page-home .gs-table td::before{color:#ffe9a8!important}
 body #page-home .gs-note{color:#eaf1ff!important}
+
+/* ---- 11. About section visibility fixes (1 Jan 2027) ----
+   About homepage ka #page-about section hai. Har sub-section ka
+   background aur text rang yahan pakka kiya hai taaki halke par
+   halka ya gehre par gehra text kahin na bache. Feed wala kaala
+   box aur "6 reviews" claim bilkul nahi chheda. */
+/* Hero: halka background, navy heading, gehra gold grad end, orb peeche */
+body #page-about .svc-hero{background:radial-gradient(860px 440px at 82% -12%,#d3e4ff 0%,transparent 60%),radial-gradient(720px 420px at 6% 22%,#fdf0d2 0%,transparent 55%),linear-gradient(180deg,#f7f9fd,#eef3fb)!important;color:#16233f!important}
+body #page-about .svc-hero .orb{opacity:.32!important;z-index:0!important}
+body #page-about .svc-hero .wrap{position:relative;z-index:2}
+body #page-about .svc-hero .hero-title{color:#0b2a5b!important}
+body #page-about .svc-hero .grad{background:linear-gradient(92deg,#0b2a5b,#1450c8 48%,#b57a08)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+body #page-about .svc-hero p.lead{color:#24365e!important}
+body #page-about .svc-stat b{color:#0b2a5b!important}
+body #page-about .svc-stat>span{color:#42557a!important}
+/* Halke sections: background pakka halka, heading navy, text gehra */
+body #page-about .hs-sec,body #page-about .j-sec,body #page-about .sec:not(.band){background:linear-gradient(180deg,#f7f9fd,#eef3fb)!important;color:#16233f!important}
+body #page-about .sec:not(.band) .sec-head h2,body #page-about .sec:not(.band) h2{color:#0b2a5b!important}
+body #page-about .sec:not(.band) .sec-head p{color:#42557a!important}
+body #page-about .sec:not(.band) .grad{background:linear-gradient(92deg,#0b2a5b,#1450c8 48%,#b57a08)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+body #page-about .sec:not(.band) .eyebrow{background:#e6efff!important;border:1px solid #c9dcff!important;color:#0b3fa0!important}
+body #page-about .hs-sec::after,body #page-about .j-sec::after{opacity:.4!important;z-index:0!important}
+body #page-about .hs-sec .wrap,body #page-about .j-sec .wrap{position:relative;z-index:2}
+/* Founder: heading/paragraph saaf, gold shape naam card ke peeche */
+body #page-about .about-grid p{color:#24365e!important}
+body #page-about .check-list li{color:#24365e!important}
+body #page-about .check-list .tick{background:linear-gradient(135deg,#0b2a5b,#1450c8)!important;color:#f8d976!important}
+body #page-about .ab-quote{color:#0b2a5b!important}
+body #page-about .ab-quote small{color:#42557a!important}
+body #page-about .ab-namecard{overflow:hidden!important;color:#fff!important}
+body #page-about .ab-namecard::after{width:150px!important;height:150px!important;top:-90px!important;right:-60px!important;opacity:.45!important;z-index:0!important}
+body #page-about .ab-namecard>div{position:relative;z-index:2}
+body #page-about .ab-namecard b{color:#fff!important}
+body #page-about .ab-namecard span{color:#f8d976!important}
+body #page-about .ab-fchip b{color:#0b2a5b!important}
+body #page-about .ab-fchip small{color:#42557a!important}
+body #page-about .btn-ghost{color:#0b2a5b!important;border-color:#b9cdf2!important;background:#fff!important}
+/* Our Story: card safed, image area halka design, image saaf dikhe */
+body #page-about .j-step{background:#fff!important;color:#16233f!important}
+body #page-about .j-imgwrap{background:radial-gradient(circle at 82% 12%,rgba(242,193,78,.4),transparent 42%),linear-gradient(150deg,#eaf1ff,#ffffff 52%,#fdf3d8)!important}
+body #page-about .j-imgwrap img{opacity:1!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+body #page-about .j-imgwrap::after{background:linear-gradient(180deg,transparent 62%,rgba(11,42,91,.18))!important}
+body #page-about .j-body h3{color:#0b2a5b!important}
+body #page-about .j-body p{color:#42557a!important}
+body #page-about .j-chip{background:#fdf3d8!important;color:#96600a!important}
+/* Vision & Mission: image poori dikhe, heading safed dark overlay par */
+body #page-about .ab-vm-card{background:#0b2a5b!important}
+body #page-about .ab-vm-card>img{opacity:1!important}
+body #page-about .ab-vm-body{background:linear-gradient(180deg,transparent,rgba(7,26,61,.78) 38%,rgba(7,26,61,.96))!important;color:#fff!important}
+body #page-about .ab-vm-body h3{color:#fff!important}
+body #page-about .ab-vm-body p{color:#e6efff!important}
+body #page-about .ab-vm-tag{background:rgba(255,255,255,.95)!important;color:#0b3fa0!important}
+/* Principles + Who Trusts Us: safed card, navy heading, gehre gold label */
+body #page-about .card{background:#fff!important;color:#16233f!important}
+body #page-about .card h3{color:#0b2a5b!important}
+body #page-about .card p{color:#46587a!important}
+body #page-about .ab-client .sector{color:#96600a!important;font-weight:900}
+body #page-about .ab-val .vnum{-webkit-text-stroke:2px #b9cdf2!important}
+body #page-about .ab-val .ic,body #page-about .ab-client .ic{color:#0b3fa0!important}
+body #page-about .ab-trust span{color:#0b2a5b!important;background:#fff!important}
+body #page-about .ab-trust i{color:#96600a!important}
+/* Real Results band: dark navy band, safed card par gehre numbers */
+body #page-about .band{background:radial-gradient(720px 340px at 88% -10%,rgba(242,193,78,.16),transparent 60%),linear-gradient(160deg,#081a3d,#0b2a5b 58%,#071633)!important;color:#fff!important}
+body #page-about .band .sec-head h2{color:#fff!important}
+body #page-about .band .sec-head p{color:#e6efff!important}
+body #page-about .band .grad{background:linear-gradient(92deg,#f8d976,#f2c14e 58%,#f8d976)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+body #page-about .band .eyebrow{background:rgba(4,18,44,.62)!important;border:1px solid rgba(248,217,118,.6)!important;color:#ffe9a8!important}
+body #page-about .res-card{background:#fff!important;color:#16233f!important}
+body #page-about .res-card .big{color:#0b2a5b!important}
+body #page-about .res-card h3{color:#0b2a5b!important}
+body #page-about .res-card p{color:#46587a!important}
+body #page-about .res-card .bar{background:#e2ecff!important}
+body #page-about .ab-proof h3{color:#fff!important}
+body #page-about .ab-proof p{color:#dbe7ff!important}
+/* CTA band: safed text navy par saaf */
+body #page-about .cta-band h2{color:#fff!important}
+body #page-about .cta-band p{color:#e6efff!important}
