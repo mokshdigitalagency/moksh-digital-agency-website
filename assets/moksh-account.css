@@ -572,6 +572,8 @@ body #page-about .cta-band p{color:#e6efff!important}
 .su-prevnext{display:flex;gap:12px;margin-top:14px}
 .su-prevnext a{flex:1;text-align:center;padding:12px 10px;font-size:.9rem;white-space:normal}
 @media(max-width:480px){.su-prevnext a{font-size:.82rem;padding:11px 6px}}
+/* Blog share layout (Sagar, 2027-01-01): blog -> share -> prev/next parallel -> FAQ */
+.blog-prevnext+.art-sec{margin-top:36px}
 
 /* Organized mobile menu groups (Sagar, 2027-01-01): same 3-line menu, shorter list */
 header .mobile-menu .mm-group{display:flex;flex-direction:column}

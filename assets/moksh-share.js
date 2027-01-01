@@ -1,8 +1,8 @@
-/* Moksh share bar — sirf Social Updates article page par.
-   Order (Sagar, 2027-01-01): article khatm hote hi compact share row,
+/* Moksh share bar — Social Updates article page aur Blog (/tips/) page par.
+   Order (Sagar, 2027-01-01): article/blog khatm hote hi compact share row,
    uske neeche Previous/Next buttons parallel, uske BAAD FAQ aata hai.
    Share + Previous/Next FAQ se upar hone chahiye, FAQ ke baad nahi.
-   Listing page par share row nahi hai (Sagar, 2027-01-01).
+   Listing page/cards par share row nahi hai (Sagar, 2027-01-01).
    Instagram par web se seedha share nahi hota, isliye Copy Link diya hai. */
 (function () {
   var ICONS = {
@@ -70,17 +70,26 @@
 
   function init() {
     var path = window.location.pathname;
-    if (path.indexOf('/social-updates/') !== 0) return;
-    if (path === '/social-updates/' || path === '/social-updates') return;
+    var isNews = path.indexOf('/social-updates/') === 0 && path !== '/social-updates/' && path !== '/social-updates';
+    var isBlog = path.indexOf('/tips/') === 0 && path !== '/tips/' && path !== '/tips';
+    if (!isNews && !isBlog) return;
     {
-      /* News page: article ke neeche, author box se pehle */
+      /* Article/blog ke neeche: share, phir Previous/Next, phir FAQ */
       if (document.querySelector('.moksh-share')) return;
       var og = document.querySelector('meta[property="og:title"]');
       var title = og ? og.getAttribute('content').replace(/\s*\|\s*Moksh.*$/, '') : document.title;
       var can = document.querySelector('link[rel="canonical"]');
       var url = can ? can.href : window.location.href;
       var bar = buildBar(title, url, false);
-      var nav = document.querySelector('.su-prevnext');
+      var nav = document.querySelector('.su-prevnext, .blog-prevnext');
+      if (!nav) {
+        /* Future blog template mein class bhool jaye to Previous/Next wala nav dhoondho */
+        var navs = document.querySelectorAll('nav');
+        for (var i = 0; i < navs.length; i++) {
+          if (/Previous:|Next:/.test(navs[i].textContent)) { nav = navs[i]; break; }
+        }
+        if (nav) nav.classList.add('su-prevnext', 'blog-prevnext');
+      }
       if (nav && nav.parentNode) {
         /* Order pakka karo: share + Previous/Next FAQ se upar, FAQ uske baad.
            Agar template FAQ ko nav se pehle rakh de, to FAQ ko nav ke baad
