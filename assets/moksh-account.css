@@ -449,3 +449,21 @@ body #page-home .hd-dots.navy{background-image:radial-gradient(circle,rgba(11,42
 body #page-home .hd-band{height:34px!important}
 body #page-home .hd-band .bar{height:6px!important;background:linear-gradient(90deg,transparent,#f2c14e 30%,#0b2a5b 50%,#f2c14e 70%,transparent)!important;box-shadow:0 4px 12px -6px rgba(11,42,91,.4)!important;transform:none!important;opacity:1!important;animation:none!important}
 body #page-home .hd-orn .ln,body #page-home .hd-chev .ln{transform:none!important;opacity:1!important}
+/* 10. Growth System section: dark navy background wapas.
+   moksh-common.css ka div.sec:not(.band) halka background .gs-sec ke
+   dark navy ko hara raha tha, isliye safed heading/paragraph/table
+   halke background par gayab dikh raha tha. hs-sec/j-sec jaisa hi
+   dark navy + bright gold, text safed saaf padhega. */
+body #page-home .gs-sec{background:radial-gradient(900px 480px at 88% -6%,rgba(248,217,118,.2),transparent 60%),radial-gradient(820px 460px at -6% 34%,rgba(59,130,246,.26),transparent 60%),linear-gradient(160deg,#04122c 0%,#071a3d 48%,#0b2a5b 100%)!important;color:#fff!important}
+body #page-home .gs-sec .sec-head h2{color:#ffffff!important;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+body #page-home .gs-sec .sec-head p{color:#e6efff!important}
+body #page-home .gs-sec .eyebrow{background:rgba(255,255,255,.1)!important;border:1px solid rgba(248,217,118,.55)!important;color:#ffe9a8!important}
+body #page-home .gs-table-wrap{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.16)!important}
+body #page-home .gs-table-wrap h3{color:#ffffff!important}
+body #page-home .gs-table-wrap>p{color:#e6efff!important}
+body #page-home .gs-table th{color:#ffe9a8!important}
+body #page-home .gs-table td{color:#f2f7ff!important;border-bottom-color:rgba(255,255,255,.14)!important}
+body #page-home .gs-table td.gs-q{color:#ffffff!important}
+body #page-home .gs-table td.gs-q span{color:#dbe7ff!important}
+body #page-home .gs-table td::before{color:#ffe9a8!important}
+body #page-home .gs-note{color:#eaf1ff!important}
