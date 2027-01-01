@@ -298,3 +298,20 @@ body .mk-empty{padding:28px 16px}
 /* ---- Social Updates (blog-card standard pehle se hai) ---- */
 body .bimg{border-radius:14px;margin-bottom:14px}
 @media(max-width:640px){body .bimg{height:140px}}
+
+/* ---- Header cluster: Profile + Inbox + 3-line menu button saath (1 Jan 2027) ----
+   Rating pill cluster se pehle, phir Profile, Inbox, menu button —
+   teeno paas-paas, beech ka gap nav gap ke barabar har width par. */
+header .nav .head-rating{order:1}
+header .nav .head-account{order:2;gap:10px}
+header .nav .burger{order:3}
+@media(max-width:1080px){
+  header .nav .head-rating{margin-left:auto}
+  header .nav .head-account{margin-left:0;gap:9px}
+}
+@media(max-width:680px){
+  header .nav .head-account{margin-left:auto;gap:8px}
+}
+@media(max-width:420px){
+  header .nav .head-account{gap:7px}
+}
