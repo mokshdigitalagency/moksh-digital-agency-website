@@ -1,5 +1,7 @@
 /* Moksh share bar — sirf Social Updates article page par.
-   Compact share row article ke neeche, Previous/Next buttons ke upar.
+   Order (Sagar, 2027-01-01): article khatm hote hi compact share row,
+   uske neeche Previous/Next buttons parallel, uske BAAD FAQ aata hai.
+   Share + Previous/Next FAQ se upar hone chahiye, FAQ ke baad nahi.
    Listing page par share row nahi hai (Sagar, 2027-01-01).
    Instagram par web se seedha share nahi hota, isliye Copy Link diya hai. */
 (function () {
@@ -80,6 +82,17 @@
       var bar = buildBar(title, url, false);
       var nav = document.querySelector('.su-prevnext');
       if (nav && nav.parentNode) {
+        /* Order pakka karo: share + Previous/Next FAQ se upar, FAQ uske baad.
+           Agar template FAQ ko nav se pehle rakh de, to FAQ ko nav ke baad
+           aur author box ko FAQ ke baad le jao. */
+        var faq = document.querySelector('section.art-sec[aria-label="Frequently asked questions"]');
+        if (faq && (faq.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+          nav.parentNode.insertBefore(faq, nav.nextSibling);
+          var authorBox = document.querySelector('.author-box');
+          if (authorBox && (authorBox.compareDocumentPosition(faq) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+            faq.parentNode.insertBefore(authorBox, faq.nextSibling);
+          }
+        }
         nav.parentNode.insertBefore(bar, nav);
       } else if (document.querySelector('.author-box')) {
         var author = document.querySelector('.author-box');
