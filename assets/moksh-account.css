@@ -544,3 +544,23 @@ body #page-about .ab-proof p{color:#dbe7ff!important}
 /* CTA band: safed text navy par saaf */
 body #page-about .cta-band h2{color:#fff!important}
 body #page-about .cta-band p{color:#e6efff!important}
+
+/* Social Updates share bar (news page + listing cards) */
+.moksh-share{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:34px;padding:16px 20px;background:linear-gradient(135deg,#06152f,#123a7d);border:1px solid rgba(242,193,78,.45);border-radius:18px;box-shadow:0 14px 34px rgba(8,26,56,.22)}
+.moksh-share-label{color:#f8d976;font-weight:900;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;margin-right:2px}
+.moksh-share-btn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(248,217,118,.55);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;transition:transform .2s,background .2s;padding:0}
+.moksh-share-btn svg{width:20px;height:20px;display:block}
+.moksh-share-btn:hover{transform:translateY(-2px)}
+.ms-whatsapp:hover{background:#25d366;border-color:#25d366}
+.ms-facebook:hover{background:#1877f2;border-color:#1877f2}
+.ms-x:hover{background:#000;border-color:#f8d976}
+.ms-telegram:hover{background:#229ed9;border-color:#229ed9}
+.ms-linkedin:hover{background:#0a66c2;border-color:#0a66c2}
+.ms-copy:hover{background:#f2c14e;border-color:#f2c14e;color:#081a38}
+.ms-copy.ms-copied{background:#f2c14e;border-color:#f2c14e;color:#081a38}
+.su-card-wrap{display:flex;flex-direction:column}
+.su-card-wrap .blog-card{flex:1}
+.moksh-share-sm{margin-top:12px;padding:10px 14px;border-radius:14px;gap:8px}
+.moksh-share-sm .moksh-share-btn{width:34px;height:34px}
+.moksh-share-sm .moksh-share-btn svg{width:16px;height:16px}
+.moksh-share-sm .moksh-share-label{font-size:.72rem}
