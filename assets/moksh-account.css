@@ -564,3 +564,11 @@ body #page-about .cta-band p{color:#e6efff!important}
 .moksh-share-sm .moksh-share-btn{width:34px;height:34px}
 .moksh-share-sm .moksh-share-btn svg{width:16px;height:16px}
 .moksh-share-sm .moksh-share-label{font-size:.72rem}
+/* Social Updates share layout (Sagar, 2027-01-01): compact share, prev/next parallel */
+.moksh-share{margin-top:28px;padding:10px 14px;border-radius:14px;gap:8px;box-shadow:none}
+.moksh-share-label{font-size:.72rem}
+.moksh-share-btn{width:36px;height:36px}
+.moksh-share-btn svg{width:17px;height:17px}
+.su-prevnext{display:flex;gap:12px;margin-top:14px}
+.su-prevnext a{flex:1;text-align:center;padding:12px 10px;font-size:.9rem;white-space:normal}
+@media(max-width:480px){.su-prevnext a{font-size:.82rem;padding:11px 6px}}

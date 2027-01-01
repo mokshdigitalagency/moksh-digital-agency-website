@@ -1,6 +1,6 @@
-/* Moksh share bar — Social Updates news pages + listing cards.
-   News page: share row article ke neeche (author box se pehle).
-   Listing page: har news card ke neeche chhoti share row.
+/* Moksh share bar — sirf Social Updates article page par.
+   Compact share row article ke neeche, Previous/Next buttons ke upar.
+   Listing page par share row nahi hai (Sagar, 2027-01-01).
    Instagram par web se seedha share nahi hota, isliye Copy Link diya hai. */
 (function () {
   var ICONS = {
@@ -28,7 +28,7 @@
     bar.className = 'moksh-share' + (small ? ' moksh-share-sm' : '');
     var label = document.createElement('span');
     label.className = 'moksh-share-label';
-    label.textContent = small ? 'Share' : 'Share this update';
+    label.textContent = 'Share';
     bar.appendChild(label);
     shareLinks(title, url).forEach(function (item) {
       var a = document.createElement('a');
@@ -53,7 +53,7 @@
         label.textContent = 'Link copied';
         setTimeout(function () {
           copy.classList.remove('ms-copied');
-          label.textContent = small ? 'Share' : 'Share this update';
+          label.textContent = 'Share';
         }, 2000);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -69,20 +69,8 @@
   function init() {
     var path = window.location.pathname;
     if (path.indexOf('/social-updates/') !== 0) return;
-    if (path === '/social-updates/' || path === '/social-updates') {
-      /* Listing: har news card ke neeche share row */
-      document.querySelectorAll('#socialUpdatesGrid .blog-card').forEach(function (card) {
-        if (card.parentNode.classList.contains('su-card-wrap')) return;
-        var wrap = document.createElement('div');
-        wrap.className = 'su-card-wrap';
-        card.parentNode.insertBefore(wrap, card);
-        wrap.appendChild(card);
-        var h = card.querySelector('h3');
-        var title = h ? h.textContent.trim() : document.title;
-        var url = new URL(card.getAttribute('href'), window.location.origin).href;
-        wrap.appendChild(buildBar(title, url, true));
-      });
-    } else {
+    if (path === '/social-updates/' || path === '/social-updates') return;
+    {
       /* News page: article ke neeche, author box se pehle */
       if (document.querySelector('.moksh-share')) return;
       var og = document.querySelector('meta[property="og:title"]');
@@ -90,8 +78,11 @@
       var can = document.querySelector('link[rel="canonical"]');
       var url = can ? can.href : window.location.href;
       var bar = buildBar(title, url, false);
-      var author = document.querySelector('.author-box');
-      if (author && author.parentNode) {
+      var nav = document.querySelector('.su-prevnext');
+      if (nav && nav.parentNode) {
+        nav.parentNode.insertBefore(bar, nav);
+      } else if (document.querySelector('.author-box')) {
+        var author = document.querySelector('.author-box');
         author.parentNode.insertBefore(bar, author);
       } else {
         var article = document.querySelector('article');
