@@ -9,7 +9,7 @@
    single-file exports embed that image again for each repeat.
    To add an image: put the file in assets/, add one line here,
    then use data-a in HTML or the IMG map in JS. */
-var IMG={work2027Growth:"/assets/img/b83c9c41ef1a24fc.svg",work203Chats:"/assets/img/01c3e36041cbd027.svg",workPostEngageGrow:"/assets/img/5af5da47a7ceca77.svg",workOneGoal:"/assets/img/7cb2db678d87e7e5.svg",
+var IMG={workInfluencerDeals:"/assets/img/f0adf111b4df2a55.svg",work2027Growth:"/assets/img/b83c9c41ef1a24fc.svg",work203Chats:"/assets/img/01c3e36041cbd027.svg",workPostEngageGrow:"/assets/img/5af5da47a7ceca77.svg",workOneGoal:"/assets/img/7cb2db678d87e7e5.svg",
  founder:"/assets/img/ee59ad1ecca3927e.svg",
  founderArt:"/assets/img/f535686c09d1a9f5.svg",
  svcSocial:"/assets/img/b0edae8a95c47961.svg",
@@ -288,6 +288,7 @@ var REELS={
    once in IMG above, and put one line at the top of this list using
    IMG.key (video items carry a REELS key + "dur"). */
 var FEED=[
+ {img:"/assets/img/feed-workInfluencerDeals.svg",title:"Brands. Influencers. Deals.",date:"1 Jan 2027",alt:"Brands Influencers Deals poster by Moksh Digital Agency — Moksh Influencer Deals launch: brands and creators register free to get matched for paid collaborations"},
  {img:"/assets/img/feed-work2027Growth.svg",title:"2027: Not Just Posts. Real Growth.",date:"31 Dec 2026",alt:"2027 Not Just Posts Real Growth poster by Moksh Digital Agency — New Year social media marketing with reels, ads and branding for enquiries, not just likes"},
  {img:"/assets/img/feed-work203Chats.svg",title:"203 Chats. \u20B94.16 Per Chat.",date:"30 Dec 2026",alt:"203 WhatsApp chats at 4.16 rupees per chat poster by Moksh Digital Agency — real Meta Ads result proof"},
  {img:"/assets/img/feed-workPostEngageGrow.svg",title:"Post. Engage. Grow.",date:"29 Dec 2026",alt:"Post Engage Grow poster by Moksh Digital Agency — likes se enquiry tak: reels, ads and branding that turn content into enquiries"},
