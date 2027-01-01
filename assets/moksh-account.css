@@ -572,3 +572,16 @@ body #page-about .cta-band p{color:#e6efff!important}
 .su-prevnext{display:flex;gap:12px;margin-top:14px}
 .su-prevnext a{flex:1;text-align:center;padding:12px 10px;font-size:.9rem;white-space:normal}
 @media(max-width:480px){.su-prevnext a{font-size:.82rem;padding:11px 6px}}
+
+/* Organized mobile menu groups (Sagar, 2027-01-01): same 3-line menu, shorter list */
+header .mobile-menu .mm-group{display:flex;flex-direction:column}
+header .mobile-menu .mm-group-btn{display:flex;align-items:center;justify-content:space-between;gap:9px;width:100%;padding:10px 14px;min-height:44px;font:inherit;font-size:.95rem;font-weight:800;color:#fff;background:rgba(248,217,118,.08);border:1px solid rgba(248,217,118,.35);border-radius:12px;cursor:pointer;text-align:left}
+header .mobile-menu .mm-group-btn .mm-chev{width:17px;height:17px;flex:0 0 17px;color:#f8d976;transition:transform .25s}
+header .mobile-menu .mm-group.open .mm-group-btn{background:linear-gradient(92deg,#f2c14e,#f8d976);color:#2a1e02;border-color:transparent}
+header .mobile-menu .mm-group.open .mm-group-btn .mm-chev{color:#2a1e02;transform:rotate(90deg)}
+header .mobile-menu .mm-group-links{display:none;flex-direction:column;gap:4px;padding:5px 0 3px 14px;border-left:2px solid rgba(248,217,118,.45);margin-left:8px}
+header .mobile-menu .mm-group.open .mm-group-links{display:flex}
+header .mobile-menu .mm-group-links a{font-size:.9rem!important;min-height:40px!important}
+header .mobile-menu .mm-duo{display:flex;gap:8px}
+header .mobile-menu .mm-duo a{flex:1;justify-content:center;font-weight:800}
+header .mobile-menu .mm-account a{font-weight:700}
