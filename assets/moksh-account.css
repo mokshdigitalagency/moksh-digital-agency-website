@@ -315,3 +315,28 @@ header .nav .burger{order:3}
 @media(max-width:420px){
   header .nav .head-account{gap:7px}
 }
+
+/* ---- Header cluster pakka fix (1 Jan 2027, Sagar screenshot) ----
+   Asal wajah: .nav par justify-content:space-between tha aur
+   head-account ka margin-left:auto purani sibling rule
+   (.social-row+.head-account{margin-left:0}, zyada specificity)
+   se haar raha tha — isliye mobile par logo, Profile/Inbox aur
+   menu button space-between se fail gaye, beech mein bada gap.
+   Ab mobile/tablet par nav flex-start hai, logo margin-right:auto
+   se left rehta hai aur rating + Profile + Inbox + menu button
+   right mein ek cluster mein rehte hain, gap nav gap ke barabar.
+   Desktop (>1080px) untouched. */
+@media(max-width:1080px){
+  header .nav{justify-content:flex-start;gap:9px}
+  header .nav>.logo{margin-right:auto}
+  header .nav>.head-rating,header .nav>.head-account,header .nav>.burger{margin-left:0;margin-right:0;flex:none}
+  header .nav>.head-account{gap:9px}
+}
+@media(max-width:680px){
+  header .nav{gap:8px}
+  header .nav>.head-account{gap:8px}
+}
+@media(max-width:420px){
+  header .nav{gap:7px}
+  header .nav>.head-account{gap:7px}
+}
