@@ -9,7 +9,13 @@
    Privacy: mobile, email, address, Instagram link and business name are
    private profile fields. Other users only ever see first name + last
    initial, role, city/state and deal details (category, followers, rate
-   or budget). */
+   or budget).
+   Email verification (Firebase mode): registering sends a verification
+   link to the email address. Until the email is verified the inbox and
+   discovery stay closed and no profile/chat can be created (also gated
+   in firestore.rules). The profile typed at registration is kept in this
+   browser and saved automatically once the email is verified; on another
+   device the user simply completes the profile form after verifying. */
 (function () {
   "use strict";
   var CFG = window.MOKSH_FIREBASE_CONFIG || null;
@@ -57,6 +63,25 @@
     if (!/^[6-9]\d{9}$/.test(String(p.mobile).replace(/\D/g, "").slice(-10)) ||
         String(p.mobile).replace(/\D/g, "").length < 10) return "Please enter a correct 10-digit mobile number.";
     return "";
+  }
+  var ADMIN_EMAIL = (window.MOKSH_ADMIN_EMAIL || "").toLowerCase();
+  function userVerified(user) {
+    if (!user) return false;
+    if (user.emailVerified) return true;
+    return !!(ADMIN_EMAIL && (user.email || "").toLowerCase() === ADMIN_EMAIL);
+  }
+  function stashPendingProfile(profile) {
+    try { localStorage.setItem("moksh_pending_profile", JSON.stringify(profile)); } catch (e) {}
+  }
+  function readPendingProfile(email) {
+    try {
+      var p = JSON.parse(localStorage.getItem("moksh_pending_profile") || "null");
+      if (p && email && (p.email || "").toLowerCase() === email.toLowerCase()) return p;
+    } catch (e) {}
+    return null;
+  }
+  function clearPendingProfile() {
+    try { localStorage.removeItem("moksh_pending_profile"); } catch (e) {}
   }
   function setSession(uid, unread) {
     try {
@@ -113,14 +138,14 @@
   /* ---------------- Unified API ---------------- */
   var API = {
     mode: MODE,
-    me: null, // {uid, profile, public}
+    me: null, // {uid, email, emailVerified, profile, public}
     ready: function () {
       if (MODE === "preview") {
         var uid = null;
         try { uid = localStorage.getItem("moksh_session_uid"); } catch (e) {}
         if (uid) {
           var u = Preview.load().users.filter(function (x) { return x.uid === uid; })[0];
-          if (u) API.me = { uid: u.uid, profile: u.profile, public: publicOf(u.profile) };
+          if (u) API.me = { uid: u.uid, email: u.profile.email, emailVerified: true, profile: u.profile, public: publicOf(u.profile) };
           else setSession(null, 0);
         }
         return Promise.resolve(API.me);
@@ -131,17 +156,35 @@
           FB.auth.onAuthStateChanged(function (user) {
             FB.user = user;
             if (!user) { API.me = null; setSession(null, 0); if (!done) { done = true; resolve(null); } return; }
+            var verified = userVerified(user);
             FB.db.collection("users").doc(user.uid).get().then(function (doc) {
               if (doc.exists) {
                 var p = doc.data();
-                API.me = { uid: user.uid, profile: p, public: publicOf(p) };
+                API.me = { uid: user.uid, email: user.email, emailVerified: verified, profile: p, public: publicOf(p) };
                 setSession(user.uid);
-              } else {
-                API.me = { uid: user.uid, profile: null, public: null }; // signed in, profile pending
-                setSession(user.uid);
+                if (!done) { done = true; resolve(API.me); }
+                return null;
+              }
+              API.me = { uid: user.uid, email: user.email, emailVerified: verified, profile: null, public: null }; // signed in, profile pending
+              setSession(user.uid);
+              // Verified after registering on this browser: save the profile
+              // that was typed at registration, no re-typing needed.
+              var pendingProfile = verified ? readPendingProfile(user.email) : null;
+              if (pendingProfile) {
+                return API.saveProfile(pendingProfile, user.uid).then(function () {
+                  clearPendingProfile();
+                  if (!done) { done = true; resolve(API.me); }
+                }).catch(function () { if (!done) { done = true; resolve(API.me); } });
               }
               if (!done) { done = true; resolve(API.me); }
-            }).catch(function () { if (!done) { done = true; resolve(null); } });
+              return null;
+            }).catch(function () {
+              // Reading the profile can fail while unverified (rules gate);
+              // still surface the signed-in state so the verify screen shows.
+              API.me = { uid: user.uid, email: user.email, emailVerified: verified, profile: null, public: null };
+              setSession(user.uid);
+              if (!done) { done = true; resolve(API.me); }
+            });
           });
         });
       });
@@ -163,7 +206,7 @@
           var uid = Preview.uid();
           db.users.push({ uid: uid, salt: salt, passwordHash: hash, profile: profile });
           Preview.save(db);
-          API.me = { uid: uid, profile: profile, public: publicOf(profile) };
+          API.me = { uid: uid, email: profile.email, emailVerified: true, profile: profile, public: publicOf(profile) };
           setSession(uid, 0);
           return API.me;
         });
@@ -171,7 +214,21 @@
       return initFirebase().then(function () {
         return FB.auth.createUserWithEmailAndPassword(profile.email, password);
       }).then(function (cred) {
-        return API.saveProfile(profile, cred.user.uid);
+        FB.user = cred.user;
+        // Keep the typed profile on this browser; it is saved only after
+        // the email is verified (unverified users cannot create profiles).
+        stashPendingProfile(profile);
+        API.me = { uid: cred.user.uid, email: cred.user.email, emailVerified: false, profile: null, public: null };
+        setSession(cred.user.uid, 0);
+        return API.sendVerificationEmail().then(function () {
+          API.me.verificationEmailSent = true;
+          return API.me;
+        }).catch(function () {
+          // Account exists but the mail could not be sent right now
+          // (e.g. too many requests). The verify screen has Resend.
+          API.me.verificationEmailSent = false;
+          return API.me;
+        });
       });
     },
     saveProfile: function (profile, uidOverride) {
@@ -181,12 +238,14 @@
       profile.email = profile.email.trim().toLowerCase();
       var uid = uidOverride || (API.me && API.me.uid);
       if (!uid) return Promise.reject(new Error("Please login first."));
+      if (MODE === "firebase" && FB.user && !userVerified(FB.user))
+        return Promise.reject(new Error("Please verify your email first. Open the verification link we sent to your email, then tap \u201CI have verified\u201D."));
       if (MODE === "preview") {
         var db = Preview.load();
         var u = db.users.filter(function (x) { return x.uid === uid; })[0];
         if (!u) return Promise.reject(new Error("Account not found."));
         u.profile = profile; Preview.save(db);
-        API.me = { uid: uid, profile: profile, public: publicOf(profile) };
+        API.me = { uid: uid, email: profile.email, emailVerified: true, profile: profile, public: publicOf(profile) };
         return Promise.resolve(API.me);
       }
       var pub = publicOf(profile); pub.updatedAt = Date.now();
@@ -194,7 +253,8 @@
       return FB.db.collection("users").doc(uid).set(priv)
         .then(function () { return FB.db.collection("publicProfiles").doc(uid).set(pub); })
         .then(function () {
-          API.me = { uid: uid, profile: profile, public: pub };
+          API.me = { uid: uid, email: (FB.user && FB.user.email) || profile.email,
+            emailVerified: FB.user ? userVerified(FB.user) : true, profile: profile, public: pub };
           setSession(uid);
           return API.me;
         });
@@ -210,7 +270,7 @@
         if (!u) return Promise.reject(new Error("No account found with this email address."));
         return Preview.hash(u.salt, password).then(function (hash) {
           if (hash !== u.passwordHash) throw new Error("Wrong password. Please try again.");
-          API.me = { uid: u.uid, profile: u.profile, public: publicOf(u.profile) };
+          API.me = { uid: u.uid, email: u.profile.email, emailVerified: true, profile: u.profile, public: publicOf(u.profile) };
           setSession(u.uid);
           return API.me;
         });
@@ -219,9 +279,41 @@
         return Promise.reject(new Error("Please login with your email address and password."));
       return initFirebase().then(function () {
         return FB.auth.signInWithEmailAndPassword(identifier.toLowerCase(), password);
-      }).then(function () { return API.ready(); }).then(function (me) {
-        if (!me || !me.profile) throw new Error("Signed in, but your profile is incomplete. Please complete it.");
+      }).then(function (cred) {
+        FB.user = cred.user;
+        return API.ready();
+      }).then(function (me) {
+        if (!me) throw new Error("Could not load your account. Please try again.");
+        // Unverified users and verified users with a pending profile are
+        // handled by the account/inbox screens (verify / complete profile).
         return me;
+      });
+    },
+    sendVerificationEmail: function () {
+      if (MODE !== "firebase")
+        return Promise.reject(new Error("Email verification starts after Firebase is connected."));
+      return initFirebase().then(function () {
+        if (!FB.user) throw new Error("Please login first.");
+        if (userVerified(FB.user)) throw new Error("Your email is already verified.");
+        return FB.user.sendEmailVerification({
+          url: "https://mokshagency.in/account/",
+          handleCodeInApp: false
+        });
+      });
+    },
+    refreshVerification: function () {
+      if (MODE !== "firebase") return Promise.resolve(true);
+      return initFirebase().then(function () {
+        if (!FB.user) throw new Error("Please login first.");
+        return FB.user.reload();
+      }).then(function () {
+        // Force a fresh ID token so Firestore rules see email_verified.
+        return FB.user.getIdToken(true);
+      }).then(function () {
+        var verified = userVerified(FB.user);
+        if (API.me) API.me.emailVerified = verified;
+        if (!verified) return false;
+        return API.ready().then(function () { return true; });
       });
     },
     forgotPassword: function (email) {
@@ -237,6 +329,8 @@
     },
     listPeople: function () {
       if (!API.me || !API.me.profile) return Promise.reject(new Error("Please login first."));
+      if (API.me.emailVerified === false)
+        return Promise.reject(new Error("Please verify your email first to find people."));
       var want = API.me.profile.role === "influencer" ? "business" : "influencer";
       if (MODE === "preview") {
         var db = Preview.load();
@@ -253,6 +347,8 @@
     },
     convId: function (otherUid) { return [API.me.uid, otherUid].sort().join("__"); },
     ensureConversation: function (other) {
+      if (API.me && API.me.emailVerified === false)
+        return Promise.reject(new Error("Please verify your email first to start a chat."));
       var id = API.convId(other.uid);
       if (MODE === "preview") {
         var db = Preview.load();
@@ -337,6 +433,8 @@
         });
     },
     sendMessage: function (conv, text) {
+      if (API.me && API.me.emailVerified === false)
+        return Promise.reject(new Error("Please verify your email first to send messages."));
       text = String(text || "").trim();
       if (!text) return Promise.reject(new Error("Type a message first."));
       if (text.length > 2000) return Promise.reject(new Error("Message is too long."));
@@ -463,10 +561,16 @@
       });
     }
     function render() {
-      var logged = !!(API.me && API.me.profile);
-      var pending = !!(API.me && !API.me.profile);
-      $("#mk-auth").style.display = logged ? "none" : "";
+      var unverified = !!(API.me && API.me.emailVerified === false);
+      var logged = !!(API.me && API.me.profile && !unverified);
+      var pending = !!(API.me && !API.me.profile && !unverified);
+      $("#mk-auth").style.display = (logged || unverified) ? "none" : "";
       $("#mk-profile").style.display = logged ? "" : "none";
+      var verifyCard = $("#mk-verify");
+      if (verifyCard) {
+        verifyCard.style.display = unverified ? "" : "none";
+        if (unverified) $("#mk-verify-email").textContent = API.me.email || "";
+      }
       if (pending) {
         setTab("register");
         ok("You are signed in. Please complete your profile below to use your inbox.");
@@ -495,9 +599,16 @@
       var job = (API.me && !API.me.profile)
         ? API.saveProfile(profile)
         : API.register(profile, form.elements.password.value);
-      job.then(function () {
-        ok("Welcome to Moksh. Your account is ready — open your inbox to find " +
-           (profile.role === "influencer" ? "brand deals." : "influencers."));
+      job.then(function (me) {
+        if (me && me.emailVerified === false) {
+          ok(me.verificationEmailSent === false
+            ? "Account created, but the verification email could not be sent right now. Please tap Resend email below."
+            : "Account created. We have sent a verification link to " + profile.email +
+              " — please open it to verify your email, then tap \u201CI have verified\u201D.");
+        } else {
+          ok("Welcome to Moksh. Your account is ready — open your inbox to find " +
+             (profile.role === "influencer" ? "brand deals." : "influencers."));
+        }
         render();
       }).catch(function (ex) { err(ex.message); }).then(function () { busy(btn, false); });
     });
@@ -530,6 +641,37 @@
         .then(function () { busy(btn, false); });
     });
     $("#mk-logout").addEventListener("click", function () {
+      API.logout().then(function () { ok("Logged out."); render(); });
+    });
+    var resendBtn = $("#mk-resend-btn");
+    if (resendBtn) resendBtn.addEventListener("click", function () {
+      err(""); ok(""); busy(resendBtn, true, "Sending…");
+      API.sendVerificationEmail()
+        .then(function () { ok("Verification email sent again. Please check your inbox and spam folder."); })
+        .catch(function (ex) {
+          err(/too-many-requests/i.test(ex.code || ex.message || "")
+            ? "Too many emails sent. Please wait a few minutes and try again."
+            : (ex.message || "Could not send the verification email. Please try again."));
+        })
+        .then(function () { busy(resendBtn, false); });
+    });
+    var verifiedBtn = $("#mk-verified-btn");
+    if (verifiedBtn) verifiedBtn.addEventListener("click", function () {
+      err(""); ok(""); busy(verifiedBtn, true, "Checking…");
+      API.refreshVerification().then(function (verified) {
+        if (verified) {
+          ok(API.me && API.me.profile
+            ? "Email verified. Welcome to Moksh — your inbox is open."
+            : "Email verified. Please complete your profile below to use your inbox.");
+          render();
+        } else {
+          err("Your email is not verified yet. Please open the verification link in your email (check the spam folder too), then tap this button again.");
+        }
+      }).catch(function (ex) { err(ex.message); })
+        .then(function () { busy(verifiedBtn, false); });
+    });
+    var verifyLogout = $("#mk-verify-logout");
+    if (verifyLogout) verifyLogout.addEventListener("click", function () {
       API.logout().then(function () { ok("Logged out."); render(); });
     });
     setRole("business"); setTab("login");
@@ -663,7 +805,46 @@
       }).catch(function (ex) { err(ex.message); });
     }
     API.ready().then(function (me) {
+      if (me && me.emailVerified === false) {
+        // Inbox and discovery stay closed until the email is verified.
+        $("#mk-login-needed").style.display = "none";
+        $("#mk-inbox-main").style.display = "none";
+        var verifyCard = $("#mk-verify");
+        if (verifyCard) {
+          verifyCard.style.display = "";
+          $("#mk-verify-email").textContent = me.email || "";
+        }
+        var resendBtn = $("#mk-resend-btn");
+        if (resendBtn) resendBtn.addEventListener("click", function () {
+          err("");
+          resendBtn.disabled = true;
+          API.sendVerificationEmail().then(function () {
+            var okEl = $("#mk-ok");
+            if (okEl) { okEl.textContent = "Verification email sent again. Please check your inbox and spam folder."; okEl.classList.add("show"); }
+          }).catch(function (ex) {
+            err(/too-many-requests/i.test(ex.code || ex.message || "")
+              ? "Too many emails sent. Please wait a few minutes and try again."
+              : (ex.message || "Could not send the verification email. Please try again."));
+          }).then(function () { resendBtn.disabled = false; });
+        });
+        var verifiedBtn = $("#mk-verified-btn");
+        if (verifiedBtn) verifiedBtn.addEventListener("click", function () {
+          err("");
+          verifiedBtn.disabled = true;
+          API.refreshVerification().then(function (verified) {
+            if (verified) { location.reload(); return; }
+            err("Your email is not verified yet. Please open the verification link in your email (check the spam folder too), then tap this button again.");
+            verifiedBtn.disabled = false;
+          }).catch(function (ex) { err(ex.message); verifiedBtn.disabled = false; });
+        });
+        var verifyLogout = $("#mk-verify-logout");
+        if (verifyLogout) verifyLogout.addEventListener("click", function () {
+          API.logout().then(function () { location.href = "/account/"; });
+        });
+        return;
+      }
       if (!me || !me.profile) {
+        if (me && !me.profile) { location.href = "/account/?next=/inbox/"; return; }
         $("#mk-login-needed").style.display = "";
         $("#mk-inbox-main").style.display = "none";
         return;

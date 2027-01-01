@@ -90,3 +90,14 @@ body.moksh-logged-in .head-icon[data-head="profile"] .head-dot{display:block}
  .mk-card{padding:17px}
  .mk-msg{max-width:86%}
 }
+
+/* Email verification screen */
+.mk-verify{text-align:center;max-width:640px;margin:0 auto 18px;padding:30px 26px}
+.mk-verify-icon{width:68px;height:68px;margin:0 auto 14px;border-radius:22px;background:linear-gradient(140deg,#0b2a5b,#1450c8);color:#f8d976;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 34px -14px rgba(11,42,91,.55)}
+.mk-verify-icon svg{width:32px;height:32px}
+.mk-verify h2{color:#0a1f44;margin:0 0 9px;font-size:1.55rem}
+.mk-verify p{color:#42557a;line-height:1.65;font-size:.97rem;max-width:520px;margin:0 auto}
+.mk-verify p b{color:#0a1f44;word-break:break-all}
+.mk-verify .mk-note{margin-top:12px}
+.mk-verify .mk-actions{justify-content:center;margin-top:20px}
+@media(max-width:640px){.mk-verify{padding:24px 17px}.mk-verify .mk-actions .btn{flex:1 1 calc(50% - 5px)}}
