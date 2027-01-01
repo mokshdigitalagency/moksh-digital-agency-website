@@ -64,11 +64,11 @@
         String(p.mobile).replace(/\D/g, "").length < 10) return "Please enter a correct 10-digit mobile number.";
     return "";
   }
-  var ADMIN_EMAIL = (window.MOKSH_ADMIN_EMAIL || "").toLowerCase();
+  // No admin bypass: the admin account must verify its email like
+  // everyone else, so admin access proves mailbox ownership, not just
+  // knowing the admin email address.
   function userVerified(user) {
-    if (!user) return false;
-    if (user.emailVerified) return true;
-    return !!(ADMIN_EMAIL && (user.email || "").toLowerCase() === ADMIN_EMAIL);
+    return !!(user && user.emailVerified);
   }
   function stashPendingProfile(profile) {
     try { localStorage.setItem("moksh_pending_profile", JSON.stringify(profile)); } catch (e) {}
@@ -218,15 +218,20 @@
         // Keep the typed profile on this browser; it is saved only after
         // the email is verified (unverified users cannot create profiles).
         stashPendingProfile(profile);
-        API.me = { uid: cred.user.uid, email: cred.user.email, emailVerified: false, profile: null, public: null };
+        API.me = { uid: cred.user.uid, email: cred.user.email, emailVerified: userVerified(cred.user), profile: null, public: null };
         setSession(cred.user.uid, 0);
         return API.sendVerificationEmail().then(function () {
           API.me.verificationEmailSent = true;
           return API.me;
-        }).catch(function () {
+        }).catch(function (ex) {
           // Account exists but the mail could not be sent right now
-          // (e.g. too many requests). The verify screen has Resend.
+          // (e.g. too many requests). Keep the real reason so the
+          // screen can show it; the verify screen has Resend.
           API.me.verificationEmailSent = false;
+          API.me.verificationEmailError =
+            /too-many-requests/i.test((ex && (ex.code || ex.message)) || "")
+              ? "too many emails sent, please wait a few minutes"
+              : ((ex && ex.message) || "unknown error");
           return API.me;
         });
       });
@@ -294,7 +299,7 @@
         return Promise.reject(new Error("Email verification starts after Firebase is connected."));
       return initFirebase().then(function () {
         if (!FB.user) throw new Error("Please login first.");
-        if (userVerified(FB.user)) throw new Error("Your email is already verified.");
+        if (FB.user.emailVerified) throw new Error("Your email is already verified.");
         return FB.user.sendEmailVerification({
           url: "https://mokshagency.in/account/",
           handleCodeInApp: false
@@ -602,7 +607,9 @@
       job.then(function (me) {
         if (me && me.emailVerified === false) {
           ok(me.verificationEmailSent === false
-            ? "Account created, but the verification email could not be sent right now. Please tap Resend email below."
+            ? "Account created, but the verification email could not be sent (" +
+              (me.verificationEmailError || "unknown error") +
+              "). Please tap Resend email below."
             : "Account created. We have sent a verification link to " + profile.email +
               " — please open it to verify your email, then tap \u201CI have verified\u201D.");
         } else {
