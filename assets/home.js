@@ -694,6 +694,32 @@ document.addEventListener("click",function(e){
   });
 });
 
+/* ---------- blogs: latest first ----------
+   Blog cards are shown newest-first. The HTML is already in that order;
+   this sort keeps it true automatically when a new blog card is added
+   anywhere in the grid (date is read from the card itself, and for
+   same-day blogs the later-added card (higher data-article-off) comes first). */
+function sortBlogGrid(){
+  var grid=document.getElementById("blogGrid");
+  if(!grid)return;
+  var months={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+  var cards=Array.prototype.slice.call(grid.querySelectorAll(".blog-card"));
+  function cardTime(c){
+    var m=(c.textContent||"").match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{4})/);
+    return m?new Date(+m[3],months[m[2]],+m[1]).getTime():0;
+  }
+  cards.map(function(c,i){
+      var off=parseInt(c.getAttribute("data-article-off"),10);
+      return {c:c,t:cardTime(c),i:isNaN(off)?i:off};
+    })
+    .sort(function(a,b){return (b.t-a.t)||(b.i-a.i)})
+    .forEach(function(x,pos){
+      x.c.className=x.c.className.replace(/\brv-d\d\b/,"").replace(/\s+/g," ").trim()+" rv-d"+(pos%3);
+      grid.appendChild(x.c);
+    });
+}
+sortBlogGrid();
+
 /* ---------- tips articles ---------- */
 /* Article end sections — founder author box, related blogs and previous/next
    navigation. Built from the blog cards + each article's hero image, so a new
