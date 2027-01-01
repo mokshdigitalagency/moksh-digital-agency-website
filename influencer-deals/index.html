@@ -182,6 +182,9 @@ header .burger span:nth-child(2){background:#f8d976!important}
 <h2>Business Owner Form</h2>
 <p class="sub">Tell us what you need. On submit, influencer profiles open below and your details reach Moksh on WhatsApp.</p>
 <div class="dl-grid">
+<div class="dl-field"><label for="bFirst">First name *</label><input id="bFirst" name="bFirst" type="text" autocomplete="given-name" placeholder="e.g. Rahul" required></div>
+<div class="dl-field"><label for="bLast">Last name *</label><input id="bLast" name="bLast" type="text" autocomplete="family-name" placeholder="e.g. Sharma" required></div>
+<div class="dl-field"><label for="bEmail">Email *</label><input id="bEmail" name="bEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required></div>
 <div class="dl-field"><label for="bName">Business name *</label><input id="bName" name="bName" type="text" autocomplete="organization" placeholder="e.g. Sharma Restaurant" required></div>
 <div class="dl-field"><label for="bType">Business type *</label><select id="bType" name="bType" required>
 <option value="">Select type</option><option>Hospital / Clinic</option><option>Restaurant / Cafe</option><option>Salon &amp; Beauty</option><option>Clothing Store</option><option>Gym &amp; Fitness</option><option>Coaching Institute</option><option>Real Estate</option><option>Shop / Retail</option><option>Other Business</option></select></div>
@@ -191,7 +194,9 @@ header .burger span:nth-child(2){background:#f8d976!important}
 <option value="">Select length</option><option>15-second reel</option><option>30-second reel</option><option>45-second reel</option><option>60-second reel</option><option>Longer than 60 seconds</option></select></div>
 <div class="dl-field"><label for="bFollowers">Influencer followers needed *</label><select id="bFollowers" name="bFollowers" required>
 <option value="">Select followers</option><option>10K+ followers</option><option>25K+ followers</option><option>50K+ followers</option><option>1 lakh+ followers</option><option>5 lakh+ followers</option><option>Any, if content is good</option></select></div>
-<div class="dl-field full"><label for="bWhatsApp">Your WhatsApp number *</label><input id="bWhatsApp" name="bWhatsApp" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" required></div>
+<div class="dl-field"><label for="bWhatsApp">Mobile number (WhatsApp) *</label><input id="bWhatsApp" name="bWhatsApp" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" required></div>
+<div class="dl-field"><label for="bState">State *</label><input id="bState" name="bState" type="text" autocomplete="address-level1" placeholder="e.g. Haryana" required></div>
+<div class="dl-field full"><label for="bAddress">Address *</label><input id="bAddress" name="bAddress" type="text" autocomplete="street-address" placeholder="Shop / house no., street, area, city, PIN code" required></div>
 </div>
 <div class="dl-err" id="bErr" role="alert"></div>
 <button class="dl-submit" type="submit">Submit &amp; See Influencers</button>
@@ -202,14 +207,18 @@ header .burger span:nth-child(2){background:#f8d976!important}
 <h2>Influencer Form</h2>
 <p class="sub">Tell us about your page. On submit, brand deals open below and your details reach Moksh on WhatsApp.</p>
 <div class="dl-grid">
-<div class="dl-field"><label for="iName">Your name *</label><input id="iName" name="iName" type="text" autocomplete="name" placeholder="e.g. Priya Sharma" required></div>
+<div class="dl-field"><label for="iFirst">First name *</label><input id="iFirst" name="iFirst" type="text" autocomplete="given-name" placeholder="e.g. Priya" required></div>
+<div class="dl-field"><label for="iLast">Last name *</label><input id="iLast" name="iLast" type="text" autocomplete="family-name" placeholder="e.g. Sharma" required></div>
+<div class="dl-field"><label for="iEmail">Email *</label><input id="iEmail" name="iEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required></div>
 <div class="dl-field"><label for="iInsta">Instagram profile link *</label><input id="iInsta" name="iInsta" type="text" inputmode="url" placeholder="instagram.com/yourname" required></div>
 <div class="dl-field"><label for="iFollowers">Followers *</label><input id="iFollowers" name="iFollowers" type="number" inputmode="numeric" min="100" step="100" placeholder="e.g. 85000" required></div>
 <div class="dl-field"><label for="iCity">City *</label><input id="iCity" name="iCity" type="text" autocomplete="address-level2" placeholder="e.g. Jaipur" required></div>
 <div class="dl-field"><label for="iCategory">You make videos about *</label><select id="iCategory" name="iCategory" required>
 <option value="">Select category</option><option>Food &amp; Restaurants</option><option>Beauty &amp; Salon</option><option>Fitness &amp; Gym</option><option>Comedy &amp; Entertainment</option><option>Health &amp; Wellness</option><option>Fashion &amp; Shopping</option><option>Education</option><option>Local Shops &amp; Business</option><option>Travel</option><option>Other</option></select></div>
 <div class="dl-field"><label for="iRate">Rate for one video (₹) *</label><input id="iRate" name="iRate" type="number" inputmode="numeric" min="100" step="100" placeholder="e.g. 2500" required></div>
-<div class="dl-field full"><label for="iWhatsApp">Your WhatsApp number *</label><input id="iWhatsApp" name="iWhatsApp" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" required></div>
+<div class="dl-field"><label for="iWhatsApp">Mobile number (WhatsApp) *</label><input id="iWhatsApp" name="iWhatsApp" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" required></div>
+<div class="dl-field"><label for="iState">State *</label><input id="iState" name="iState" type="text" autocomplete="address-level1" placeholder="e.g. Rajasthan" required></div>
+<div class="dl-field full"><label for="iAddress">Address *</label><input id="iAddress" name="iAddress" type="text" autocomplete="street-address" placeholder="House no., street, area, city, PIN code" required></div>
 </div>
 <div class="dl-err" id="iErr" role="alert"></div>
 <button class="dl-submit" type="submit">Submit &amp; See Brand Deals</button>
@@ -265,7 +274,8 @@ header .burger span:nth-child(2){background:#f8d976!important}
 var WA='https://wa.me/917027690991?text=';
 function el(id){return document.getElementById(id);}
 function val(id){return el(id).value.trim();}
-function phoneOk(v){var d=v.replace(/\D/g,'');if(d.length>10)d=d.slice(-10);return d.length===10;}
+function phoneOk(v){var d=v.replace(/\D/g,'');if(d.length===12&&d.indexOf('91')===0)d=d.slice(2);if(d.length===11&&d.charAt(0)==='0')d=d.slice(1);return /^[6-9]\d{9}$/.test(d);}
+function emailOk(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);}
 function showErr(id,msg){var e=el(id);e.textContent=msg;e.classList.add('show');}
 function hideErr(id){el(id).classList.remove('show');}
 function choose(which){
@@ -285,18 +295,20 @@ function finish(msg,resultsId){
 }
 el('formBusiness').addEventListener('submit',function(e){
   e.preventDefault();hideErr('bErr');
-  var name=val('bName'),type=val('bType'),city=val('bCity'),budget=val('bBudget'),len=val('bLength'),fol=val('bFollowers'),ph=val('bWhatsApp');
-  if(!name||!type||!city||!budget||!len||!fol||!ph){showErr('bErr','Please fill every field, then submit.');return;}
-  if(!phoneOk(ph)){showErr('bErr','Please enter a correct 10-digit WhatsApp number.');return;}
-  var msg='Hi Moksh, I am a business owner looking for an influencer.\nBusiness: '+name+' ('+type+')\nCity: '+city+'\nBudget for one video: ₹'+budget+'\nVideo length: '+len+'\nFollowers needed: '+fol+'\nMy WhatsApp: '+ph;
+  var first=val('bFirst'),last=val('bLast'),email=val('bEmail'),name=val('bName'),type=val('bType'),city=val('bCity'),budget=val('bBudget'),len=val('bLength'),fol=val('bFollowers'),ph=val('bWhatsApp'),state=val('bState'),address=val('bAddress');
+  if(!first||!last||!email||!name||!type||!city||!budget||!len||!fol||!ph||!state||!address){showErr('bErr','Please fill every field, then submit.');return;}
+  if(!emailOk(email)){showErr('bErr','Please enter a correct email address.');return;}
+  if(!phoneOk(ph)){showErr('bErr','Please enter a correct 10-digit mobile number.');return;}
+  var msg='Hi Moksh, I am a business owner looking for an influencer.\nName: '+first+' '+last+'\nMobile: '+ph+'\nEmail: '+email+'\nAddress: '+address+'\nState: '+state+'\nBusiness: '+name+' ('+type+')\nCity: '+city+'\nBudget for one video: ₹'+budget+'\nVideo length: '+len+'\nFollowers needed: '+fol;
   finish(msg,'resultsBusiness');
 });
 el('formInfluencer').addEventListener('submit',function(e){
   e.preventDefault();hideErr('iErr');
-  var name=val('iName'),insta=val('iInsta'),fol=val('iFollowers'),city=val('iCity'),cat=val('iCategory'),rate=val('iRate'),ph=val('iWhatsApp');
-  if(!name||!insta||!fol||!city||!cat||!rate||!ph){showErr('iErr','Please fill every field, then submit.');return;}
-  if(!phoneOk(ph)){showErr('iErr','Please enter a correct 10-digit WhatsApp number.');return;}
-  var msg='Hi Moksh, I am an influencer looking for brand deals.\nName: '+name+'\nInstagram: '+insta+'\nFollowers: '+fol+'\nCity: '+city+'\nCategory: '+cat+'\nRate for one video: ₹'+rate+'\nMy WhatsApp: '+ph;
+  var first=val('iFirst'),last=val('iLast'),email=val('iEmail'),insta=val('iInsta'),fol=val('iFollowers'),city=val('iCity'),cat=val('iCategory'),rate=val('iRate'),ph=val('iWhatsApp'),state=val('iState'),address=val('iAddress');
+  if(!first||!last||!email||!insta||!fol||!city||!cat||!rate||!ph||!state||!address){showErr('iErr','Please fill every field, then submit.');return;}
+  if(!emailOk(email)){showErr('iErr','Please enter a correct email address.');return;}
+  if(!phoneOk(ph)){showErr('iErr','Please enter a correct 10-digit mobile number.');return;}
+  var msg='Hi Moksh, I am an influencer looking for brand deals.\nName: '+first+' '+last+'\nMobile: '+ph+'\nEmail: '+email+'\nAddress: '+address+'\nState: '+state+'\nInstagram: '+insta+'\nFollowers: '+fol+'\nCity: '+city+'\nCategory: '+cat+'\nRate for one video: ₹'+rate;
   finish(msg,'resultsInfluencer');
 });
 })();
