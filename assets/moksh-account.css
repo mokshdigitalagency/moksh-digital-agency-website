@@ -401,3 +401,51 @@ body footer a{color:#dbe7ff!important;text-decoration:none!important}
 body footer a:hover{color:#f8d976!important}
 body footer .foot-grid{align-items:start;gap:26px 22px;padding-bottom:28px}
 body footer .foot-bottom{color:#b9cdf2}
+
+/* ---- Homepage visibility fixes (1 Jan 2027) ----
+   Feed wala kaala box aur "6 reviews" claim bilkul nahi chheda.
+   Inline <style> ke #page-home rules se jeetne ke liye yahan
+   unhi jitni specificity + !important use kiya hai. */
+/* 1. Results band: gold shape chhota/halka, heading ke peeche, text saaf */
+body #page-home .band{background:radial-gradient(620px 300px at 92% -14%,rgba(242,193,78,.10),transparent 60%),radial-gradient(520px 280px at 2% 112%,rgba(20,80,200,.24),transparent 60%),linear-gradient(160deg,#081a3d,#0b2a5b 58%,#071633)!important}
+body #page-home .band::after{width:150px!important;height:150px!important;top:-95px!important;right:-75px!important;opacity:.32!important;animation:none!important;z-index:0}
+body #page-home .band .wrap{position:relative;z-index:2}
+body #page-home .band .sec-head{position:relative;z-index:2}
+body #page-home .band .sec-head h2{color:#fff!important;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+body #page-home .band .sec-head p{color:#e6efff!important}
+body #page-home .band .eyebrow{background:rgba(4,18,44,.62)!important;border:1px solid rgba(248,217,118,.6)!important;color:#ffe9a8!important}
+/* 2. Instagram follow button: grid tile wala 4/5 ratio button par nahi lagega */
+body #instagram-feed>div>div a{aspect-ratio:4/5!important;height:auto!important}
+body #instagram-feed p a{aspect-ratio:auto!important;height:auto!important;width:auto!important;display:inline-block!important;padding:14px 28px!important;border-radius:999px!important;background:linear-gradient(135deg,#f8d976,#f2c14e)!important;color:#081a38!important;font-weight:900!important;text-align:center;line-height:1.25!important;box-shadow:0 12px 26px -12px rgba(11,42,91,.45)}
+/* 3. Case Studies cards: navy card par halka text, dark-on-dark khatm */
+body #case-studies .card{background:linear-gradient(150deg,#081a3d,#0b2a5b)!important;border:1px solid rgba(242,193,78,.38)!important;color:#eaf1ff!important}
+body #case-studies .card h3{color:#fff!important}
+body #case-studies .card p{color:#c7d7f5!important}
+body #case-studies .wrap>p{color:#24365e!important}
+body #case-studies .wrap>p a{color:#0b3fa0!important;font-weight:700}
+/* 4. Safed card par chhote gold label gehre saaf rang mein */
+body #page-home .client-card .sector{color:#96600a!important;font-weight:900}
+body #instagram-feed>div>div:first-of-type{color:#96600a!important}
+body #page-home .gs-when,body #page-home .gs-lev .gs-lev-val{color:#96600a!important}
+/* 5. Heading gold shabd: halka fade khatm, bright premium gold saaf dikhe */
+body .grad,body #page-home .grad{background:linear-gradient(92deg,#0b2a5b,#1450c8 52%,#c98a12 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:none!important;filter:none!important}
+body .band .grad,body .hero .grad,body .cta-band .grad,body #page-home .hs-sec .grad,body #page-home .j-sec .grad,body #page-home .gs-sec .grad,body #page-home .band .grad,body #page-home .cta-band .grad,body #page-home .audit .grad{background:linear-gradient(92deg,#f8d976,#f2c14e 58%,#f8d976)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+/* 6. Services card number photo par saaf, checklist tick bhi saaf */
+body #page-home .hs-num{top:10px;right:10px;font-size:1.35rem;padding:5px 11px;border-radius:999px;background:rgba(7,26,61,.88);color:#f8d976;-webkit-text-stroke:0;text-shadow:none;z-index:4}
+body #page-home .hs-body li::before{background:linear-gradient(135deg,#0b2a5b,#1450c8)!important;color:#f8d976!important}
+body .card ul li::before,body .article ul li::before{color:#96600a!important}
+body .audit-checks .tick{background:linear-gradient(135deg,#f2c14e,#f8d976)!important;color:#241a02!important}
+/* 7. Calculator / table / footer ki chhoti halki lines saaf */
+body #page-home .calc-scale{color:#24365e!important;font-size:.86rem!important;font-weight:800}
+body #page-home .calc-note{color:#eaf1ff!important;font-size:.88rem!important;line-height:1.6}
+body #page-home .gs-note,body #page-home .band-note{color:#eaf1ff!important;font-size:.92rem!important}
+body footer .foot-bottom,body footer .foot-bottom>span{color:#dbe7ff!important}
+body footer .foot-brand p,body footer p,body footer li{color:#dbe7ff}
+/* 8. How We Work number badge screenshot ke upar wale text se hata kar neeche */
+body #page-home .journey .j-num{top:auto!important;bottom:10px!important;right:10px!important;left:auto!important;background:rgba(7,26,61,.92)!important;color:#f8d976!important;z-index:4}
+/* 9. Divider designer jaise saaf, khaali kaali patti nahi */
+body #page-home .hd-dots{height:30px!important;opacity:1!important;transform:none!important;background-image:radial-gradient(circle,rgba(201,138,18,.85) 2.2px,transparent 2.9px)!important;background-size:22px 14px!important;background-position:center}
+body #page-home .hd-dots.navy{background-image:radial-gradient(circle,rgba(11,42,91,.55) 2.2px,transparent 2.9px)!important}
+body #page-home .hd-band{height:34px!important}
+body #page-home .hd-band .bar{height:6px!important;background:linear-gradient(90deg,transparent,#f2c14e 30%,#0b2a5b 50%,#f2c14e 70%,transparent)!important;box-shadow:0 4px 12px -6px rgba(11,42,91,.4)!important;transform:none!important;opacity:1!important;animation:none!important}
+body #page-home .hd-orn .ln,body #page-home .hd-chev .ln{transform:none!important;opacity:1!important}
