@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-var IMG={workHookHoldConvert:"/assets/img/c17f277a82dab4ad.svg",workInfluencerDeals:"/assets/img/f0adf111b4df2a55.svg",work2027Growth:"/assets/img/b83c9c41ef1a24fc.svg",work203Chats:"/assets/img/01c3e36041cbd027.svg",workPostEngageGrow:"/assets/img/5af5da47a7ceca77.svg",workOneGoal:"/assets/img/7cb2db678d87e7e5.svg",
+var IMG={coverAgencyVideo:"/assets/img/cover-agency-video.svg",workHookHoldConvert:"/assets/img/c17f277a82dab4ad.svg",workInfluencerDeals:"/assets/img/f0adf111b4df2a55.svg",work2027Growth:"/assets/img/b83c9c41ef1a24fc.svg",work203Chats:"/assets/img/01c3e36041cbd027.svg",workPostEngageGrow:"/assets/img/5af5da47a7ceca77.svg",workOneGoal:"/assets/img/7cb2db678d87e7e5.svg",
 founder:"/assets/img/ee59ad1ecca3927e.svg",
 founderArt:"/assets/img/f535686c09d1a9f5.svg",
 svcSocial:"/assets/img/b0edae8a95c47961.svg",
@@ -253,12 +253,14 @@ var mqItems=["Social Media Marketing","Meta Ads","Premium Posters","Reels That C
 var mqHTML=mqItems.map(function(t){return "<span>"+esc(t)+"</span><i>✦</i>"}).join("");
 var mqEl=document.getElementById("mqTrack"); if(mqEl)mqEl.innerHTML=mqHTML+mqHTML;
 var REELS={
+agencyvideo:"",
 agencywork:"",
 customer:"",
 fees:"",
 intro:""
 };
 var FEED=[
+{img:"/assets/img/feed-coverAgencyVideo.svg",video:"agencyvideo",dur:"0:54",title:"Online vs Offline: Customer Kiska?",date:"2 Jan 2027",alt:"Online vs Offline agency video cover by Moksh Digital Agency — competitor online hai, customer usi ka"},
 {img:"/assets/img/feed-workHookHoldConvert.svg",title:"Hook. Hold. Convert.",date:"2 Jan 2027",alt:"Hook Hold Convert poster by Moksh Digital Agency — reel hook formula: hook in the first 2 seconds, hold with value, convert with a clear next step"},
 {img:"/assets/img/feed-workInfluencerDeals.svg",title:"Brands. Influencers. Deals.",date:"1 Jan 2027",alt:"Brands Influencers Deals poster by Moksh Digital Agency — Moksh Influencer Deals launch: brands and creators register free to get matched for paid collaborations"},
 {img:"/assets/img/feed-work2027Growth.svg",title:"2027: Not Just Posts. Real Growth.",date:"31 Dec 2026",alt:"2027 Not Just Posts Real Growth poster by Moksh Digital Agency — New Year social media marketing with reels, ads and branding for enquiries, not just likes"},
@@ -486,7 +488,7 @@ var v=e.target.closest("[data-video]");
 if(v){
 lbImg.style.display="none";lbImg.removeAttribute("src");
 var reelKey=v.getAttribute("data-video");
-lbVideo.removeAttribute("src");(function(k){function go(){lbVideo.src=window["__REEL_"+k]||"";var p=lbVideo.play();if(p&&p.catch)p.catch(function(){})}if(window["__REEL_"+k])go();else{var sc=document.createElement("script");sc.src="/assets/reel-"+k+".js";sc.onload=go;document.head.appendChild(sc)}})(reelKey);
+lbVideo.removeAttribute("src");(function(k){function go(){lbVideo.src=window["__REEL_"+k]||"";var p=lbVideo.play();if(p&&p.catch)p.catch(function(){})}if(window["__REEL_"+k]&&k!=="agencyvideo")go();else if(k==="agencyvideo"&&window.__REEL_agencyvideo_ready)go();else{var total=k==="agencyvideo"?4:1;var loaded=0;function next(){loaded++;if(loaded>=total){go();return}load(loaded+1)}function load(n){var sc=document.createElement("script");sc.src="/assets/reel-"+k+(total>1?"-"+n:"")+".js";sc.onload=next;document.head.appendChild(sc)}load(1)}})(reelKey);
 lbVideo.setAttribute("aria-label",v.getAttribute("data-title")||"Moksh Digital Agency reel");
 lbVideo.classList.add("show");lb.classList.add("open");
 var pr=lbVideo.play();if(pr&&pr.catch)pr.catch(function(){});
